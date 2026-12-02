@@ -63,7 +63,8 @@ de validación.
 | Política | Retorno medio sin descuento | Éxito en validación | Millones de pasos de entrenamiento por réplica |
 | --- | ---: | ---: | ---: |
 | Grilla angular | −327,40 ± 96,61 | 97,7 % | 5,34 |
-| Grilla directa | −337,91 ± 127,25 | 95,6 % | 6,38 |
+| Grilla directa uniforme | −337,91 ± 127,25 | 95,6 % | 6,38 |
+| Grilla directa no uniforme | −454,69 ± 215,86 | 62,7 % | 5,88 |
 | Aleatoria | −691,55 | 6,3 % | No aplica |
 
 Los valores tras ± son desviaciones muestrales entre entrenamientos. La
@@ -76,10 +77,18 @@ uso de la tabla motivaron probar una grilla directa con intervalos de
 velocidad más finos cerca de cero.
 [Registro de corridas y gráfico de A06](../experimentos/acrobot/registro.md#acr-004-a-acr-008--comparación-de-grillas-iteración-1)
 
+En la segunda iteración se conservaron los seis intervalos por velocidad,
+con bordes más finos cerca de cero. La variante no uniforme aumentó la
+tasa de éxito de entrenamiento de 27,94 % a 47,10 % y redujo 7,9 % las
+interacciones necesarias. En validación greedy obtuvo un retorno menor
+en los tres pares de semillas, con una diferencia media de −116,78. Una
+réplica truncó los 1.000 episodios de validación. Se conservaron la
+angular y la directa uniforme para la búsqueda de hiperparámetros.
+[Segunda iteración de A06](../experimentos/acrobot/registro.md#acr-011-a-acr-013--segunda-iteración-formal-de-grillas)
+
 ## Datos para cerrar el informe
 
-Incorporar los resultados de la segunda iteración de grillas después de su
-revisión. Completar la secuencia de hiperparámetros de Q-Learning y las
+Completar la secuencia de hiperparámetros de Q-Learning y las
 rondas de Dyna-Q con hipótesis, corridas, resultados y decisiones, incluidas
 las variantes descartadas. Agregar la comparación final, el modelo
 entregable con su comando de carga y el anexo experimental completo. El
