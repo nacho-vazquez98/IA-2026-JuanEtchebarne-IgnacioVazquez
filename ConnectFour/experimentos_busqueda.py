@@ -4,6 +4,7 @@ Uso, desde ``ConnectFour/``:
     poetry run python experimentos_busqueda.py CNT-004 [--posiciones 60] [--id CNT-004-r1]
     poetry run python experimentos_busqueda.py CNT-005 | CNT-006 | CNT-007 | CNT-008 [--largo-apertura 2]
     poetry run python experimentos_busqueda.py capturas CNT-007 [CNT-008 ...]
+    poetry run python experimentos_busqueda.py aperturas CNT-011
 
 Si la carpeta de salida ya existe, el comando falla sin escribir nada.
 
@@ -25,7 +26,7 @@ from board import Board
 from busqueda import ORDENES, AgenteBusqueda, Buscador, jugador_en_turno, modelo_epsilon_greedy
 from experimentos_base import fila_partida, resumir
 from experimentos_heuristicas import posiciones_de_partida
-from heuristicas import FuncionEvaluacion
+from heuristicas import UTILIDAD_VICTORIA, FuncionEvaluacion
 from registro import CARPETA_EXPERIMENTOS, borrar_si_falla, guardar_corrida, reservar_carpeta
 
 # Evaluaciones usadas para medir la poda: la del ejemplo del curso y una
@@ -393,6 +394,46 @@ def analizar_capturas(carpeta):
     return resumen
 
 
+def clasificar_aperturas(carpeta, profundidad=8):
+    """Marca las aperturas de una corrida que ya son derrotas forzadas para el agente.
+
+    Desde la posición posterior a cada apertura se calcula con Alpha-Beta (W4,
+    ``preferir_rapidez``) el valor para el jugador 1 a ``profundidad`` jugadas.
+    Un valor ``<= -UTILIDAD_VICTORIA`` significa que, contra un rival perfecto,
+    el agente pierde haga lo que haga. Escribe ``analisis_aperturas.json``.
+    """
+    with open(Path(carpeta) / "partidas.csv", encoding="utf-8") as archivo:
+        filas = list(csv.DictReader(archivo))
+    evaluacion = FuncionEvaluacion(VARIANTES_ITERACION_4["W4_l3_5_cap5"], nombre="W4")
+    forzadas = {}
+    for apertura in dict.fromkeys(f["apertura"] for f in filas):
+        tablero, jugador = Board(6, 7), 1
+        for columna in map(int, apertura.split()):
+            tablero.add_tile(columna, jugador)
+            jugador = 2 if jugador == 1 else 1
+        buscador = Buscador(evaluacion, 1, ORDENES["centro"], preferir_rapidez=True)
+        forzadas[apertura] = buscador.alfabeta(tablero, profundidad, jugador) <= -UTILIDAD_VICTORIA
+    resumen = {"profundidad": profundidad, "aperturas": len(forzadas),
+               "aperturas_perdidas_forzadas": sorted(a for a, f in forzadas.items() if f),
+               "variantes": {}}
+    for variante in dict.fromkeys(f["variante"] for f in filas):
+        grupo = [f for f in filas if f["variante"] == variante]
+        jugables = [f for f in grupo if not forzadas[f["apertura"]]]
+        resumen["variantes"][variante] = {
+            "derrotas": sum(f["desenlace"] == "derrota" for f in grupo),
+            "derrotas_en_aperturas_forzadas": sum(
+                f["desenlace"] == "derrota" for f in grupo if forzadas[f["apertura"]]),
+            "victorias_en_aperturas_forzadas": sum(
+                f["desenlace"] == "victoria" for f in grupo if forzadas[f["apertura"]]),
+            "partidas_no_forzadas": len(jugables),
+            "victorias_no_forzadas": sum(f["desenlace"] == "victoria" for f in jugables),
+            "derrotas_no_forzadas": [f["apertura"] for f in jugables if f["desenlace"] == "derrota"],
+        }
+    (Path(carpeta) / "analisis_aperturas.json").write_text(
+        json.dumps(resumen, indent=2, ensure_ascii=False), encoding="utf-8")
+    return resumen
+
+
 def lista_de_enteros(texto):
     return [int(x) for x in texto.split(",")]
 
@@ -410,6 +451,10 @@ def main():
     parser.add_argument("--id", dest="id_salida",
                         help="carpeta de salida (por defecto, el ID del experimento)")
     parser.add_argument("--carpeta-base", type=Path, default=CARPETA_EXPERIMENTOS)
+    if len(sys.argv) > 2 and sys.argv[1] == "aperturas":
+        resumen = clasificar_aperturas(CARPETA_EXPERIMENTOS / sys.argv[2])
+        print(json.dumps(resumen, indent=1, ensure_ascii=False))
+        return
     if len(sys.argv) > 2 and sys.argv[1] == "capturas":
         for id_corrida in sys.argv[2:]:
             for variante, r in analizar_capturas(CARPETA_EXPERIMENTOS / id_corrida).items():

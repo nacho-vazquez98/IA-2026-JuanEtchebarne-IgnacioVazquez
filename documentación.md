@@ -222,3 +222,12 @@ y comparar las variantes en A06.
 - **Motivo** — Contra Stratego, el 84 % de las derrotas a poca profundidad termina con una captura del rival (CNT-007). Subir el peso de `capturas` de 2 a 10 lleva las victorias a d = 1 de 29 a 48 de 49 (CNT-008).
 - **Alternativas consideradas** — Seguir la correlación de CNT-003, que ubicaba a `capturas` entre los términos menos informativos. Se descartó porque esa correlación se midió en partidas aleatorias y no anticipó lo que pasa contra un rival real.
 - **Evidencia** — CNT-007 y CNT-008, con su `analisis_capturas.json` (`experimentos_busqueda.py capturas`).
+
+### 2026-12-02 — COUNTER — Modelo del oponente en ExpectiMax y configuración propuesta
+
+- **Tarea** — C06, C11 y C12.
+- **Decisión** — ExpectiMax se compara con dos modelos de `π_oponente`: uniforme (el del teórico por defecto) y ε-greedy a un paso (`modelo_epsilon_greedy`). Se **propone** como agente final Alpha-Beta a profundidad 4 (la de Stratego) con W4 = 5·`lineas_de_3` + 5·`capturas`, orden centro y `preferir_rapidez=True`. La elección final queda a confirmar por el equipo.
+- **Motivo** — ExpectiMax uniforme pierde porque promedia una refutación del rival con varias respuestas malas (CNT-009, 11 de 11 derrotas analizadas a d = 3–4). Con ε = 0,5 mejora de 139 a 146 victorias de 147, pero el extremo ε = 0 vuelve a empeorar (CNT-010). En CNT-011, con 343 aperturas, los tres finalistas empatan dentro del error. Alpha-Beta gana todas las aperturas salvables (247 de 247), no necesita suponer cómo juega el rival y es el más barato. Entre W4 y W2 se prefiere W4 por usar solo dos términos.
+- **Alternativas consideradas** — ExpectiMax con ε = 0,5: igual de efectivo en CNT-011, pero depende de un modelo del rival calibrado contra este Stratego, y a igual profundidad cuesta unas 15 veces más tiempo (CNT-010). Alpha-Beta con más profundidad: no se midió contra Stratego porque a d = 4 ya no hay derrotas evitables. CNT-004 muestra que d = 6–7 cabe en un tiempo por jugada similar al de Stratego.
+- **Impacto o limitaciones** — Las conclusiones valen contra el Stratego oficial. Las diferencias entre finalistas no son significativas. Las duraciones totales de CNT-008 y CNT-011 no son confiables (probable suspensión de la máquina), aunque los tiempos por decisión sí lo son.
+- **Evidencia** — CNT-009, CNT-010 y CNT-011 en `experimentos/counter/registro.md`, con `analisis_capturas.json` y `analisis_aperturas.json`.

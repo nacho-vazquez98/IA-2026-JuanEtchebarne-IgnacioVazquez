@@ -292,3 +292,39 @@ El `config.json` de CNT-002 indica `5fd8882-sucio`. El código era el del commit
   - Aun con el mejor ε, ExpectiMax no supera a Alpha-Beta y cuesta unas 15 veces más tiempo a d = 4. El modelo agrega 7 evaluaciones por nodo del oponente y ExpectiMax no se poda.
   - En todos los modelos, d = 4 rinde un poco peor que d = 3. Las diferencias son de 1–3 partidas y no se investigó la causa. Queda como pregunta abierta.
 - **Próximo paso:** CNT-011 confirma a los finalistas con más partidas.
+
+### CNT-011 — Confirmación de los finalistas con 343 aperturas (C11, C12)
+
+- **Fecha / autor:** 2026-12-02 · Juan Etchebarne (con Claude Code)
+- **Tarea:** C11, C12
+- **Pregunta:** ¿se sostienen los resultados de CNT-008 a CNT-010 con más partidas? Se usan todas las aperturas de 3 jugadas (`aperturas(3)`, 343 partidas por variante). En ellas también **nuestra segunda jugada** queda forzada, a veces en una columna mala.
+- **Hipótesis:** los tres finalistas deberían ganar casi todo. Si aparecen derrotas, deberían concentrarse en aperturas donde la segunda jugada forzada ya deja una victoria forzada para el rival, más que en errores del agente.
+- **Configuración:** jugador 1, orden centro, `preferir_rapidez=True`:
+  - Alpha-Beta a profundidad 4 con W4;
+  - Alpha-Beta a profundidad 4 con W2;
+  - ExpectiMax a profundidad 3 con W4 y `π_oponente` ε-greedy (ε = 0,5), la mejor variante de CNT-010.
+
+  Commit `b631ace`.
+  - Comando: `poetry run python experimentos_busqueda.py CNT-011 --largo-apertura 3`
+  - Análisis: `poetry run python experimentos_busqueda.py capturas CNT-011` y `poetry run python experimentos_busqueda.py aperturas CNT-011`. El segundo comando calcula con Alpha-Beta a profundidad 8 (W4) si cada apertura ya es una derrota forzada para nosotros contra un rival perfecto. Escribe `analisis_aperturas.json` y tardó unos 10 minutos.
+- **Resultados:**
+
+  | Variante | Victorias / 343 | IC 95 % | Derrotas por captura | Victorias en aperturas salvables (247) | Victorias en aperturas ya perdidas (96) | Tiempo por decisión (s) |
+  |---|---:|---|---:|---:|---:|---:|
+  | Alpha-Beta d = 4, W4 | 314 | 0,881–0,941 | 28 de 29 | **247** | 67 | 0,019 |
+  | Alpha-Beta d = 4, W2 | 315 | 0,885–0,943 | 28 de 28 | **247** | 68 | 0,017 |
+  | ExpectiMax d = 3, W4, ε = 0,5 | 315 | 0,885–0,943 | 24 de 28 | 246 | 69 | 0,021 |
+
+- **Tiempo:** la corrida registró 22 025,7 s, cuando lo esperable eran unos 10 minutos. Los tiempos por decisión son normales, así que, como en CNT-008, lo más probable es una suspensión de la máquina, que no se pudo verificar. Esa duración total no debe usarse como medida de costo.
+- **Análisis:**
+  - **96 de las 343 aperturas ya son derrotas forzadas** para nosotros a profundidad 8 apenas termina la apertura, antes de cualquier decisión del agente.
+  - Todas las derrotas de los dos Alpha-Beta están en esas aperturas.
+  - ExpectiMax tiene una sola derrota evitable (`5 2 5`).
+  - Contra esas posiciones perdidas, los tres agentes igual ganan 67–69 de 96, porque Stratego no encuentra la victoria forzada.
+  - 26 aperturas las pierden los tres agentes.
+- **Conclusión:**
+  - Se confirma la hipótesis. La tasa del 92 % mide sobre todo la dificultad de las aperturas forzadas, no errores de los agentes.
+  - En las posiciones salvables, Alpha-Beta con W4 o con W2 no perdió ninguna partida.
+  - Las 49 aperturas de `aperturas(2)` dejan libre nuestra segunda jugada y por eso daban 100 %. Con 3 jugadas forzadas el banco es más exigente y más grande, pero mezcla la calidad del agente con la de la apertura. Para comparar agentes conviene separar las aperturas salvables, como se hace aquí.
+  - Los tres finalistas son equivalentes en resultados dentro del error. Alpha-Beta lo logra con una evaluación de dos términos (W4), sin necesidad de un modelo del rival y con menos costo por nodo.
+- **Próximo paso:** el equipo decide la configuración final (C12). La propuesta es Alpha-Beta, profundidad 4, W4, orden centro y `preferir_rapidez=True`.
