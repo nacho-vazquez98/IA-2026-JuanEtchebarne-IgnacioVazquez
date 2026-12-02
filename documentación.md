@@ -188,3 +188,37 @@ y comparar las variantes en A06.
 - **Alternativas consideradas** — Reutilizar la heurística de Stratego: se descartó porque es el código del rival y depende de su número de jugador interno. Pesos distintos según la etapa de la partida: se pospone porque se aparta del modelo del curso; CNT-003 sugiere que podría servir.
 - **Impacto o limitaciones** — `FuncionEvaluacion` acepta solo pesos reales finitos (los normaliza a `float` para que la cota no se desborde), los expone como solo lectura y rechaza los que permitan que `|Eval|` alcance la utilidad de una victoria. Así se garantiza `Eval(ganar) > Eval(empate) > Eval(perder)`, el primer criterio de diseño del teórico.
 - **Evidencia** — `test_heuristicas.py` (22 pruebas). Una de ellas verifica en posiciones aleatorias que `capturas` coincide exactamente con las fichas que convierte el simulador. CNT-003 mide costo y correlación de cada término: `lineas_de_3` (r = 0,21) y `centro` (r = 0,22) son los más informativos y `lineas_posibles` tiene r = 0,11.
+
+### 2026-12-02 — COUNTER — Implementación de la búsqueda adversarial
+
+- **Tarea** — C04, C05, C06 y C07.
+- **Decisión** — `ConnectFour/busqueda.py` implementa MiniMax, Alpha-Beta (Russell y Norvig, cap. 5) y ExpectiMax con profundidad acotada sobre el `Board` del simulador: los sucesores se generan con `clone()` y `add_tile()`, así la búsqueda aplica exactamente las reglas del juego, incluida la captura. `AgenteBusqueda` deduce su número de jugador por la paridad de celdas ocupadas (las capturas no cambian esa cantidad). Las columnas se exploran en orden centro (3, 2, 4, 1, 5, 0, 6). ExpectiMax recibe `π_oponente` como parámetro (uniforme por defecto).
+- **Motivo** — Reutilizar el simulador evita reimplementar la regla de captura con riesgo de diferencias. Deducir el jugador del tablero evita el problema de número de jugador que tiene Stratego (CNT-002). El orden centro reduce a la mitad los nodos de Alpha-Beta (CNT-004).
+- **Alternativas consideradas** — Recibir el jugador en el constructor, como Stratego: se descartó por ese mismo riesgo. Ordenar las jugadas con la evaluación: se deja como posible mejora, porque CNT-004 muestra margen (factor efectivo 3,7 contra el ideal de 2,65).
+- **Evidencia** — `test_busqueda.py`: victoria inmediata (también por captura), bloqueo, columna llena, última jugada, límite de profundidad, cálculo de ExpectiMax y equivalencia de Alpha-Beta con MiniMax. CNT-004: misma jugada y valor en 1 200 comparaciones; a profundidad 5, Alpha-Beta con orden centro visita el 7 % de los nodos de MiniMax.
+
+### 2026-12-02 — COUNTER — Utilidad ajustada por la distancia al final
+
+- **Tarea** — C09.
+- **Decisión** — Los agentes de búsqueda usan `preferir_rapidez=True`: un estado final a `k` jugadas de la raíz vale `±(1 000 000 + 43 − k)`, de modo que se prefiere ganar antes y perder después.
+- **Motivo** — En CNT-005 todas las derrotas venían de "rendirse": ante una derrota forzada dentro del horizonte, todas las jugadas valían −1 000 000 y se elegía la primera del orden, aunque Stratego no juega perfecto.
+- **Alternativas consideradas** — Mantener la utilidad del teórico sin ajuste (±1 000 000); se conserva como opción (`preferir_rapidez=False`) para reproducir CNT-005.
+- **Impacto o limitaciones** — Se mantiene `Eval(ganar) > Eval(no final) > Eval(perder)`, porque el valor ajustado nunca baja de la utilidad de una victoria. Alpha-Beta sigue coincidiendo con MiniMax.
+- **Evidencia** — CNT-006 repite CNT-005 cambiando solo este ajuste: de 288 a 294 victorias de 294, y entre 1,6 y 3 jugadas menos por partida. Prueba `test_busqueda.PreferirRapidez`.
+
+### 2026-12-02 — COUNTER — Protocolo de partidas y banco para comparar heurísticas
+
+- **Tarea** — C08 y C09.
+- **Decisión** — Cada variante juega como jugador 1 contra `load_enemy_agent()` en las 49 aperturas de `arena.aperturas(2)` (la primera jugada propia y la primera de Stratego quedan forzadas). Para comparar evaluaciones se baja **nuestra** profundidad (1 a 3) en lugar de cambiar de rival.
+- **Motivo** — Como los dos agentes son deterministas, sin aperturas forzadas habría una sola partida por configuración. A profundidad 4 casi todas las heurísticas ganan las 49 partidas (efecto techo en CNT-005 y CNT-006), así que el Stratego oficial no distingue entre ellas. El equipo eligió bajar nuestra profundidad para no apartarse del rival entregado.
+- **Alternativas consideradas** — Un torneo entre nuestras propias variantes, o usar `Stratego(1, 4)`, que juega mejor (CNT-002), como sparring. El equipo no las eligió (2026-12-02).
+- **Impacto o limitaciones** — Con 49 partidas por variante, las diferencias de 1–2 victorias no son significativas (intervalos de Wilson solapados). Las conclusiones sobre heurísticas valen para este rival.
+- **Evidencia** — CNT-005 a CNT-008 en `experimentos/counter/registro.md`.
+
+### 2026-12-02 — COUNTER — Peso del término de capturas
+
+- **Tarea** — C09.
+- **Decisión** — Las evaluaciones candidatas dan a `capturas` un peso igual o mayor que a `lineas_de_3`: W4 = 5·`lineas_de_3` + 5·`capturas`, y W2 = 1·`lineas_posibles` + 5·`lineas_de_3` + 2·`centro` + 10·`capturas`.
+- **Motivo** — Contra Stratego, el 84 % de las derrotas a poca profundidad termina con una captura del rival (CNT-007). Subir el peso de `capturas` de 2 a 10 lleva las victorias a d = 1 de 29 a 48 de 49 (CNT-008).
+- **Alternativas consideradas** — Seguir la correlación de CNT-003, que ubicaba a `capturas` entre los términos menos informativos. Se descartó porque esa correlación se midió en partidas aleatorias y no anticipó lo que pasa contra un rival real.
+- **Evidencia** — CNT-007 y CNT-008, con su `analisis_capturas.json` (`experimentos_busqueda.py capturas`).

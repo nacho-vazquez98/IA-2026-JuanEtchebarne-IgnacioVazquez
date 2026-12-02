@@ -241,3 +241,54 @@ El `config.json` de CNT-002 indica `5fd8882-sucio`. El código era el del commit
   - W2 y W4 son las mejores (145 y 144 de 147) y sus intervalos se solapan. W4 usa solo dos términos y es más barata por evaluación.
 - **Limitaciones:** 49 partidas por variante y profundidad. Las diferencias de 1–2 victorias no son significativas.
 - **Próximo paso:** comparar ExpectiMax con Alpha-Beta (C11) usando W2 y W4.
+
+### CNT-009 — ExpectiMax con oponente uniforme contra Alpha-Beta (C06, C11, iteración 1)
+
+- **Fecha / autor:** 2026-12-02 · Juan Etchebarne (con Claude Code)
+- **Tarea:** C06, C11
+- **Pregunta:** con las mejores evaluaciones de CNT-008 (W2 y W4), ¿ExpectiMax con `π_oponente` uniforme gana más o menos que Alpha-Beta contra el Stratego oficial, y a qué costo?
+- **Hipótesis:** Stratego no es aleatorio: busca a profundidad 4, aunque con su número de jugador mal asignado. Un modelo uniforme lo subestima, así que ExpectiMax no debería superar a Alpha-Beta. Las diferencias deberían ser chicas, porque perder con probabilidad 1/7 ya vale −142 857 y alcanza para bloquear amenazas directas. ExpectiMax no se puede podar como Alpha-Beta, así que debería visitar muchos más nodos.
+- **Configuración:** Alpha-Beta y ExpectiMax a profundidad 2, 3 y 4, con W2 y W4, `preferir_rapidez=True`, orden centro y 49 aperturas. A profundidad 1 no hay nodos del oponente y los dos algoritmos son idénticos, así que no se incluye. Commit `fb3d9c0`.
+  - Comando: `poetry run python experimentos_busqueda.py CNT-009`
+- **Resultados** (victorias de 49; nodos y tiempo por decisión):
+
+  | Algoritmo | Evaluación | d = 2 | d = 3 | d = 4 | Total (de 147) | Nodos a d = 4 | Tiempo a d = 4 (s) |
+  |---|---|---:|---:|---:|---:|---:|---:|
+  | Alpha-Beta | W2 | 48 | 49 | 49 | 146 | 292 | 0,012 |
+  | ExpectiMax | W2 | 48 | 46 | 44 | 138 | 2 431 | 0,124 |
+  | Alpha-Beta | W4 | 49 | 49 | 49 | **147** | 349 | 0,013 |
+  | ExpectiMax | W4 | 44 | 49 | 46 | 139 | 2 408 | 0,096 |
+
+- **Tiempo:** 336,7 s.
+- **Análisis de las derrotas:** en cada derrota se recorrieron las decisiones de ExpectiMax y se calculó, con Alpha-Beta a la misma profundidad, el valor MiniMax de la jugada elegida. En **las 11 derrotas a profundidad 3 y 4** hay una jugada en la que ExpectiMax eligió un movimiento con valor esperado muy alto (entre +102 000 y +571 000, porque varias respuestas del rival nos dejaban ganar), cuando el rival tenía una respuesta que le aseguraba la victoria (valor MiniMax ≈ −1 000 045). En esas posiciones Alpha-Beta elegía jugadas seguras (valores entre −13 y +18). Stratego, que busca, encontró la respuesta ganadora. A profundidad 2, las 6 derrotas vienen de posiciones que ya estaban perdidas más allá del horizonte del agente.
+- **Conclusión:**
+  - Se confirma que ExpectiMax uniforme no supera a Alpha-Beta: 277 contra 293 victorias de 294, y además cuesta entre 2 y 9 veces más nodos.
+  - El mecanismo es concreto: el promedio uniforme compensa una refutación posible con varias respuestas malas del rival. Con W2, ExpectiMax incluso **empeora al aumentar la profundidad** (48 → 46 → 44), porque se ven más líneas de este tipo.
+  - El supuesto sobre el rival es lo que perjudica a ExpectiMax contra un rival que busca.
+- **Próximo paso:** CNT-010 prueba un `π_oponente` que concentra probabilidad en la respuesta que más nos perjudica (ε-greedy a un paso).
+
+### CNT-010 — ExpectiMax con `π_oponente` ε-greedy (C11, iteración 2)
+
+- **Fecha / autor:** 2026-12-02 · Juan Etchebarne (con Claude Code)
+- **Tarea:** C06, C11
+- **Hipótesis:** CNT-009 muestra que ExpectiMax uniforme pierde por subestimar la mejor respuesta del rival. Si `π_oponente` concentra probabilidad en la respuesta que más nos perjudica, ExpectiMax debería dejar de elegir jugadas refutables y acercarse a Alpha-Beta. Con ε = 0 el modelo podría quedar demasiado seguro, porque Stratego no elige con nuestra evaluación a un paso sino con su propia búsqueda.
+- **Modelo:** `modelo_epsilon_greedy(W4, ε)`. Con probabilidad 1 − ε, el oponente juega la respuesta que minimiza W4 a un paso desde nuestro punto de vista (repartida entre empates), y con probabilidad ε juega uniforme. ε = 1 es el modelo de CNT-009.
+- **Configuración:** ExpectiMax con W4, profundidad 2–4, ε ∈ {0,5; 0,2; 0}, `preferir_rapidez=True`, orden centro, 49 aperturas. Commit `61707c8`.
+  - Comando: `poetry run python experimentos_busqueda.py CNT-010`
+  - El `config.json` dice `61707c8-sucio` porque durante la corrida se editó `documentación.md`. El código ejecutado es el del commit, sin cambios.
+- **Resultados** (victorias de 49):
+
+  | Modelo | d = 2 | d = 3 | d = 4 | Total (de 147) | Nodos a d = 4 | Tiempo a d = 4 (s) |
+  |---|---:|---:|---:|---:|---:|---:|
+  | ε = 1, uniforme (CNT-009) | 44 | 49 | 46 | 139 | 2 408 | 0,096 |
+  | ε = 0,5 | 49 | 49 | 48 | **146** | 2 360 | 0,193 |
+  | ε = 0,2 | 49 | 49 | 47 | 145 | 2 372 | 0,205 |
+  | ε = 0, greedy puro | 49 | 46 | 45 | 140 | 2 393 | 0,202 |
+  | Alpha-Beta W4 (CNT-009) | 49 | 49 | 49 | **147** | 349 | 0,013 |
+
+- **Tiempo:** 357,1 s.
+- **Conclusión:**
+  - Se confirman las dos partes de la hipótesis: concentrar probabilidad en la mejor respuesta del rival mejora a ExpectiMax (139 → 146), pero el extremo ε = 0 vuelve a empeorar (140). El resultado tiene forma de U: conviene un modelo intermedio entre "el rival juega al azar" y "el rival juega lo que nosotros creemos mejor a un paso".
+  - Aun con el mejor ε, ExpectiMax no supera a Alpha-Beta y cuesta unas 15 veces más tiempo a d = 4. El modelo agrega 7 evaluaciones por nodo del oponente y ExpectiMax no se poda.
+  - En todos los modelos, d = 4 rinde un poco peor que d = 3. Las diferencias son de 1–3 partidas y no se investigó la causa. Queda como pregunta abierta.
+- **Próximo paso:** CNT-011 confirma a los finalistas con más partidas.

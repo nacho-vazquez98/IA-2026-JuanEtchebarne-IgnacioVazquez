@@ -314,8 +314,37 @@ def cnt_010(largo_apertura):
     return configuracion, filas, {"variantes": resumir_torneo(filas)}
 
 
+def cnt_011(largo_apertura):
+    """C11 y C12: confirmación de los finalistas con más aperturas."""
+    w2 = FuncionEvaluacion(VARIANTES_ITERACION_4["W2_lp1_l3_5_c2_cap10"], nombre="W2")
+    w4 = FuncionEvaluacion(VARIANTES_ITERACION_4["W4_l3_5_cap5"], nombre="W4")
+    modelo = modelo_epsilon_greedy(w4, 0.5)
+    variantes = {
+        "alfabeta_d4_W4": lambda: AgenteBusqueda(w4, 4, "alfabeta", "centro", preferir_rapidez=True),
+        "alfabeta_d4_W2": lambda: AgenteBusqueda(w2, 4, "alfabeta", "centro", preferir_rapidez=True),
+        "expectimax_d3_W4_eps0.5": lambda: AgenteBusqueda(
+            w4, 3, "expectimax", "centro", modelo_oponente=modelo, preferir_rapidez=True),
+    }
+    filas = torneo_contra_stratego("CNT-011", variantes, largo_apertura)
+    configuracion = {
+        "pregunta": (
+            "¿Se sostienen los resultados de los finalistas de CNT-008 a CNT-010 con más "
+            "partidas (todas las aperturas de 3 jugadas)?"
+        ),
+        "variantes": {
+            "alfabeta_d4_W4": "Alpha-Beta, profundidad 4 (la de Stratego), W4",
+            "alfabeta_d4_W2": "Alpha-Beta, profundidad 4, W2",
+            "expectimax_d3_W4_eps0.5": "ExpectiMax, profundidad 3, W4, π ε-greedy con ε = 0,5",
+        },
+        "comun": "orden centro, preferir_rapidez=True, jugador 1",
+        "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+        "aperturas": f"arena.aperturas({largo_apertura}): {7 ** largo_apertura} partidas por variante",
+    }
+    return configuracion, filas, {"variantes": resumir_torneo(filas)}
+
+
 EXPERIMENTOS_TORNEO = {"CNT-005": cnt_005, "CNT-006": cnt_006, "CNT-007": cnt_007, "CNT-008": cnt_008,
-                       "CNT-009": cnt_009, "CNT-010": cnt_010}
+                       "CNT-009": cnt_009, "CNT-010": cnt_010, "CNT-011": cnt_011}
 
 
 def capturas_por_jugada(jugadas):
