@@ -1,0 +1,220 @@
+"""Pruebas de MiniMax, Alpha-Beta y ExpectiMax (C04–C07).
+
+Ejecutar desde ``ConnectFour/``: ``poetry run python -m unittest test_busqueda``.
+"""
+import random
+import unittest
+
+from agentes_base import AgenteAleatorio
+from arena import jugar_contra_stratego, jugar_partida
+from board import Board
+from busqueda import (
+    ALGORITMOS, ORDEN_CENTRO, ORDEN_NATURAL, AgenteBusqueda, Buscador, jugador_en_turno, sucesor,
+)
+from heuristicas import UTILIDAD_VICTORIA, FuncionEvaluacion
+
+EVAL = FuncionEvaluacion({"lineas_posibles": 1, "lineas_de_3": 5, "centro": 2})
+
+
+def tablero_con(jugadas):
+    """Aplica ``(columna, jugador)`` en orden, sin alternar turnos automáticamente."""
+    tablero = Board(6, 7)
+    for columna, jugador in jugadas:
+        tablero.add_tile(columna, jugador)
+    return tablero
+
+
+def tablero_alternado(columnas):
+    tablero, jugador = Board(6, 7), 1
+    for columna in columnas:
+        tablero.add_tile(columna, jugador)
+        jugador = 2 if jugador == 1 else 1
+    return tablero
+
+
+def posiciones_aleatorias(cantidad, semilla=0):
+    """Estados no finales alcanzados con jugadas aleatorias, de largo variado."""
+    rng, posiciones = random.Random(semilla), []
+    while len(posiciones) < cantidad:
+        tablero, jugador = Board(6, 7), 1
+        for _ in range(rng.randint(0, 20)):
+            tablero.add_tile(rng.choice(tablero.get_posible_actions()), jugador)
+            jugador = 2 if jugador == 1 else 1
+            if tablero.is_final():
+                break
+        if not tablero.is_final():
+            posiciones.append(tablero)
+    return posiciones
+
+
+class Turno(unittest.TestCase):
+    def test_paridad_de_celdas_ocupadas(self):
+        self.assertEqual(jugador_en_turno(Board(6, 7)), 1)
+        self.assertEqual(jugador_en_turno(tablero_alternado([3])), 2)
+        self.assertEqual(jugador_en_turno(tablero_alternado([3, 3])), 1)
+
+    def test_las_capturas_no_alteran_el_turno(self):
+        tablero = tablero_alternado([0, 1, 2])  # el jugador 1 captura la ficha de la columna 1
+        self.assertEqual(tablero[5][1], 1)
+        self.assertEqual(jugador_en_turno(tablero), 2)
+
+    def test_sucesor_no_modifica_el_original(self):
+        tablero = tablero_alternado([3, 2])
+        copia = tablero.clone()
+        sucesor(tablero, 4, 1)
+        self.assertEqual(tablero, copia)
+
+
+class Decisiones(unittest.TestCase):
+    """Tableros conocidos que todos los algoritmos deben resolver."""
+
+    def decisiones(self, tablero, profundidades=(1, 2, 3)):
+        jugador = jugador_en_turno(tablero)
+        for algoritmo in ALGORITMOS:
+            for d in profundidades:
+                for orden in (ORDEN_NATURAL, ORDEN_CENTRO):
+                    accion, valor, _ = Buscador(EVAL, jugador, orden).decidir(tablero, d, algoritmo)
+                    yield (algoritmo, d, orden), accion, valor
+
+    def test_gana_de_inmediato(self):
+        # Jugador 1 con tres fichas en la fila inferior (columnas 0-2); juega 1.
+        tablero = tablero_con([(0, 1), (4, 2), (1, 1), (4, 2), (2, 1), (5, 2)])
+        for caso, accion, valor in self.decisiones(tablero):
+            with self.subTest(caso=caso):
+                self.assertEqual(accion, 3)
+                self.assertEqual(valor, UTILIDAD_VICTORIA)
+
+    def test_gana_mediante_una_captura(self):
+        # Regla del simulador: jugar en 3 encierra la ficha rival de la columna 2
+        # y forma cinco en línea. Hay 4 celdas ocupadas: le toca al jugador 1.
+        tablero = tablero_con([(0, 1), (1, 1), (2, 2), (4, 1)])
+        self.assertEqual(jugador_en_turno(tablero), 1)
+        for caso, accion, valor in self.decisiones(tablero, profundidades=(1, 2)):
+            with self.subTest(caso=caso):
+                self.assertEqual(accion, 3)
+                self.assertEqual(valor, UTILIDAD_VICTORIA)
+
+    def test_bloquea_la_amenaza_del_oponente(self):
+        # El jugador 2 tiene tres en la fila inferior (columnas 4-6) y le toca al 1.
+        tablero = tablero_con([(0, 1), (4, 2), (0, 1), (5, 2), (2, 1), (6, 2)])
+        self.assertEqual(jugador_en_turno(tablero), 1)
+        for caso, accion, _ in self.decisiones(tablero, profundidades=(2, 3)):
+            with self.subTest(caso=caso):
+                self.assertEqual(accion, 3)
+
+    def test_nunca_elige_una_columna_llena(self):
+        tablero = tablero_alternado([3, 3, 3, 3, 3, 3])
+        self.assertNotIn(3, tablero.get_posible_actions())
+        for caso, accion, _ in self.decisiones(tablero):
+            with self.subTest(caso=caso):
+                self.assertIn(accion, tablero.get_posible_actions())
+
+    def test_ultima_jugada_disponible(self):
+        # Tablero lleno sin cuatro en línea (filas alternadas A/B), con la celda
+        # superior de la columna 6 vacía. Hay 41 celdas ocupadas: le toca al 2.
+        a, b = [1, 1, 2, 2, 1, 1, 2], [2, 2, 1, 1, 2, 2, 1]
+        tablero = Board(6, 7)
+        tablero._grid[:] = [a, b, a, b, a, b]
+        tablero._grid[0][6] = 0
+        tablero._empty_spaces = 1
+        self.assertFalse(tablero.is_final())
+        self.assertEqual(tablero.get_posible_actions(), [6])
+        for caso, accion, _ in self.decisiones(tablero):
+            with self.subTest(caso=caso):
+                self.assertEqual(accion, 6)
+
+    def test_rechaza_tablero_final_y_profundidad_invalida(self):
+        tablero = tablero_con([(0, 1), (4, 2), (1, 1), (4, 2), (2, 1), (5, 2), (3, 1)])
+        self.assertTrue(tablero.is_final())
+        with self.assertRaises(ValueError):
+            Buscador(EVAL, 2).decidir(tablero, 2, "minimax")
+        with self.assertRaises(ValueError):
+            Buscador(EVAL, 1).decidir(Board(6, 7), 0, "minimax")
+        with self.assertRaises(ValueError):
+            Buscador(EVAL, 1).decidir(Board(6, 7), 2, "otro")
+        for d in (0, -1, 1.5, True):
+            with self.subTest(d=d), self.assertRaises(ValueError):
+                AgenteBusqueda(EVAL, d)
+
+
+class LimiteDeProfundidad(unittest.TestCase):
+    def test_cantidad_de_nodos_y_hojas_de_minimax_en_tablero_vacio(self):
+        for d, nodos in ((1, 1 + 7), (2, 1 + 7 + 49), (3, 1 + 7 + 49 + 343)):
+            with self.subTest(d=d):
+                buscador = Buscador(EVAL, 1)
+                buscador.decidir(Board(6, 7), d, "minimax")
+                self.assertEqual(buscador.estadisticas.nodos, nodos)
+                self.assertEqual(buscador.estadisticas.hojas, 7 ** d)
+
+    def test_profundidad_1_evalua_cada_sucesor(self):
+        tablero = tablero_alternado([3, 2, 3])
+        _, _, valores = Buscador(EVAL, 2).decidir(tablero, 1, "minimax")
+        for a, v in valores.items():
+            self.assertEqual(v, EVAL(sucesor(tablero, a, 2), 2))
+
+
+class AlphaBeta(unittest.TestCase):
+    def test_conserva_valor_y_decision_de_minimax(self):
+        for indice, tablero in enumerate(posiciones_aleatorias(25)):
+            jugador = jugador_en_turno(tablero)
+            for d in (1, 2, 3, 4):
+                for orden in (ORDEN_NATURAL, ORDEN_CENTRO):
+                    mm, ab = Buscador(EVAL, jugador, orden), Buscador(EVAL, jugador, orden)
+                    a_mm, v_mm, _ = mm.decidir(tablero, d, "minimax")
+                    a_ab, v_ab, _ = ab.decidir(tablero, d, "alfabeta")
+                    with self.subTest(posicion=indice, d=d, orden=orden[0]):
+                        self.assertEqual((a_ab, v_ab), (a_mm, v_mm))
+                        self.assertLessEqual(ab.estadisticas.nodos, mm.estadisticas.nodos)
+
+
+class ExpectiMax(unittest.TestCase):
+    def test_profundidad_2_promedia_las_respuestas_del_oponente(self):
+        tablero = tablero_alternado([3, 2, 4])
+        jugador = jugador_en_turno(tablero)
+        _, _, valores = Buscador(EVAL, jugador).decidir(tablero, 2, "expectimax")
+        for a, v in valores.items():
+            hijo = sucesor(tablero, a, jugador)
+            if hijo.is_final():
+                esperado = EVAL(hijo, jugador)
+            else:
+                respuestas = [EVAL(sucesor(hijo, b, 3 - jugador), jugador)
+                              for b in hijo.get_posible_actions()]
+                esperado = sum(respuestas) / len(respuestas)
+            self.assertAlmostEqual(v, esperado)
+
+    def test_modelo_que_concentra_la_probabilidad_en_la_mejor_respuesta_equivale_a_minimax(self):
+        """Si π_oponente pone probabilidad 1 en la respuesta que minimiza, ExpectiMax = MiniMax."""
+        def modelo_minimizador(board, acciones, jugador_oponente):
+            yo = 3 - jugador_oponente
+            valores = [Buscador(EVAL, yo).minimax(sucesor(board, a, jugador_oponente), 0, yo)
+                       for a in acciones]
+            mejor = valores.index(min(valores))
+            return [1.0 if i == mejor else 0.0 for i in range(len(acciones))]
+
+        for tablero in posiciones_aleatorias(10, semilla=3):
+            jugador = jugador_en_turno(tablero)
+            em = Buscador(EVAL, jugador, modelo_oponente=modelo_minimizador)
+            self.assertEqual(em.decidir(tablero, 2, "expectimax")[:2],
+                             Buscador(EVAL, jugador).decidir(tablero, 2, "minimax")[:2])
+
+
+class Partidas(unittest.TestCase):
+    def test_juega_partidas_legales_como_jugador_1_y_2(self):
+        for algoritmo in ALGORITMOS:
+            with self.subTest(algoritmo=algoritmo):
+                agente = AgenteBusqueda(EVAL, 2, algoritmo)
+                resultado = jugar_partida(agente, AgenteAleatorio(0))
+                self.assertIn(resultado.ganador, (0, 1, 2))
+                self.assertEqual(agente.jugador, 1)
+                agente = AgenteBusqueda(EVAL, 2, algoritmo)
+                jugar_partida(AgenteAleatorio(1), agente)
+                self.assertEqual(agente.jugador, 2)
+                self.assertGreater(agente.acumuladas.nodos, 0)
+
+    def test_partida_completa_contra_stratego(self):
+        resultado = jugar_contra_stratego(AgenteBusqueda(EVAL, 3, "alfabeta"))
+        self.assertIn(resultado.ganador, (0, 1, 2))
+
+
+if __name__ == "__main__":
+    unittest.main()
