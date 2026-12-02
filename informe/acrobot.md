@@ -86,6 +86,25 @@ réplica truncó los 1.000 episodios de validación. Se conservaron la
 angular y la directa uniforme para la búsqueda de hiperparámetros.
 [Segunda iteración de A06](../experimentos/acrobot/registro.md#acr-011-a-acr-013--segunda-iteración-formal-de-grillas)
 
+En la búsqueda de hiperparámetros, nueve combinaciones se probaron
+primero con un horizonte corto. La ronda siguiente replicó cuatro
+configuraciones durante 500 episodios en la grilla angular. La combinación
+α = 0,25, γ = 0,995 y ε final = 0,20 obtuvo −277,12 de retorno greedy
+medio y 99 % de éxito. Mejoró 91,69 puntos en promedio frente a la
+configuración de referencia y la superó en los tres pares de semillas.
+Se seleccionó para confirmar el resultado con 10.000 episodios y las dos
+grillas conservadas. [Registro de A07](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/15)
+
+La primera ronda emparejada de Dyna-Q mantuvo la grilla angular, los
+parámetros de referencia y 500 episodios. El retorno con 0, 5 y 15 pasos
+de planificación fue −368,81, −479,12 y −423,01, respectivamente. Los
+tres controles con cero pasos reprodujeron las tablas y trayectorias de
+Q-Learning. Las variantes con planificación acumularon más actualizaciones
+y tiempo por interacción real, con un retorno medio menor en esta ronda.
+Las alternativas favorecieron a Dyna-Q para una de las tres semillas.
+Esta variación motivó ensayar un paso de planificación y comprobar el
+efecto de cambiar la grilla. [Registro de A11](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/17)
+
 ## Datos para cerrar el informe
 
 Completar la secuencia de hiperparámetros de Q-Learning y las
