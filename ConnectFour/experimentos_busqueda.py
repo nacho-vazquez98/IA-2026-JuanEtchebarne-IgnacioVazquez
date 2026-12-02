@@ -15,8 +15,9 @@ import time
 from pathlib import Path
 
 from agentes_base import AgenteAleatorio
-from arena import jugar_partida
-from busqueda import ORDENES, Buscador, jugador_en_turno
+from arena import aperturas, jugar_contra_stratego, jugar_partida
+from busqueda import ORDENES, AgenteBusqueda, Buscador, jugador_en_turno
+from experimentos_base import fila_partida, resumir
 from experimentos_heuristicas import posiciones_de_partida
 from heuristicas import FuncionEvaluacion
 from registro import CARPETA_EXPERIMENTOS, borrar_si_falla, guardar_corrida, reservar_carpeta
@@ -118,22 +119,87 @@ def cnt_004(posiciones, profundidades_minimax, profundidades_alfabeta):
     return configuracion, filas, resumen
 
 
+def torneo_contra_stratego(experimento, variantes, largo_apertura):
+    """Juega cada variante contra el Stratego oficial en todas las aperturas de ``largo_apertura``.
+
+    ``variantes`` mapea nombre -> función sin argumentos que crea un agente nuevo
+    (uno por partida, para que las estadísticas no se mezclen).
+    """
+    filas = []
+    for variante, crear in variantes.items():
+        for indice, apertura in enumerate(aperturas(largo_apertura)):
+            agente = crear()
+            resultado = jugar_contra_stratego(agente, apertura=apertura)
+            fila = fila_partida(experimento, variante, indice, None, 1, resultado)
+            fila["apertura"] = " ".join(map(str, apertura))
+            fila["decisiones"] = agente.decisiones
+            fila["nodos_por_decision"] = round(agente.acumuladas.nodos / max(agente.decisiones, 1), 1)
+            filas.append(fila)
+    return filas
+
+
+def resumir_torneo(filas):
+    resumen = resumir(filas)
+    for variante, datos in resumen.items():
+        grupo = [f for f in filas if f["variante"] == variante]
+        datos["nodos_por_decision_media"] = round(statistics.fmean(f["nodos_por_decision"] for f in grupo), 1)
+        datos["tiempo_max_por_jugada_s"] = max(f["tiempo_max_s"] for f in grupo)
+        datos["aperturas_perdidas"] = [f["apertura"] for f in grupo if f["desenlace"] == "derrota"]
+    return resumen
+
+
+def agente(pesos, profundidad=4, algoritmo="alfabeta", orden="centro", **kwargs):
+    nombre = "+".join(f"{w}*{t}" for t, w in pesos.items())
+    evaluacion = FuncionEvaluacion(pesos, nombre=nombre)
+    return lambda: AgenteBusqueda(evaluacion, profundidad, algoritmo, orden, **kwargs)
+
+
+def cnt_005(largo_apertura):
+    """C09, iteración 1: cada término de evaluación por separado y dos combinaciones."""
+    variantes = {
+        "H0_lineas_posibles": agente({"lineas_posibles": 1}),
+        "H1_lineas_de_3": agente({"lineas_de_3": 1}),
+        "H2_centro": agente({"centro": 1}),
+        "H3_capturas": agente({"capturas": 1}),
+        "H4_lp1_l3_5_c2": agente({"lineas_posibles": 1, "lineas_de_3": 5, "centro": 2}),
+        "H5_lp1_l3_5_c2_cap2": agente({"lineas_posibles": 1, "lineas_de_3": 5, "centro": 2, "capturas": 2}),
+    }
+    filas = torneo_contra_stratego("CNT-005", variantes, largo_apertura)
+    configuracion = {
+        "pregunta": (
+            "Con Alpha-Beta a la misma profundidad que Stratego (4), ¿qué términos de "
+            "evaluación, solos o combinados, ganan más partidas contra el Stratego oficial?"
+        ),
+        "agente": "AgenteBusqueda(alfabeta, profundidad 4, orden centro) como jugador 1",
+        "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+        "aperturas": f"arena.aperturas({largo_apertura}): {7 ** largo_apertura} partidas por variante",
+        "variantes": list(variantes),
+    }
+    return configuracion, filas, {"variantes": resumir_torneo(filas)}
+
+
 def lista_de_enteros(texto):
     return [int(x) for x in texto.split(",")]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("experimento", choices=["CNT-004"])
-    parser.add_argument("--posiciones", type=int, default=60)
-    parser.add_argument("--profundidades-minimax", type=lista_de_enteros, default=[1, 2, 3, 4, 5])
-    parser.add_argument("--profundidades-alfabeta", type=lista_de_enteros, default=[1, 2, 3, 4, 5, 6, 7])
+    parser.add_argument("experimento", choices=["CNT-004", "CNT-005"])
+    parser.add_argument("--posiciones", type=int, default=60, help="CNT-004")
+    parser.add_argument("--profundidades-minimax", type=lista_de_enteros, default=[1, 2, 3, 4, 5],
+                        help="CNT-004")
+    parser.add_argument("--profundidades-alfabeta", type=lista_de_enteros,
+                        default=[1, 2, 3, 4, 5, 6, 7], help="CNT-004")
+    parser.add_argument("--largo-apertura", type=int, default=2,
+                        help="partidas contra Stratego: jugadas forzadas al inicio")
     parser.add_argument("--id", dest="id_salida",
                         help="carpeta de salida (por defecto, el ID del experimento)")
     parser.add_argument("--carpeta-base", type=Path, default=CARPETA_EXPERIMENTOS)
     args = parser.parse_args()
     if args.posiciones < 1:
         parser.error("--posiciones debe ser al menos 1.")
+    if not 0 <= args.largo_apertura <= 4:
+        parser.error("--largo-apertura debe estar entre 0 y 4.")
 
     id_salida = args.id_salida or args.experimento
     try:
@@ -143,17 +209,25 @@ def main():
 
     with borrar_si_falla(reservada):
         inicio = time.perf_counter()
-        configuracion, filas, resumen = cnt_004(
-            args.posiciones, args.profundidades_minimax, args.profundidades_alfabeta)
+        if args.experimento == "CNT-004":
+            configuracion, filas, resumen = cnt_004(
+                args.posiciones, args.profundidades_minimax, args.profundidades_alfabeta)
+        else:
+            configuracion, filas, resumen = cnt_005(args.largo_apertura)
         resumen["duracion_total_s"] = round(time.perf_counter() - inicio, 1)
         carpeta = guardar_corrida(id_salida, configuracion, filas, resumen, carpeta_base=args.carpeta_base)
 
-    print(f"{id_salida}: {len(filas)} mediciones en {resumen['duracion_total_s']} s -> {carpeta}")
-    for g in resumen["grupos"]:
+    print(f"{id_salida}: {len(filas)} filas en {resumen['duracion_total_s']} s -> {carpeta}")
+    for g in resumen.get("grupos", []):
         print(f"  {g['evaluacion']:15} {g['orden']:7} {g['algoritmo']:8} d={g['profundidad']}  "
               f"nodos={g['nodos_media']:>10}  b*={g['factor_ramificacion_efectivo']:<6} "
               f"t={g['segundos_media']:<8} frac={g['fraccion_nodos_vs_minimax_media']}  "
               f"coinciden={g['coincide_accion']}/{g['comparadas_con_minimax']}")
+    for variante, d in resumen.get("variantes", {}).items():
+        print(f"  {variante:24} V/E/D={d['victorias']}/{d['empates']}/{d['derrotas']}  "
+              f"tasa={d['tasa_victoria']} IC={d['ic95_tasa_victoria']}  jugadas={d['jugadas_promedio']}  "
+              f"t={d['tiempo_medio_por_jugada_s']}s  nodos={d['nodos_por_decision_media']}  "
+              f"perdidas={d['aperturas_perdidas']}")
 
 
 if __name__ == "__main__":
