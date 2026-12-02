@@ -201,7 +201,28 @@ def cnt_006(largo_apertura):
     return configuracion, filas, {"variantes": resumir_torneo(filas)}
 
 
-EXPERIMENTOS_TORNEO = {"CNT-005": cnt_005, "CNT-006": cnt_006}
+def cnt_007(largo_apertura):
+    """C09, iteración 3: menos profundidad para que la evaluación pese más."""
+    variantes = {
+        f"d{d}_{n}": agente(p, profundidad=d, preferir_rapidez=True)
+        for d in (1, 2, 3) for n, p in VARIANTES_ITERACION_1.items()
+    }
+    filas = torneo_contra_stratego("CNT-007", variantes, largo_apertura)
+    configuracion = {
+        "pregunta": (
+            "CNT-005 y CNT-006 tienen efecto techo a profundidad 4. Con menos búsqueda, "
+            "¿qué heurísticas se distinguen contra el Stratego oficial?"
+        ),
+        "agente": ("AgenteBusqueda(alfabeta, profundidad 1, 2 o 3, orden centro, "
+                   "preferir_rapidez=True) como jugador 1"),
+        "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+        "aperturas": f"arena.aperturas({largo_apertura}): {7 ** largo_apertura} partidas por variante",
+        "variantes": list(variantes),
+    }
+    return configuracion, filas, {"variantes": resumir_torneo(filas)}
+
+
+EXPERIMENTOS_TORNEO = {"CNT-005": cnt_005, "CNT-006": cnt_006, "CNT-007": cnt_007}
 
 
 def lista_de_enteros(texto):
