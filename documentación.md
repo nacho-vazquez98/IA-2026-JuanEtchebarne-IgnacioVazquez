@@ -230,6 +230,18 @@ y comparar las variantes en A06.
   vuelve a comparar las grillas angular y directa uniforme.
 - **Evidencia** — [Registro, resultados y protocolo de A07](experimentos/acrobot/A07/registro.md).
 
+### 2026-12-02 — ACROBAT — Selección exploratoria de hiperparámetros
+
+- **Tarea** — A07, ronda de 500 episodios con tres semillas.
+- **Decisión** — Confirmar la combinación α = 0,25, γ = 0,995 y
+  ε final = 0,20 en las dos grillas de A06. Mejoró el retorno greedy
+  frente al control en las tres semillas, con +91,69 puntos de media.
+- **Alternativas** — Las otras dos configuraciones redujeron el retorno
+  medio. El horizonte abreviado sirve para seleccionar candidatos a
+  confirmar. La elección final requiere la comparación formal con
+  10.000 episodios y validación de 1.000.
+- **Evidencia** — [Registro y resultados de A07](experimentos/acrobot/A07/registro.md#acr-029-a-acr-040--resultados-de-la-ronda-exploratoria).
+
 ## COUNTER — Connect Four (Minimax, Alpha-Beta y Expectimax)
 
 ### 2026-11-24 — COUNTER — Rival oficial y protocolo base de partidas

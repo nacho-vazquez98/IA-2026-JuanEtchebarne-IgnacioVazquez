@@ -53,7 +53,7 @@ corresponden, en ese orden, a `ACR-014` a `ACR-022`.
 
 ## Ronda exploratoria con tres semillas
 
-Queda pendiente hasta que se integre el
+Se ejecutó después de integrar el
 [PR #12 de A06](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/12).
 Las cuatro configuraciones se prueban en la grilla angular con las mismas
 semillas en cada fase.
@@ -97,4 +97,54 @@ Para ejecutar una fase se indica `--salida` con una carpeta nueva. La
 ```sh
 poetry run python -B ../experimentos/acrobot/A07/ejecutar.py piloto --salida ../.CODEX/a07-piloto-reproducido
 poetry run python -B ../experimentos/acrobot/A07/ejecutar.py ronda-1 --salida ../.CODEX/a07-ronda-1
+```
+
+## ACR-029 a ACR-040 — Resultados de la ronda exploratoria
+
+- **Fecha y procedencia** — 2026-12-02 (UTC), Codex en Cloud, código
+  `245c67b`. Las 12 corridas entrenaron 500 episodios y evaluaron 100
+  en las semillas de validación del diseño anterior.
+- **Hipótesis** — Replicar la ventaja de ACR-018 y ACR-020 sobre la
+  referencia y determinar si una combinación intermedia conserva el
+  beneficio. Cada variante compartió semilla de entorno y agente con
+  el control de hiperparámetros de A06.
+- **Costo medido** — En conjunto se registraron 3.471.521 interacciones
+  de entrenamiento y 500.024 de validación. La suma de los tiempos
+  internos de las fases fue 396,55 s de entrenamiento y 53,61 s de
+  validación. A07 y A11 se ejecutaron en paralelo en Cloud.
+
+| Configuración | IDs en orden de semilla | Retorno greedy medio ± desviación muestral | Éxito greedy | Diferencia media vs. control |
+| --- | --- | ---: | ---: | ---: |
+| Referencia A06 | [029](../ACR-029/), [033](../ACR-033/), [037](../ACR-037/) | −368,81 ± 91,35 | 88,67 % | 0,00 |
+| ACR-018 | [030](../ACR-030/), [034](../ACR-034/), [038](../ACR-038/) | −277,12 ± 50,02 | 99,00 % | +91,69 |
+| ACR-020 | [031](../ACR-031/), [035](../ACR-035/), [039](../ACR-039/) | −482,78 ± 59,67 | 86,67 % | −113,97 |
+| Intermedia | [032](../ACR-032/), [036](../ACR-036/), [040](../ACR-040/) | −534,72 ± 161,65 | 58,33 % | −165,91 |
+| Aleatoria ACR-003 (mismas 100 semillas) | [003](../ACR-003/) | −697,14 | 5,00 % | — |
+
+Las diferencias de ACR-018 respecto al control fueron +85,51, +141,92 y
++47,64 puntos (desviación muestral de 47,44). Los dos casos de mejor
+retorno en el piloto se separaron al aumentar el horizonte y las
+réplicas. ACR-020 empeoró la media, y la variante intermedia truncó
+los 100 episodios de validación de la semilla de entrenamiento 20.000.
+El descenso de ε se completó en 500 episodios, por lo que la diferencia
+puede cambiar al distribuirlo sobre 10.000.
+
+**Decisión** — Confirmar ACR-018 (α = 0,25, γ = 0,995, ε final = 0,20)
+en las grillas angular y directa uniforme, con tres réplicas de 10.000
+episodios y validación de 1.000 por grilla. Reutilizar ACR-002 y
+ACR-004–008 como controles en las mismas semillas y comparar contra la
+referencia aleatoria. La confirmación agrega seis entrenamientos y no
+usa el conjunto final de evaluación. ACR-020 y la intermedia quedan
+registradas como variantes descartadas en esta etapa.
+
+**Evidencia** — [Métricas por réplica](ronda-1/replicas.csv) y
+[resumen emparejado](ronda-1/resumen.json). Se verificaron los CSV y las
+12 huellas SHA-256. El agregado calculado a partir de la salida de la
+ronda y el obtenido de los datos archivados son idénticos.
+
+Desde `Acrobot/`, con una ruta de salida nueva en `.CODEX`:
+
+```sh
+poetry run python -B ../experimentos/acrobot/A07/analizar_ronda.py \
+    --archivado ../experimentos/acrobot ../.CODEX/a07-ronda-1-recalculo
 ```
