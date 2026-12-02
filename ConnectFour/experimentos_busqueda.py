@@ -222,7 +222,40 @@ def cnt_007(largo_apertura):
     return configuracion, filas, {"variantes": resumir_torneo(filas)}
 
 
-EXPERIMENTOS_TORNEO = {"CNT-005": cnt_005, "CNT-006": cnt_006, "CNT-007": cnt_007}
+VARIANTES_ITERACION_4 = {
+    "W0_lp1_l3_5_c2_cap2": {"lineas_posibles": 1, "lineas_de_3": 5, "centro": 2, "capturas": 2},
+    "W1_lp1_l3_5_c2_cap5": {"lineas_posibles": 1, "lineas_de_3": 5, "centro": 2, "capturas": 5},
+    "W2_lp1_l3_5_c2_cap10": {"lineas_posibles": 1, "lineas_de_3": 5, "centro": 2, "capturas": 10},
+    "W3_lp1_l3_5_cap5": {"lineas_posibles": 1, "lineas_de_3": 5, "capturas": 5},
+    "W4_l3_5_cap5": {"lineas_de_3": 5, "capturas": 5},
+    "W5_l3_1_cap1": {"lineas_de_3": 1, "capturas": 1},
+}
+
+
+def cnt_008(largo_apertura):
+    """C09, iteración 4: más peso a capturas y menos a centro."""
+    variantes = {
+        f"d{d}_{n}": agente(p, profundidad=d, preferir_rapidez=True)
+        for d in (1, 2, 3) for n, p in VARIANTES_ITERACION_4.items()
+    }
+    filas = torneo_contra_stratego("CNT-008", variantes, largo_apertura)
+    configuracion = {
+        "pregunta": (
+            "En CNT-007 el 84 % de las derrotas termina con una captura de Stratego y "
+            "capturas sola es la mejor a profundidad 1. ¿Mejora la combinación si se sube "
+            "el peso de capturas y se quita centro?"
+        ),
+        "agente": ("AgenteBusqueda(alfabeta, profundidad 1, 2 o 3, orden centro, "
+                   "preferir_rapidez=True) como jugador 1"),
+        "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+        "aperturas": f"arena.aperturas({largo_apertura}): {7 ** largo_apertura} partidas por variante",
+        "variantes": {n: p for n, p in VARIANTES_ITERACION_4.items()},
+        "referencia": "W0 = H5 de CNT-007",
+    }
+    return configuracion, filas, {"variantes": resumir_torneo(filas)}
+
+
+EXPERIMENTOS_TORNEO = {"CNT-005": cnt_005, "CNT-006": cnt_006, "CNT-007": cnt_007, "CNT-008": cnt_008}
 
 
 def lista_de_enteros(texto):
