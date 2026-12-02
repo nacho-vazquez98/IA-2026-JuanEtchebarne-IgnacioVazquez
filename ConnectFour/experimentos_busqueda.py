@@ -22,7 +22,7 @@ from pathlib import Path
 from agentes_base import AgenteAleatorio
 from arena import aperturas, jugar_contra_stratego, jugar_partida
 from board import Board
-from busqueda import ORDENES, AgenteBusqueda, Buscador, jugador_en_turno
+from busqueda import ORDENES, AgenteBusqueda, Buscador, jugador_en_turno, modelo_epsilon_greedy
 from experimentos_base import fila_partida, resumir
 from experimentos_heuristicas import posiciones_de_partida
 from heuristicas import FuncionEvaluacion
@@ -285,8 +285,37 @@ def cnt_009(largo_apertura):
     return configuracion, filas, {"variantes": resumir_torneo(filas)}
 
 
+def cnt_010(largo_apertura):
+    """C11, iteración 2: ExpectiMax con π_oponente ε-greedy a un paso."""
+    pesos = VARIANTES_ITERACION_4["W4_l3_5_cap5"]
+    evaluacion = FuncionEvaluacion(pesos, nombre="W4")
+    variantes = {}
+    for epsilon in (0.5, 0.2, 0.0):
+        for d in (2, 3, 4):
+            modelo = modelo_epsilon_greedy(evaluacion, epsilon)
+            variantes[f"expectimax_d{d}_W4_eps{epsilon}"] = (
+                lambda d=d, modelo=modelo: AgenteBusqueda(
+                    evaluacion, d, "expectimax", "centro", modelo_oponente=modelo, preferir_rapidez=True))
+    filas = torneo_contra_stratego("CNT-010", variantes, largo_apertura)
+    configuracion = {
+        "pregunta": (
+            "En CNT-009 ExpectiMax uniforme pierde por elegir jugadas con alto valor esperado "
+            "que el rival puede refutar. ¿Mejora si π_oponente concentra probabilidad en la "
+            "respuesta que más nos perjudica?"
+        ),
+        "agente": "AgenteBusqueda(expectimax, profundidad 2-4, orden centro, preferir_rapidez=True)",
+        "modelo_oponente": ("modelo_epsilon_greedy(W4, ε): 1-ε en la respuesta que minimiza W4 "
+                            "a un paso y ε uniforme; ε = 1 es CNT-009"),
+        "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+        "aperturas": f"arena.aperturas({largo_apertura}): {7 ** largo_apertura} partidas por variante",
+        "pesos": pesos,
+        "referencia": "CNT-009, expectimax_d*_W4 (ε = 1) y alfabeta_d*_W4",
+    }
+    return configuracion, filas, {"variantes": resumir_torneo(filas)}
+
+
 EXPERIMENTOS_TORNEO = {"CNT-005": cnt_005, "CNT-006": cnt_006, "CNT-007": cnt_007, "CNT-008": cnt_008,
-                       "CNT-009": cnt_009}
+                       "CNT-009": cnt_009, "CNT-010": cnt_010}
 
 
 def capturas_por_jugada(jugadas):

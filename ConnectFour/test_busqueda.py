@@ -209,6 +209,21 @@ class PreferirRapidez(unittest.TestCase):
 
 
 class ExpectiMax(unittest.TestCase):
+    def test_modelo_epsilon_greedy(self):
+        from busqueda import modelo_epsilon_greedy, modelo_uniforme
+        # El jugador 2 (oponente) puede ganar en la columna 3: el modelo greedy la elige.
+        tablero = tablero_con([(4, 2), (0, 1), (5, 2), (0, 1), (6, 2), (1, 1)])
+        acciones = tablero.get_posible_actions()
+        greedy = modelo_epsilon_greedy(EVAL, 0)(tablero, acciones, 2)
+        self.assertEqual(greedy[acciones.index(3)], 1.0)
+        mitad = modelo_epsilon_greedy(EVAL, 0.5)(tablero, acciones, 2)
+        self.assertAlmostEqual(sum(mitad), 1.0)
+        self.assertAlmostEqual(mitad[acciones.index(3)], 0.5 + 0.5 / 7)
+        self.assertEqual(modelo_epsilon_greedy(EVAL, 1)(tablero, acciones, 2),
+                         modelo_uniforme(tablero, acciones, 2))
+        with self.assertRaises(ValueError):
+            modelo_epsilon_greedy(EVAL, 1.5)
+
     def test_profundidad_2_promedia_las_respuestas_del_oponente(self):
         tablero = tablero_alternado([3, 2, 4])
         jugador = jugador_en_turno(tablero)

@@ -72,6 +72,29 @@ def modelo_uniforme(board: Board, acciones, jugador):
     return [p] * len(acciones)
 
 
+def modelo_epsilon_greedy(evaluacion: FuncionEvaluacion, epsilon: float):
+    """``π_oponente`` ε-greedy a un paso.
+
+    Con probabilidad ``1 - epsilon`` el oponente juega la respuesta que minimiza
+    ``evaluacion`` desde el punto de vista del agente (si hay empate, se reparte
+    entre las empatadas) y con probabilidad ``epsilon`` juega al azar uniforme.
+    ``epsilon = 1`` reproduce ``modelo_uniforme``.
+    """
+    if not 0 <= epsilon <= 1:
+        raise ValueError("epsilon debe estar entre 0 y 1")
+
+    def modelo(board, acciones, jugador):
+        agente = oponente(jugador)
+        valores = [evaluacion(sucesor(board, a, jugador), agente) for a in acciones]
+        peor = min(valores)
+        mejores = [v == peor for v in valores]
+        n, k = len(acciones), sum(mejores)
+        return [epsilon / n + ((1 - epsilon) / k if m else 0.0) for m in mejores]
+
+    modelo.epsilon = epsilon
+    return modelo
+
+
 class Buscador:
     """Calcula el valor de un estado para ``jugador`` (MAX) con profundidad acotada."""
 
