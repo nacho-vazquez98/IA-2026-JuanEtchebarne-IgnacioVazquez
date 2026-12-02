@@ -207,3 +207,37 @@ El `config.json` de CNT-002 indica `5fd8882-sucio`. El código era el del commit
   - **Se refuta** que `capturas` sola fuera de las peores: es la mejor a d = 1. La correlación baja de CNT-003 (medida en partidas aleatorias) no anticipaba su valor contra un rival real. La regla de captura del simulador es la principal forma de perder contra Stratego.
   - `centro` sola es la peor, y sumarla con peso 2 parece perjudicar a poca profundidad (H4 26 contra H1 32 a d = 1).
 - **Próximo paso:** CNT-008 ajusta pesos: más peso a `capturas` y sin `centro`.
+
+### CNT-008 — Pesos de `capturas` y `centro` (C09, iteración 4)
+
+- **Fecha / autor:** 2026-12-02 · Juan Etchebarne (con Claude Code)
+- **Tarea:** C09
+- **Hipótesis:** según CNT-007, la mayoría de las derrotas a poca profundidad son por captura y en H5 el término `capturas` (peso 2) queda opacado. (a) Subir su peso debería mejorar la combinación, sobre todo a d = 1. (b) Quitar `centro` también debería ayudar. (c) Como control, multiplicar todos los pesos por una constante no debería cambiar ninguna decisión (W4 = 5·W5).
+- **Configuración:** igual que CNT-007 (profundidad 1–3, `preferir_rapidez=True`, orden centro, 49 aperturas). Variantes:
+  - W0 = H5: 1·`lineas_posibles` + 5·`lineas_de_3` + 2·`centro` + 2·`capturas`;
+  - W1 y W2: W0 con `capturas` = 5 y 10;
+  - W3: W1 sin `centro`;
+  - W4: 5·`lineas_de_3` + 5·`capturas`;
+  - W5: 1·`lineas_de_3` + 1·`capturas`.
+
+  Commit `0055aa9`. Análisis de capturas: `poetry run python experimentos_busqueda.py capturas CNT-008` (escribe `analisis_capturas.json`).
+  - Comando: `poetry run python experimentos_busqueda.py CNT-008`
+- **Resultados** (victorias de 49; entre paréntesis, derrotas por captura):
+
+  | Variante | d = 1 | d = 2 | d = 3 | Total (de 147) | Capturas de Stratego por partida a d = 1 |
+  |---|---:|---:|---:|---:|---:|
+  | W0 (= H5) | 29 (20) | 48 (1) | 46 (3) | 123 | 0,55 |
+  | W1 `capturas` 5 | 36 (12) | 48 (1) | 47 (2) | 131 | 0,33 |
+  | W2 `capturas` 10 | **48** (0) | 48 (1) | **49** (0) | **145** | 0,04 |
+  | W3 W1 sin `centro` | 40 (8) | 47 (2) | 47 (2) | 134 | 0,22 |
+  | W4 5·`l3` + 5·`cap` | 46 (1) | **49** (0) | **49** (0) | 144 | 0,16 |
+  | W5 1·`l3` + 1·`cap` | 46 (1) | **49** (0) | **49** (0) | 144 | 0,16 |
+
+- **Tiempo:** la corrida registró 5 837 s, contra unos 425 s esperables por CNT-007 con la misma cantidad de partidas. Los tiempos por decisión de nuestro agente coinciden con los de CNT-007. Lo más probable es que la máquina se haya suspendido durante la corrida, pero no se pudo verificar. Esa duración total no debe usarse como medida de costo.
+- **Conclusión:**
+  - (a) Se confirma: a d = 1 las victorias suben de 29 a 36 y a 48 al pasar el peso de `capturas` de 2 a 5 y a 10, y las capturas de Stratego caen de 0,55 a 0,04 por partida.
+  - (b) Se confirma: W3 (40) supera a W1 (36) a d = 1.
+  - (c) Se confirma: W4 y W5 producen exactamente las mismas 147 partidas. Esto es consistente con que solo importa la proporción entre los pesos.
+  - W2 y W4 son las mejores (145 y 144 de 147) y sus intervalos se solapan. W4 usa solo dos términos y es más barata por evaluación.
+- **Limitaciones:** 49 partidas por variante y profundidad. Las diferencias de 1–2 victorias no son significativas.
+- **Próximo paso:** comparar ExpectiMax con Alpha-Beta (C11) usando W2 y W4.

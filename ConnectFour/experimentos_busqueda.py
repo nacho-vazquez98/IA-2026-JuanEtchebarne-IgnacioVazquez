@@ -261,7 +261,32 @@ def cnt_008(largo_apertura):
     return configuracion, filas, {"variantes": resumir_torneo(filas)}
 
 
-EXPERIMENTOS_TORNEO = {"CNT-005": cnt_005, "CNT-006": cnt_006, "CNT-007": cnt_007, "CNT-008": cnt_008}
+def cnt_009(largo_apertura):
+    """C11, iteración 1: ExpectiMax con oponente uniforme contra Alpha-Beta."""
+    pesos = {"W2": VARIANTES_ITERACION_4["W2_lp1_l3_5_c2_cap10"],
+             "W4": VARIANTES_ITERACION_4["W4_l3_5_cap5"]}
+    variantes = {
+        f"{algoritmo}_d{d}_{n}": agente(p, profundidad=d, algoritmo=algoritmo, preferir_rapidez=True)
+        for n, p in pesos.items() for d in (2, 3, 4) for algoritmo in ("alfabeta", "expectimax")
+    }
+    filas = torneo_contra_stratego("CNT-009", variantes, largo_apertura)
+    configuracion = {
+        "pregunta": (
+            "Con las mejores evaluaciones de CNT-008, ¿ExpectiMax con π_oponente uniforme "
+            "gana más o menos que Alpha-Beta contra el Stratego oficial, y a qué costo?"
+        ),
+        "agente": "AgenteBusqueda(alfabeta o expectimax, profundidad 2-4, orden centro, preferir_rapidez=True)",
+        "modelo_oponente": "uniforme sobre las columnas legales",
+        "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+        "aperturas": f"arena.aperturas({largo_apertura}): {7 ** largo_apertura} partidas por variante",
+        "pesos": pesos,
+        "nota": "a profundidad 1 ExpectiMax y Alpha-Beta son idénticos (no hay nodos del oponente)",
+    }
+    return configuracion, filas, {"variantes": resumir_torneo(filas)}
+
+
+EXPERIMENTOS_TORNEO = {"CNT-005": cnt_005, "CNT-006": cnt_006, "CNT-007": cnt_007, "CNT-008": cnt_008,
+                       "CNT-009": cnt_009}
 
 
 def capturas_por_jugada(jugadas):
