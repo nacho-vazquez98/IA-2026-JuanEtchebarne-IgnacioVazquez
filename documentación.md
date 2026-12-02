@@ -228,6 +228,18 @@ y comparar las variantes en A06.
   hasta contar con evidencia de la primera ronda.
 - **Evidencia** — [Resultados y protocolo de A11](experimentos/acrobot/A11/registro.md).
 
+### 2026-12-02 — ACROBAT — Efecto de la planificación en la primera ronda
+
+- **Tarea** — A11, grilla angular con tres semillas emparejadas.
+- **Resultado** — El retorno medio con 5 y 15 pasos cayó en 110,31 y
+  54,20 puntos frente al control, respectivamente. Con cero pasos se
+  reprodujeron exactamente las corridas de Q-Learning de A07 para las
+  tres semillas.
+- **Decisión** — Explorar un paso de planificación y controlar el
+  efecto de la discretización usando la grilla directa uniforme. La
+  primera ronda usó un calendario de ε de 500 episodios.
+- **Evidencia** — [Registro y resultados de A11](experimentos/acrobot/A11/registro.md#acr-041-a-acr-049--primera-ronda-exploratoria).
+
 ## COUNTER — Connect Four (Minimax, Alpha-Beta y Expectimax)
 
 ### 2026-11-24 — COUNTER — Rival oficial y protocolo base de partidas

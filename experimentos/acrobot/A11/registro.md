@@ -61,7 +61,7 @@ modelo.
 poetry run python -B ../experimentos/acrobot/A11/reproducir_piloto.py ../.CODEX/piloto-a11-repeticion
 ```
 
-## Primera ronda exploratoria — Pendiente de A10
+## Diseño de la primera ronda exploratoria
 
 **Hipótesis** — Con el mismo presupuesto de episodios, un número pequeño de
 pasos de planificación puede mejorar el retorno greedy. Las mediciones de
@@ -103,3 +103,49 @@ nueve réplicas.
 poetry run python -B experimentos_dyna_q.py --plan
 poetry run python -B experimentos_dyna_q.py --salida ../experimentos/acrobot/A11/ronda-1
 ```
+
+## ACR-041 a ACR-049 — Primera ronda exploratoria
+
+- **Fecha y procedencia** — 2026-12-02 (UTC), Codex en Cloud, código
+  `9f8ce61`. Las nueve corridas se ejecutaron tras integrar A10. Cada
+  réplica entrenó 500 episodios y evaluó 100 en las semillas de validación.
+- **Hipótesis** — Controlando la grilla y los hiperparámetros, explorar
+  si 5 o 15 actualizaciones simuladas por interacción mejoran la
+  política frente a cero pasos de planificación.
+- **Costo medido** — En total hubo 2.635.592 pasos reales de
+  entrenamiento, 18.073.160 actualizaciones simuladas y 382.007 pasos
+  de validación. La suma de tiempos internos fue 452,98 s de
+  entrenamiento y 43,41 s de validación. Los tiempos son de esta ronda en
+  Cloud, con parte del trabajo simultáneo a A07.
+
+| Pasos de planificación | IDs en orden de semilla | Retorno greedy medio ± desviación muestral | Éxito greedy | Diferencia media vs. n = 0 | Segundos de entrenamiento por millón de pasos reales |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 0 | [041](../ACR-041/), [044](../ACR-044/), [047](../ACR-047/) | −368,81 ± 91,35 | 88,67 % | 0,00 | 129,29 |
+| 5 | [042](../ACR-042/), [045](../ACR-045/), [048](../ACR-048/) | −479,12 ± 190,09 | 66,33 % | −110,31 | 166,20 |
+| 15 | [043](../ACR-043/), [046](../ACR-046/), [049](../ACR-049/) | −423,01 ± 94,74 | 87,00 % | −54,20 | 216,74 |
+| Aleatoria | [003](../ACR-003/) | −697,14 | 5,00 % | — | — |
+
+Con cinco pasos, las diferencias emparejadas fueron −88,16, +139,59 y
+−382,37. Con quince fueron −211,94, +112,77 y −63,44. Ambas
+configuraciones de planificación quedaron por debajo del control en
+retorno medio y por encima en tiempo por paso real. La semilla 20.000
+mostró una mejora con ambas cantidades de planificación. Con tres
+entrenamientos por configuración queda variación entre réplicas.
+
+**Decisión** — Probar un solo paso de planificación para evaluar si una
+dosis menor conserva el aprendizaje con menor costo. Contrastar
+n = 0, 1 y 15 en angular y directa uniforme. Con los mismos parámetros
+y 500 episodios pueden reutilizarse las tres réplicas angulares de n = 0
+y las tres de n = 15. La ronda requiere 12 nuevos entrenamientos
+(tres angulares y nueve directos) y 100 episodios de validación por
+modelo. Los 15 pasos se conservan porque fueron la mejor configuración
+con planificación en esta ronda. Los 5 pasos quedan documentados como
+variante descartada para este contraste. Las semillas finales continúan
+reservadas.
+
+**Evidencia** — [Métricas por réplica](ronda-1/replicas.csv),
+[matriz](ronda-1/plan.json) y [resumen emparejado](ronda-1/resumen.json).
+Además de verificar semillas, episodios, conteos y huellas, se cotejaron
+los tres controles n = 0 con las referencias ACR-029, ACR-033 y ACR-037
+de A07. Las tablas Q y las filas de entrenamiento y validación
+coincidieron exactamente para las tres semillas.
