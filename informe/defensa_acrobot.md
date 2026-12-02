@@ -51,11 +51,15 @@ fuentes del repositorio.
    (61,32 % y 27,94 %) y las diferencias emparejadas de retorno
    (−169,58, +198,58 y +2,52), en lugar de apoyar la conclusión en un
    solo modelo.
-8. ¿Para qué se separan entrenamiento, validación y evaluación final?
+8. ¿Por qué se descartó la grilla directa con velocidades no uniformes?
+   Expliquen cómo pudo alcanzar más objetivos durante la exploración y
+   aun así obtener peor retorno greedy en los tres pares de validación.
+   Distingan el uso efectivo de la tabla de la calidad de la política.
+9. ¿Para qué se separan entrenamiento, validación y evaluación final?
    Expliquen qué semillas se usan para elegir parámetros, cómo se evita
    actualizar Q durante la evaluación y por qué 1.000 episodios del
    mismo modelo no equivalen a 1.000 entrenamientos independientes.
-9. Carguen un NPZ de una corrida de referencia con el evaluador.
+10. Carguen un NPZ de una corrida de referencia con el evaluador.
    Identifiquen la grilla, el algoritmo, la semilla y la huella del
    modelo. Expliquen qué datos se necesitan para ejecutar la política
    greedy y cuáles faltan si se quisiera reanudar Dyna-Q con su modelo
