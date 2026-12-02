@@ -154,16 +154,19 @@ def agente(pesos, profundidad=4, algoritmo="alfabeta", orden="centro", **kwargs)
     return lambda: AgenteBusqueda(evaluacion, profundidad, algoritmo, orden, **kwargs)
 
 
+VARIANTES_ITERACION_1 = {
+    "H0_lineas_posibles": {"lineas_posibles": 1},
+    "H1_lineas_de_3": {"lineas_de_3": 1},
+    "H2_centro": {"centro": 1},
+    "H3_capturas": {"capturas": 1},
+    "H4_lp1_l3_5_c2": {"lineas_posibles": 1, "lineas_de_3": 5, "centro": 2},
+    "H5_lp1_l3_5_c2_cap2": {"lineas_posibles": 1, "lineas_de_3": 5, "centro": 2, "capturas": 2},
+}
+
+
 def cnt_005(largo_apertura):
     """C09, iteración 1: cada término de evaluación por separado y dos combinaciones."""
-    variantes = {
-        "H0_lineas_posibles": agente({"lineas_posibles": 1}),
-        "H1_lineas_de_3": agente({"lineas_de_3": 1}),
-        "H2_centro": agente({"centro": 1}),
-        "H3_capturas": agente({"capturas": 1}),
-        "H4_lp1_l3_5_c2": agente({"lineas_posibles": 1, "lineas_de_3": 5, "centro": 2}),
-        "H5_lp1_l3_5_c2_cap2": agente({"lineas_posibles": 1, "lineas_de_3": 5, "centro": 2, "capturas": 2}),
-    }
+    variantes = {n: agente(p) for n, p in VARIANTES_ITERACION_1.items()}
     filas = torneo_contra_stratego("CNT-005", variantes, largo_apertura)
     configuracion = {
         "pregunta": (
@@ -178,13 +181,36 @@ def cnt_005(largo_apertura):
     return configuracion, filas, {"variantes": resumir_torneo(filas)}
 
 
+def cnt_006(largo_apertura):
+    """C09, iteración 2: las variantes de CNT-005 con la utilidad ajustada por distancia."""
+    variantes = {n: agente(p, preferir_rapidez=True) for n, p in VARIANTES_ITERACION_1.items()}
+    filas = torneo_contra_stratego("CNT-006", variantes, largo_apertura)
+    configuracion = {
+        "pregunta": (
+            "En CNT-005 las derrotas se debieron a que, ante una derrota forzada dentro del "
+            "horizonte, todas las jugadas valían -utilidad y se elegía la primera del orden. "
+            "¿Desaparecen si la utilidad prefiere ganar antes y perder después?"
+        ),
+        "agente": ("AgenteBusqueda(alfabeta, profundidad 4, orden centro, preferir_rapidez=True) "
+                   "como jugador 1"),
+        "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+        "aperturas": f"arena.aperturas({largo_apertura}): {7 ** largo_apertura} partidas por variante",
+        "variantes": list(variantes),
+        "unico_cambio_respecto_de": "CNT-005",
+    }
+    return configuracion, filas, {"variantes": resumir_torneo(filas)}
+
+
+EXPERIMENTOS_TORNEO = {"CNT-005": cnt_005, "CNT-006": cnt_006}
+
+
 def lista_de_enteros(texto):
     return [int(x) for x in texto.split(",")]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("experimento", choices=["CNT-004", "CNT-005"])
+    parser.add_argument("experimento", choices=["CNT-004", *EXPERIMENTOS_TORNEO])
     parser.add_argument("--posiciones", type=int, default=60, help="CNT-004")
     parser.add_argument("--profundidades-minimax", type=lista_de_enteros, default=[1, 2, 3, 4, 5],
                         help="CNT-004")
@@ -213,7 +239,7 @@ def main():
             configuracion, filas, resumen = cnt_004(
                 args.posiciones, args.profundidades_minimax, args.profundidades_alfabeta)
         else:
-            configuracion, filas, resumen = cnt_005(args.largo_apertura)
+            configuracion, filas, resumen = EXPERIMENTOS_TORNEO[args.experimento](args.largo_apertura)
         resumen["duracion_total_s"] = round(time.perf_counter() - inicio, 1)
         carpeta = guardar_corrida(id_salida, configuracion, filas, resumen, carpeta_base=args.carpeta_base)
 

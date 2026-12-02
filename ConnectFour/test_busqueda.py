@@ -167,6 +167,47 @@ class AlphaBeta(unittest.TestCase):
                         self.assertLessEqual(ab.estadisticas.nodos, mm.estadisticas.nodos)
 
 
+class PreferirRapidez(unittest.TestCase):
+    """Utilidad ajustada por la distancia a la que se gana o se pierde (CNT-006)."""
+
+    def test_demora_una_derrota_inevitable_en_lugar_de_rendirse(self):
+        # Posición de CNT-005 (apertura "1 3"): a profundidad 4 todas las jugadas
+        # pierden contra un rival perfecto. Sin ajuste se elige la primera del orden
+        # (3) y se pierde enseguida por captura; con ajuste se bloquea en 0.
+        tablero = tablero_alternado([1, 3, 3, 2])
+        evaluacion = FuncionEvaluacion({"centro": 1})
+        sin = Buscador(evaluacion, 1, ORDEN_CENTRO).decidir(tablero, 4, "alfabeta")
+        con = Buscador(evaluacion, 1, ORDEN_CENTRO, preferir_rapidez=True).decidir(tablero, 4, "alfabeta")
+        self.assertEqual(sin[:2], (3, -UTILIDAD_VICTORIA))
+        self.assertEqual(con[0], 0)
+        self.assertLess(con[1], -UTILIDAD_VICTORIA)
+
+    def test_prefiere_la_victoria_inmediata(self):
+        tablero = tablero_con([(0, 1), (4, 2), (1, 1), (4, 2), (2, 1), (5, 2)])
+        for algoritmo in ALGORITMOS:
+            with self.subTest(algoritmo=algoritmo):
+                accion, valor, _ = Buscador(EVAL, 1, preferir_rapidez=True).decidir(tablero, 3, algoritmo)
+                self.assertEqual(accion, 3)
+                self.assertEqual(valor, UTILIDAD_VICTORIA + 42)
+
+    def test_valores_ajustados_quedan_fuera_del_rango_de_eval(self):
+        self.assertGreater(Buscador._ajustar_por_distancia(UTILIDAD_VICTORIA, 42), UTILIDAD_VICTORIA)
+        self.assertLess(Buscador._ajustar_por_distancia(-UTILIDAD_VICTORIA, 42), -UTILIDAD_VICTORIA)
+        self.assertGreater(Buscador._ajustar_por_distancia(UTILIDAD_VICTORIA, 1),
+                           Buscador._ajustar_por_distancia(UTILIDAD_VICTORIA, 3))
+        self.assertLess(Buscador._ajustar_por_distancia(-UTILIDAD_VICTORIA, 1),
+                        Buscador._ajustar_por_distancia(-UTILIDAD_VICTORIA, 3))
+
+    def test_alfabeta_conserva_valor_y_decision_con_el_ajuste(self):
+        for indice, tablero in enumerate(posiciones_aleatorias(15, semilla=5)):
+            jugador = jugador_en_turno(tablero)
+            for d in (2, 3, 4):
+                mm = Buscador(EVAL, jugador, ORDEN_CENTRO, preferir_rapidez=True).decidir(tablero, d, "minimax")
+                ab = Buscador(EVAL, jugador, ORDEN_CENTRO, preferir_rapidez=True).decidir(tablero, d, "alfabeta")
+                with self.subTest(posicion=indice, d=d):
+                    self.assertEqual(ab[:2], mm[:2])
+
+
 class ExpectiMax(unittest.TestCase):
     def test_profundidad_2_promedia_las_respuestas_del_oponente(self):
         tablero = tablero_alternado([3, 2, 4])

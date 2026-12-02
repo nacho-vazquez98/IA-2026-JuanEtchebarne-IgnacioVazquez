@@ -21,6 +21,8 @@ from agent import Agent
 from board import Board
 from heuristicas import FuncionEvaluacion, oponente
 
+CELDAS = 6 * 7
+
 ORDEN_NATURAL = (0, 1, 2, 3, 4, 5, 6)
 ORDEN_CENTRO = (3, 2, 4, 1, 5, 0, 6)
 ORDENES = {"natural": ORDEN_NATURAL, "centro": ORDEN_CENTRO}
@@ -74,18 +76,35 @@ class Buscador:
     """Calcula el valor de un estado para ``jugador`` (MAX) con profundidad acotada."""
 
     def __init__(self, evaluacion: FuncionEvaluacion, jugador: int, orden=ORDEN_NATURAL,
-                 modelo_oponente=modelo_uniforme):
+                 modelo_oponente=modelo_uniforme, preferir_rapidez=False):
         self.evaluacion = evaluacion
         self.jugador = jugador
         self.orden = tuple(orden)
         self.modelo_oponente = modelo_oponente
+        self.preferir_rapidez = preferir_rapidez
         self.estadisticas = Estadisticas()
+        self._profundidad_total = 0
 
     def _hoja(self, board, profundidad):
         if board.is_final() or profundidad == 0:
             self.estadisticas.hojas += 1
-            return True, self.evaluacion(board, self.jugador)
+            valor = self.evaluacion(board, self.jugador)
+            if self.preferir_rapidez and board.is_final() and valor != 0:
+                valor = self._ajustar_por_distancia(valor, self._profundidad_total - profundidad)
+            return True, valor
         return False, None
+
+    @staticmethod
+    def _ajustar_por_distancia(valor, jugadas):
+        """Victoria más cercana vale más; derrota más lejana, menos negativa.
+
+        Se suma ``CELDAS + 1 - jugadas`` (siempre positivo, porque una partida
+        tiene a lo sumo 42 jugadas) al valor absoluto de la utilidad. Así el
+        valor ajustado nunca queda por debajo de ``UTILIDAD_VICTORIA`` y se
+        mantiene ``Eval(ganar) > Eval(s no final) > Eval(perder)``.
+        """
+        extra = CELDAS + 1 - jugadas
+        return valor + extra if valor > 0 else valor - extra
 
     # --- MiniMax --------------------------------------------------------------
 
@@ -157,6 +176,7 @@ class Buscador:
             raise ValueError("La profundidad debe ser al menos 1")
         if board.is_final():
             raise ValueError("El tablero ya es final")
+        self._profundidad_total = profundidad
         self.estadisticas.nodos += 1
         siguiente = oponente(self.jugador)
         mejor_accion, mejor_valor, valores = None, -math.inf, {}
@@ -183,7 +203,7 @@ class AgenteBusqueda(Agent):
     """
 
     def __init__(self, evaluacion: FuncionEvaluacion, profundidad: int, algoritmo="alfabeta",
-                 orden="centro", modelo_oponente=modelo_uniforme):
+                 orden="centro", modelo_oponente=modelo_uniforme, preferir_rapidez=False):
         if algoritmo not in ALGORITMOS:
             raise ValueError(f"Algoritmo desconocido: {algoritmo!r}")
         if isinstance(profundidad, bool) or not isinstance(profundidad, int) or profundidad < 1:
@@ -193,6 +213,7 @@ class AgenteBusqueda(Agent):
         self.algoritmo = algoritmo
         self.orden = ORDENES[orden] if isinstance(orden, str) else tuple(orden)
         self.modelo_oponente = modelo_oponente
+        self.preferir_rapidez = preferir_rapidez
         self.jugador = None
         self.ultima = Estadisticas()
         self.acumuladas = Estadisticas()
@@ -201,7 +222,8 @@ class AgenteBusqueda(Agent):
 
     def next_action(self, obs: Board):
         self.jugador = jugador_en_turno(obs)
-        buscador = Buscador(self.evaluacion, self.jugador, self.orden, self.modelo_oponente)
+        buscador = Buscador(self.evaluacion, self.jugador, self.orden, self.modelo_oponente,
+                            self.preferir_rapidez)
         accion, valor, _ = buscador.decidir(obs, self.profundidad, self.algoritmo)
         self.ultima = buscador.estadisticas
         self.acumuladas.sumar(buscador.estadisticas)
@@ -215,4 +237,4 @@ class AgenteBusqueda(Agent):
 
     def __repr__(self):
         return (f"AgenteBusqueda({self.algoritmo}, d={self.profundidad}, "
-                f"{self.evaluacion.nombre}, orden={self.orden})")
+                f"{self.evaluacion.nombre}, orden={self.orden}, rapidez={self.preferir_rapidez})")
