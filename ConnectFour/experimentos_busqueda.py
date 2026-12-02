@@ -2,6 +2,8 @@
 
 Uso, desde ``ConnectFour/``:
     poetry run python experimentos_busqueda.py CNT-004 [--posiciones 60] [--id CNT-004-r1]
+    poetry run python experimentos_busqueda.py CNT-005 | CNT-006 | CNT-007 | CNT-008 [--largo-apertura 2]
+    poetry run python experimentos_busqueda.py capturas CNT-007 [CNT-008 ...]
 
 Si la carpeta de salida ya existe, el comando falla sin escribir nada.
 
@@ -9,13 +11,17 @@ CNT-004 compara MiniMax con y sin poda Alpha-Beta sobre las mismas posiciones,
 profundidades, órdenes de columnas y funciones de evaluación.
 """
 import argparse
+import csv
+import json
 import random
 import statistics
+import sys
 import time
 from pathlib import Path
 
 from agentes_base import AgenteAleatorio
 from arena import aperturas, jugar_contra_stratego, jugar_partida
+from board import Board
 from busqueda import ORDENES, AgenteBusqueda, Buscador, jugador_en_turno
 from experimentos_base import fila_partida, resumir
 from experimentos_heuristicas import posiciones_de_partida
@@ -258,6 +264,52 @@ def cnt_008(largo_apertura):
 EXPERIMENTOS_TORNEO = {"CNT-005": cnt_005, "CNT-006": cnt_006, "CNT-007": cnt_007, "CNT-008": cnt_008}
 
 
+def capturas_por_jugada(jugadas):
+    """Reproduce una partida y devuelve, por jugada, ``(jugador, fichas_capturadas)``."""
+    tablero, jugador, salida = Board(6, 7), 1, []
+    for columna in jugadas:
+        antes = tablero[:].copy()
+        tablero.add_tile(columna, jugador)
+        cambiadas = int(((antes != 0) & (antes != tablero[:])).sum())
+        salida.append((jugador, cambiadas))
+        jugador = 2 if jugador == 1 else 1
+    return salida
+
+
+def analizar_capturas(carpeta):
+    """Cuenta, por variante, capturas por partida y partidas decididas por una captura.
+
+    Lee ``partidas.csv`` de una corrida contra Stratego (agente = jugador 1) y
+    escribe ``analisis_capturas.json`` en la misma carpeta.
+    """
+    with open(Path(carpeta) / "partidas.csv", encoding="utf-8") as archivo:
+        filas = list(csv.DictReader(archivo))
+    resumen = {}
+    for fila in filas:
+        r = resumen.setdefault(fila["variante"], {
+            "partidas": 0, "derrotas": 0, "derrotas_por_captura": 0,
+            "victorias": 0, "victorias_por_captura": 0,
+            "capturas_agente": 0, "capturas_stratego": 0,
+        })
+        capturas = capturas_por_jugada([int(c) for c in fila["secuencia"].split()])
+        ultima_captura = capturas[-1][1] > 0
+        r["partidas"] += 1
+        r["capturas_agente"] += sum(n for j, n in capturas if j == 1)
+        r["capturas_stratego"] += sum(n for j, n in capturas if j == 2)
+        if fila["desenlace"] == "derrota":
+            r["derrotas"] += 1
+            r["derrotas_por_captura"] += ultima_captura
+        elif fila["desenlace"] == "victoria":
+            r["victorias"] += 1
+            r["victorias_por_captura"] += ultima_captura
+    for r in resumen.values():
+        r["capturas_agente_por_partida"] = round(r.pop("capturas_agente") / r["partidas"], 3)
+        r["capturas_stratego_por_partida"] = round(r.pop("capturas_stratego") / r["partidas"], 3)
+    (Path(carpeta) / "analisis_capturas.json").write_text(
+        json.dumps(resumen, indent=2, ensure_ascii=False), encoding="utf-8")
+    return resumen
+
+
 def lista_de_enteros(texto):
     return [int(x) for x in texto.split(",")]
 
@@ -275,6 +327,11 @@ def main():
     parser.add_argument("--id", dest="id_salida",
                         help="carpeta de salida (por defecto, el ID del experimento)")
     parser.add_argument("--carpeta-base", type=Path, default=CARPETA_EXPERIMENTOS)
+    if len(sys.argv) > 2 and sys.argv[1] == "capturas":
+        for id_corrida in sys.argv[2:]:
+            for variante, r in analizar_capturas(CARPETA_EXPERIMENTOS / id_corrida).items():
+                print(f"{id_corrida} {variante:26} {r}")
+        return
     args = parser.parse_args()
     if args.posiciones < 1:
         parser.error("--posiciones debe ser al menos 1.")

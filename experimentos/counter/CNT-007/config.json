@@ -1,0 +1,33 @@
+{
+  "id": "CNT-007",
+  "fecha": "2026-12-02T08:38:48",
+  "commit": "99f54f4",
+  "python": "3.11.8",
+  "plataforma": "Windows-10-10.0.26300-SP0",
+  "configuracion": {
+    "pregunta": "CNT-005 y CNT-006 tienen efecto techo a profundidad 4. Con menos búsqueda, ¿qué heurísticas se distinguen contra el Stratego oficial?",
+    "agente": "AgenteBusqueda(alfabeta, profundidad 1, 2 o 3, orden centro, preferir_rapidez=True) como jugador 1",
+    "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+    "aperturas": "arena.aperturas(2): 49 partidas por variante",
+    "variantes": [
+      "d1_H0_lineas_posibles",
+      "d1_H1_lineas_de_3",
+      "d1_H2_centro",
+      "d1_H3_capturas",
+      "d1_H4_lp1_l3_5_c2",
+      "d1_H5_lp1_l3_5_c2_cap2",
+      "d2_H0_lineas_posibles",
+      "d2_H1_lineas_de_3",
+      "d2_H2_centro",
+      "d2_H3_capturas",
+      "d2_H4_lp1_l3_5_c2",
+      "d2_H5_lp1_l3_5_c2_cap2",
+      "d3_H0_lineas_posibles",
+      "d3_H1_lineas_de_3",
+      "d3_H2_centro",
+      "d3_H3_capturas",
+      "d3_H4_lp1_l3_5_c2",
+      "d3_H5_lp1_l3_5_c2_cap2"
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "d1_W0_lp1_l3_5_c2_cap2": {
+    "partidas": 49,
+    "derrotas": 20,
+    "derrotas_por_captura": 20,
+    "victorias": 29,
+    "victorias_por_captura": 7,
+    "capturas_agente_por_partida": 0.592,
+    "capturas_stratego_por_partida": 0.551
+  },
+  "d1_W1_lp1_l3_5_c2_cap5": {
+    "partidas": 49,
+    "derrotas": 13,
+    "derrotas_por_captura": 12,
+    "victorias": 36,
+    "victorias_por_captura": 14,
+    "capturas_agente_por_partida": 0.755,
+    "capturas_stratego_por_partida": 0.327
+  },
+  "d1_W2_lp1_l3_5_c2_cap10": {
+    "partidas": 49,
+    "derrotas": 1,
+    "derrotas_por_captura": 0,
+    "victorias": 48,
+    "victorias_por_captura": 24,
+    "capturas_agente_por_partida": 1.0,
+    "capturas_stratego_por_partida": 0.041
+  },
+  "d1_W3_lp1_l3_5_cap5": {
+    "partidas": 49,
+    "derrotas": 9,
+    "derrotas_por_captura": 8,
+    "victorias": 40,
+    "victorias_por_captura": 14,
+    "capturas_agente_por_partida": 0.878,
+    "capturas_stratego_por_partida": 0.224
+  },
+  "d1_W4_l3_5_cap5": {
+    "partidas": 49,
+    "derrotas": 3,
+    "derrotas_por_captura": 1,
+    "victorias": 46,
+    "victorias_por_captura": 19,
+    "capturas_agente_por_partida": 0.878,
+    "capturas_stratego_por_partida": 0.163
+  },
+  "d1_W5_l3_1_cap1": {
+    "partidas": 49,
+    "derrotas": 3,
+    "derrotas_por_captura": 1,
+    "victorias": 46,
+    "victorias_por_captura": 19,
+    "capturas_agente_por_partida": 0.878,
+    "capturas_stratego_por_partida": 0.163
+  },
+  "d2_W0_lp1_l3_5_c2_cap2": {
+    "partidas": 49,
+    "derrotas": 1,
+    "derrotas_por_captura": 1,
+    "victorias": 48,
+    "victorias_por_captura": 15,
+    "capturas_agente_por_partida": 0.939,
+    "capturas_stratego_por_partida": 0.082
+  },
+  "d2_W1_lp1_l3_5_c2_cap5": {
+    "partidas": 49,
+    "derrotas": 1,
+    "derrotas_por_captura": 1,
+    "victorias": 48,
+    "victorias_por_captura": 20,
+    "capturas_agente_por_partida": 1.02,
+    "capturas_stratego_por_partida": 0.163
+  },
+  "d2_W2_lp1_l3_5_c2_cap10": {
+    "partidas": 49,
+    "derrotas": 1,
+    "derrotas_por_captura": 1,
+    "victorias": 48,
+    "victorias_por_captura": 26,
+    "capturas_agente_por_partida": 1.061,
+    "capturas_stratego_por_partida": 0.041
+  },
+  "d2_W3_lp1_l3_5_cap5": {
+    "partidas": 49,
+    "derrotas": 2,
+    "derrotas_por_captura": 2,
+    "victorias": 47,
+    "victorias_por_captura": 19,
+    "capturas_agente_por_partida": 1.041,
+    "capturas_stratego_por_partida": 0.143
+  },
+  "d2_W4_l3_5_cap5": {
+    "partidas": 49,
+    "derrotas": 0,
+    "derrotas_por_captura": 0,
+    "victorias": 49,
+    "victorias_por_captura": 25,
+    "capturas_agente_por_partida": 0.878,
+    "capturas_stratego_por_partida": 0.061
+  },
+  "d2_W5_l3_1_cap1": {
+    "partidas": 49,
+    "derrotas": 0,
+    "derrotas_por_captura": 0,
+    "victorias": 49,
+    "victorias_por_captura": 25,
+    "capturas_agente_por_partida": 0.878,
+    "capturas_stratego_por_partida": 0.061
+  },
+  "d3_W0_lp1_l3_5_c2_cap2": {
+    "partidas": 49,
+    "derrotas": 3,
+    "derrotas_por_captura": 3,
+    "victorias": 46,
+    "victorias_por_captura": 24,
+    "capturas_agente_por_partida": 0.959,
+    "capturas_stratego_por_partida": 0.265
+  },
+  "d3_W1_lp1_l3_5_c2_cap5": {
+    "partidas": 49,
+    "derrotas": 2,
+    "derrotas_por_captura": 2,
+    "victorias": 47,
+    "victorias_por_captura": 24,
+    "capturas_agente_por_partida": 0.918,
+    "capturas_stratego_por_partida": 0.204
+  },
+  "d3_W2_lp1_l3_5_c2_cap10": {
+    "partidas": 49,
+    "derrotas": 0,
+    "derrotas_por_captura": 0,
+    "victorias": 49,
+    "victorias_por_captura": 24,
+    "capturas_agente_por_partida": 0.796,
+    "capturas_stratego_por_partida": 0.122
+  },
+  "d3_W3_lp1_l3_5_cap5": {
+    "partidas": 49,
+    "derrotas": 2,
+    "derrotas_por_captura": 2,
+    "victorias": 47,
+    "victorias_por_captura": 23,
+    "capturas_agente_por_partida": 0.878,
+    "capturas_stratego_por_partida": 0.163
+  },
+  "d3_W4_l3_5_cap5": {
+    "partidas": 49,
+    "derrotas": 0,
+    "derrotas_por_captura": 0,
+    "victorias": 49,
+    "victorias_por_captura": 28,
+    "capturas_agente_por_partida": 0.837,
+    "capturas_stratego_por_partida": 0.041
+  },
+  "d3_W5_l3_1_cap1": {
+    "partidas": 49,
+    "derrotas": 0,
+    "derrotas_por_captura": 0,
+    "victorias": 49,
+    "victorias_por_captura": 28,
+    "capturas_agente_por_partida": 0.837,
+    "capturas_stratego_por_partida": 0.041
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "CNT-004",
+  "fecha": "2026-12-02T00:16:17",
+  "commit": "3e72dc8",
+  "python": "3.11.8",
+  "plataforma": "Windows-10-10.0.26300-SP0",
+  "configuracion": {
+    "pregunta": "¿Cuántos nodos y cuánto tiempo ahorra la poda Alpha-Beta frente a MiniMax, según la profundidad y el orden de columnas? ¿Conserva valor y jugada?",
+    "posiciones": "60 posiciones no finales, una por partida AgenteAleatorio(s) contra AgenteAleatorio(10000 + s), en una jugada elegida con random.Random(0)",
+    "evaluaciones": {
+      "lineas_posibles": {
+        "lineas_posibles": 1.0
+      },
+      "combinada": {
+        "lineas_posibles": 1.0,
+        "lineas_de_3": 5.0,
+        "centro": 2.0
+      }
+    },
+    "ordenes": {
+      "natural": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "centro": [
+        3,
+        2,
+        4,
+        1,
+        5,
+        0,
+        6
+      ]
+    },
+    "profundidades_minimax": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "profundidades_alfabeta": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "jugador_max": "el que mueve en cada posición"
+  }
+}

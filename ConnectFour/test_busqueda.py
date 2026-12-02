@@ -257,5 +257,14 @@ class Partidas(unittest.TestCase):
         self.assertIn(resultado.ganador, (0, 1, 2))
 
 
+class AnalisisDeCapturas(unittest.TestCase):
+    def test_cuenta_las_fichas_convertidas_en_cada_jugada(self):
+        from experimentos_busqueda import capturas_por_jugada
+        # 0 1 2: el jugador 1 encierra la ficha de la columna 1 en la tercera jugada.
+        self.assertEqual(capturas_por_jugada([0, 1, 2]), [(1, 0), (2, 0), (1, 1)])
+        # Sin capturas verticales.
+        self.assertEqual(capturas_por_jugada([0, 0, 0]), [(1, 0), (2, 0), (1, 0)])
+
+
 if __name__ == "__main__":
     unittest.main()
