@@ -1,0 +1,58 @@
+{
+  "episodios_entrenamiento": 500,
+  "episodios_validacion": 100,
+  "referencia_aleatoria": {
+    "retorno_greedy": -697.14,
+    "tasa_exito": 0.05
+  },
+  "agregados": {
+    "referencia": {
+      "retorno_greedy": -368.8066666666667,
+      "desviacion_muestral": 91.34536733372599,
+      "exito_greedy": 0.8866666666666666,
+      "diferencias_por_semilla": {
+        "10000": 0.0,
+        "20000": 0.0,
+        "30000": 0.0
+      },
+      "diferencia_media": 0.0,
+      "desviacion_muestral_diferencias": 0.0
+    },
+    "acr-018": {
+      "retorno_greedy": -277.1166666666667,
+      "desviacion_muestral": 50.024508326752525,
+      "exito_greedy": 0.99,
+      "diferencias_por_semilla": {
+        "10000": 85.51000000000002,
+        "20000": 141.92000000000002,
+        "30000": 47.639999999999986
+      },
+      "diferencia_media": 91.69000000000001,
+      "desviacion_muestral_diferencias": 47.44284877618545
+    },
+    "acr-020": {
+      "retorno_greedy": -482.77666666666664,
+      "desviacion_muestral": 59.67001787609364,
+      "exito_greedy": 0.8666666666666667,
+      "diferencias_por_semilla": {
+        "10000": -226.21999999999997,
+        "20000": 0.2599999999999909,
+        "30000": -115.94999999999999
+      },
+      "diferencia_media": -113.96999999999998,
+      "desviacion_muestral_diferencias": 113.25298185919873
+    },
+    "intermedia": {
+      "retorno_greedy": -534.72,
+      "desviacion_muestral": 161.64659260250428,
+      "exito_greedy": 0.5833333333333334,
+      "diferencias_por_semilla": {
+        "10000": -56.81,
+        "20000": -225.82,
+        "30000": -215.11000000000007
+      },
+      "diferencia_media": -165.91333333333336,
+      "desviacion_muestral_diferencias": 94.63788371119325
+    }
+  }
+}

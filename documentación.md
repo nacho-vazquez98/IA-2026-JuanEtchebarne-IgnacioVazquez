@@ -214,6 +214,85 @@ y comparar las variantes en A06.
   real y se evaluó el NPZ desde otro proceso. La comparación de rendimiento
   corresponde a A11 y A12.
 
+### 2026-11-28 — ACROBAT — Búsqueda de hiperparámetros de Q-Learning
+
+- **Tarea** — A07, piloto exploratorio.
+- **Decisión** — Replicar en la grilla angular las dos combinaciones con
+  mayor retorno del piloto, junto con el control de A06 y una combinación
+  intermedia de α y γ. Las dos variantes destacadas conservaron un ε final
+  de 0,20.
+- **Motivo** — En los cuatro pares con los mismos α y γ, ε final de 0,20
+  dio mayor retorno de validación que 0,02. La réplica con tres semillas
+  permitirá comprobar si la diferencia persiste más allá del único
+  entrenamiento breve de cada configuración.
+- **Siguiente paso** — Tras integrar A06, medir el retorno greedy con
+  500 episodios de entrenamiento por réplica. La confirmación formal
+  vuelve a comparar las grillas angular y directa uniforme.
+- **Evidencia** — [Registro, resultados y protocolo de A07](experimentos/acrobot/A07/registro.md).
+
+### 2026-12-02 — ACROBAT — Selección exploratoria de hiperparámetros
+
+- **Tarea** — A07, ronda de 500 episodios con tres semillas.
+- **Decisión** — Confirmar la combinación α = 0,25, γ = 0,995 y
+  ε final = 0,20 en las dos grillas de A06. Mejoró el retorno greedy
+  frente al control en las tres semillas, con +91,69 puntos de media.
+- **Alternativas** — Las otras dos configuraciones redujeron el retorno
+  medio. El horizonte abreviado sirve para seleccionar candidatos a
+  confirmar. La elección final requiere la comparación formal con
+  10.000 episodios y validación de 1.000.
+- **Evidencia** — [Registro y resultados de A07](experimentos/acrobot/A07/registro.md#acr-029-a-acr-040--resultados-de-la-ronda-exploratoria).
+
+### 2026-12-04 — ACROBAT — Selección formal de Q-Learning
+
+- **Tarea** — A07, confirmación con 10.000 episodios, dos grillas y
+  tres pares de semillas.
+- **Resultado** — La candidata de la ronda exploratoria quedó por
+  debajo de su control por 43,28 puntos en angular y por 87,01 en
+  directa uniforme. La variación por semilla fue mayor en la candidata.
+- **Decisión** — Conservar la grilla angular con α = 0,5, γ = 0,99 y
+  ε lineal de 1 a 0,05. Fue la de mayor retorno medio de validación.
+  ACR-004 es la réplica de retorno mediano de esa configuración.
+- **Evidencia** — [Confirmación formal de A07](experimentos/acrobot/A07/registro.md#acr-050-a-acr-055--confirmación-formal-en-dos-grillas).
+
+### 2026-11-28 — ACROBAT — Presupuesto exploratorio de Dyna-Q
+
+- **Tarea** — A11, piloto y preparación de la primera ronda.
+- **Decisión** — Comparar 0, 5 y 15 actualizaciones simuladas por paso real
+  primero en la grilla angular con tres semillas emparejadas. Mantener la
+  misma tasa de aprendizaje, descuento y exploración para aislar el efecto
+  de la planificación.
+- **Motivo** — En el piloto, las actualizaciones simuladas elevaron el
+  costo de entrenamiento por interacción real. La señal de rendimiento
+  varió entre grillas y puntos de control, por lo que una réplica no basta
+  para seleccionar una configuración. Se pospone la prueba en ambas grillas
+  hasta contar con evidencia de la primera ronda.
+- **Evidencia** — [Resultados y protocolo de A11](experimentos/acrobot/A11/registro.md).
+
+### 2026-12-02 — ACROBAT — Efecto de la planificación en la primera ronda
+
+- **Tarea** — A11, grilla angular con tres semillas emparejadas.
+- **Resultado** — El retorno medio con 5 y 15 pasos cayó en 110,31 y
+  54,20 puntos frente al control, respectivamente. Con cero pasos se
+  reprodujeron exactamente las corridas de Q-Learning de A07 para las
+  tres semillas.
+- **Decisión** — Explorar un paso de planificación y controlar el
+  efecto de la discretización usando la grilla directa uniforme. La
+  primera ronda usó un calendario de ε de 500 episodios.
+- **Evidencia** — [Registro y resultados de A11](experimentos/acrobot/A11/registro.md#acr-041-a-acr-049--primera-ronda-exploratoria).
+
+### 2026-12-04 — ACROBAT — Selección de Dyna-Q tras contrastar dos grillas
+
+- **Tarea** — A11, segunda ronda de 500 episodios con tres semillas.
+- **Decisión** — Llevar la angular con un paso de planificación a A12.
+  Obtuvo el mejor retorno medio entre las variantes con planificación
+  (−405,96), frente a −368,81 del control angular.
+- **Alternativas y costo** — Un paso mejoró 29,98 puntos en promedio en
+  la directa uniforme, con diferencias de signo entre semillas. Quince
+  pasos empeoraron el retorno medio en ambas grillas. En la directa
+  uniforme, uno y quince pasos costaron 1,40 y 2,71 veces el tiempo por
+  interacción real del control, respectivamente.
+- **Evidencia** — [Ronda emparejada de Dyna-Q](experimentos/acrobot/A11/registro.md#acr-056-a-acr-067--segunda-ronda-con-dos-grillas).
+
 ### 2026-12-04 — ACROBAT — Modelo de Q-Learning aceptado para la entrega
 
 - **Tarea** — A08.
