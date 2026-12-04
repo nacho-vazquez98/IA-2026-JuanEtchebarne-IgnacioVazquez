@@ -30,9 +30,9 @@ NIVELES = (0, 1, 15)
 def graficar(grillas, aleatoria, destino):
     figura = Figure(figsize=(9.5, 4.2), layout="constrained")
     ejes = figura.subplots(1, 2, sharey=True)
-    for grilla, eje in zip(GRILLAS, ejes, strict=True):
+    for grilla, eje in zip(GRILLAS, ejes):
         replicas = grillas[grilla]["replicas"]
-        for (semilla, _), color in zip(PARES_SEMILLAS, ("#1b6e91", "#a84826", "#4b7450"), strict=True):
+        for (semilla, _), color in zip(PARES_SEMILLAS, ("#1b6e91", "#a84826", "#4b7450")):
             grupo = [f for f in replicas if f["semilla_entorno"] == semilla]
             eje.plot(range(len(NIVELES)), [f["retorno_greedy"] for f in grupo], marker="o", label=semilla, color=color)
         eje.axhline(aleatoria["retorno_greedy"], color="#666666", ls="--", label="Aleatoria")

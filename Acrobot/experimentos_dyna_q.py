@@ -177,7 +177,7 @@ def main():
     if args.ronda == 2:
         plan["grilla"] = list(grillas)
         plan["corridas"] = [
-            {"grilla": grilla, **config} for (grilla, _, _, _), config in zip(matriz, plan["corridas"], strict=True)
+            {"grilla": grilla, "n": n, "semilla_entorno": e, "semilla_agente": a} for grilla, n, e, a in matriz
         ]
         plan["reutilizadas"] = [fila["id"] for fila in reutilizadas.values()]
     if args.plan:

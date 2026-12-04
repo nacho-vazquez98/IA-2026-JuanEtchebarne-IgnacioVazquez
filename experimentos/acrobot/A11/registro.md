@@ -213,3 +213,20 @@ poetry run python -B experimentos_dyna_q.py --ronda 2 --salida ../.CODEX/a11-ron
 poetry run python -B ../experimentos/acrobot/A11/comparar_ronda_2.py --archivado \
     ../experimentos/acrobot/A11/ronda-2 ../.CODEX/a11-ronda-2-recalculo
 ```
+
+### Hipótesis sobre el modelo y alcance de los tiempos
+
+La grilla agrupa estados continuos distintos bajo un mismo estado
+discreto. Para el mismo estado y acción discretos pueden observarse
+transiciones diferentes. El modelo de última transición podría
+repetir un resultado que represente mal ese conjunto y amplificar
+el efecto con más pasos de planificación. Es una explicación
+plausible de los resultados de A11, todavía sin comprobar. Una
+comparación futura podría muestrear entre las transiciones observadas
+para cada par (S, A). [Sutton y Barto, §8.3](../../../Acrobot/diseno_dyna_q.md)
+
+La comparación entre rondas usa como medida principal los conteos
+de actualizaciones reales y simuladas. Los tiempos angulares de
+A11 son descriptivos porque las corridas tuvieron cargas distintas.
+Para atribuir diferencias de reloj harían falta mediciones
+secuenciales bajo las mismas condiciones.
