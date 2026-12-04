@@ -105,6 +105,17 @@ Las alternativas favorecieron a Dyna-Q para una de las tres semillas.
 Esta variación motivó ensayar un paso de planificación y comprobar el
 efecto de cambiar la grilla. [Registro de A11](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/17)
 
+En la segunda ronda se cruzaron 0, 1 y 15 pasos de planificación con las
+grillas angular y directa uniforme, con tres semillas por configuración.
+Un paso fue el mejor nivel con planificación en ambas grillas. En la
+directa obtuvo una diferencia media de +29,98 puntos respecto de cero
+pasos, con resultados de distinto signo entre semillas. En la angular,
+un paso obtuvo −405,96 frente a −368,81 del control. Por tener el mayor
+retorno medio de las variantes con planificación, la angular con un
+paso pasa a la comparación de horizonte formal. Los datos actuales no
+establecen una mejora general por planificar.
+[Segunda ronda de A11](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/17)
+
 ## Datos para cerrar el informe
 
 Completar la secuencia de hiperparámetros de Q-Learning y las
