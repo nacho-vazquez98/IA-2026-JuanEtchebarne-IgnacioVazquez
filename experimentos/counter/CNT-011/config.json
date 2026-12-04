@@ -1,0 +1,18 @@
+{
+  "id": "CNT-011",
+  "fecha": "2026-12-02T16:38:44",
+  "commit": "b631ace",
+  "python": "3.11.8",
+  "plataforma": "Windows-10-10.0.26300-SP0",
+  "configuracion": {
+    "pregunta": "¿Se sostienen los resultados de los finalistas de CNT-008 a CNT-010 con más partidas (todas las aperturas de 3 jugadas)?",
+    "variantes": {
+      "alfabeta_d4_W4": "Alpha-Beta, profundidad 4 (la de Stratego), W4",
+      "alfabeta_d4_W2": "Alpha-Beta, profundidad 4, W2",
+      "expectimax_d3_W4_eps0.5": "ExpectiMax, profundidad 3, W4, π ε-greedy con ε = 0,5"
+    },
+    "comun": "orden centro, preferir_rapidez=True, jugador 1",
+    "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+    "aperturas": "arena.aperturas(3): 343 partidas por variante"
+  }
+}
