@@ -88,14 +88,14 @@ def main():
     for i, (semilla, control, dyna) in enumerate(pares):
         muestras = [
             leer_entrenamiento(args.datos / id_corrida, metodo, semilla, args.ventana)
-            for id_corrida, metodo in zip((control, dyna), METODOS, strict=True)
+            for id_corrida, metodo in zip((control, dyna), METODOS)
         ]
         primera, segunda = (m[0] for m in muestras)
         if any(primera[c] != segunda[c] for c in campos_comunes):
             raise ValueError(f"Las dos corridas de la semilla {semilla} no son comparables.")
         if primera["episodios"] != (500 if args.ensayo else 10_000) or primera["grilla"] != "angular":
             raise ValueError(f"Horizonte o grilla incompatibles para la semilla {semilla}.")
-        for (_, pasos, retorno, costo), color in zip(muestras, ("#286987", "#9f481f"), strict=True):
+        for (_, pasos, retorno, costo), color in zip(muestras, ("#286987", "#9f481f")):
             estilo = {"color": color, "alpha": 0.75, "label": costo["metodo"] if i == 0 else "_nolegend_"}
             por_episodio.plot(range(args.ventana, costo["episodios"] + 1), retorno, **estilo)
             por_paso.plot(pasos / 1_000_000, retorno, **estilo)

@@ -19,9 +19,11 @@ from experimentos_qlearning import (
 def main():
     experimentos = RAIZ / "experimentos/acrobot"
     grilla, n = "angular", 1
+    if len(SEMILLAS) != len(REPLICAS[grilla]):
+        raise ValueError("Se necesita un control por semilla.")
     controles, dyna_q, finales = [], [], []
     with gym.make(ENTORNO, render_mode=None, max_episode_steps=MAX_PASOS) as entorno:
-        for i, (semilla, id_control) in enumerate(zip(SEMILLAS, REPLICAS[grilla], strict=True), start=1):
+        for i, (semilla, id_control) in enumerate(zip(SEMILLAS, REPLICAS[grilla]), start=1):
             semilla_agente = 310_000 + i
             medidas = medir_replica(experimentos, id_control, grilla, semilla, semilla_agente)
             modelo = experimentos / id_control / "entrenamiento/modelo.npz"

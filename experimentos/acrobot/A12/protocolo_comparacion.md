@@ -84,12 +84,12 @@ registrados el commit ejecutado y las huellas de los seis modelos.
   cantidades de pasos, mostrar las coordenadas observadas y explicitar
   cualquier diferencia de presupuesto. Usar un corte común exacto solo
   cuando haya una política guardada en ese corte.
-- Contabilizar T actualizaciones reales y n × T simuladas. Reportar tiempo
-  de entrenamiento y de validación por separado, junto con segundos de
-  entrenamiento por millón de pasos reales. Medir las comparaciones de
-  tiempo en la misma máquina y con la misma política de concurrencia.
-  Informar el tamaño de las tablas Q y el de los NPZ por separado. Si se
-  mide el modelo disperso, indicar cómo se contó su tamaño.
+- Usar como medida principal T actualizaciones reales y n × T simuladas.
+  Separar los tiempos de entrenamiento y evaluación, junto con segundos
+  por millón de pasos reales. Tratar los tiempos históricos de distinta
+  carga como descriptivos. Para atribuir un efecto al reloj se requieren
+  mediciones secuenciales bajo las mismas condiciones de máquina.
+  Informar los tamaños de las tablas Q y de los NPZ por separado.
   [Diseño de Dyna-Q y puntos de control](../../../Acrobot/diseno_dyna_q.md#comparación-en-a11-y-a12)
 
 El [generador de curvas](graficar_aprendizaje.py) usa una media móvil de
