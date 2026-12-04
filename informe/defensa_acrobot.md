@@ -59,7 +59,12 @@ fuentes del repositorio.
    Expliquen qué semillas se usan para elegir parámetros, cómo se evita
    actualizar Q durante la evaluación y por qué 1.000 episodios del
    mismo modelo no equivalen a 1.000 entrenamientos independientes.
-10. Carguen un NPZ de una corrida de referencia con el evaluador.
+10. Con un paso de Dyna-Q el retorno medio subió frente al control
+    en la directa uniforme y bajó en la angular. ¿Qué muestran los
+    tres pares de semillas? Expliquen por qué se eligió la angular
+    con un paso entre las variantes que sí planifican y cómo
+    compararían su costo con Q-Learning.
+11. Carguen un NPZ de una corrida de referencia con el evaluador.
    Identifiquen la grilla, el algoritmo, la semilla y la huella del
    modelo. Expliquen qué datos se necesitan para ejecutar la política
    greedy y cuáles faltan si se quisiera reanudar Dyna-Q con su modelo
