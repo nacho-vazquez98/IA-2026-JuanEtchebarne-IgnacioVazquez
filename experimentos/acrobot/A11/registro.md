@@ -149,3 +149,67 @@ Además de verificar semillas, episodios, conteos y huellas, se cotejaron
 los tres controles n = 0 con las referencias ACR-029, ACR-033 y ACR-037
 de A07. Las tablas Q y las filas de entrenamiento y validación
 coincidieron exactamente para las tres semillas.
+
+## ACR-056 a ACR-067 — Segunda ronda con dos grillas
+
+- **Fecha y procedencia** — 2026-12-04 (UTC), Codex Cloud, código
+  `44c144b` para las doce corridas nuevas. Se reutilizaron ACR-041,
+  ACR-043, ACR-044, ACR-046, ACR-047 y ACR-049 en la grilla angular.
+- **Hipótesis** — Una actualización simulada por paso real puede
+  conservar parte del beneficio de reutilizar transiciones con un costo
+  menor que quince. La discretización puede cambiar el efecto de
+  planificar, así que se compararon angular y directa uniforme.
+- **Configuración** — n = 0, 1 y 15 con α = 0,5, γ = 0,99 y
+  ε lineal de 1 a 0,05. Cada configuración tiene los tres pares de
+  semillas 10.000/310.001, 20.000/310.002 y 30.000/310.003. Cada
+  réplica tiene 500 episodios de entrenamiento y 100 de validación
+  greedy en las semillas 100.000–100.099. Se mantuvo el límite de
+  700 pasos por episodio. Las semillas finales siguen reservadas.
+- **Costo de las corridas nuevas** — 3.762.253 pasos reales,
+  16.892.607 actualizaciones simuladas y 578.292 pasos de validación.
+  La suma de tiempos por fase fue 501,34 s de entrenamiento y 55,06 s
+  de validación. Durante la segunda ronda también se ejecutó A07.
+
+| Grilla | n | IDs por semilla | Retorno medio ± desviación muestral | Éxito greedy | Diferencia media frente a cero pasos | Segundos por millón de pasos reales |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Angular | 0 | [041](../ACR-041/), [044](../ACR-044/), [047](../ACR-047/) | −368,81 ± 91,35 | 88,67 % | 0,00 | 129,29 |
+| Angular | 1 | [056](../ACR-056/), [057](../ACR-057/), [058](../ACR-058/) | −405,96 ± 99,27 | 93,00 % | −37,15 | 100,38 |
+| Angular | 15 | [043](../ACR-043/), [046](../ACR-046/), [049](../ACR-049/) | −423,01 ± 94,74 | 87,00 % | −54,20 | 216,74 |
+| Directa uniforme | 0 | [059](../ACR-059/), [062](../ACR-062/), [065](../ACR-065/) | −475,55 ± 196,61 | 63,67 % | 0,00 | 82,99 |
+| Directa uniforme | 1 | [060](../ACR-060/), [063](../ACR-063/), [066](../ACR-066/) | −445,57 ± 165,29 | 73,00 % | +29,98 | 116,29 |
+| Directa uniforme | 15 | [061](../ACR-061/), [064](../ACR-064/), [067](../ACR-067/) | −597,80 ± 92,98 | 45,67 % | −122,25 | 224,65 |
+| [Aleatoria](../ACR-003/) | — | Mismas 100 semillas | −697,14 | 5,00 % | — | — |
+
+En la angular, el efecto de un paso frente al control fue −23,06,
++119,93 y −208,33 puntos. En la directa uniforme fue +115,76, +247,81
+y −273,64. Con quince pasos en la directa, el retorno medio empeoró
+122,25 puntos frente al control; la semilla 20.000 truncó 99 episodios.
+El resultado de un paso depende de la grilla y la semilla. En la
+directa, un paso costó 1,40 veces el tiempo por interacción real de
+su control y quince costaron 2,71 veces, según los tiempos de esta
+máquina. Los tiempos de los grupos angulares mezclan la primera y
+la segunda ronda y reflejan distintas condiciones de carga.
+
+**Selección para A12** — Entre las variantes con planificación, la
+angular con n = 1 tuvo el mayor retorno greedy medio. Es la candidata
+para confirmar en A12. En caso de igualdad se compara la tasa de
+éxito y luego la menor cantidad de planificación. Su control angular
+con n = 0 conservó mejor retorno medio en este horizonte. El costo y
+la variación entre tres entrenamientos son parte de la comparación.
+[Comparación por réplica](ronda-2/comparacion.png)
+
+**Evidencia** — [Plan](ronda-2/plan.json),
+[réplicas](ronda-2/replicas.csv) y [agregados](ronda-2/resumen.json).
+Se validaron los modelos, huellas, semillas y conteos de actualizaciones
+de las doce corridas nuevas y la procedencia de las seis reutilizadas.
+El recálculo desde los archivos versionados produjo el mismo CSV,
+resumen y gráfico que el recálculo desde la salida original.
+
+Desde `Acrobot/`, con una carpeta de salida nueva para cada comando:
+
+```sh
+poetry run python -B experimentos_dyna_q.py --ronda 2 --plan
+poetry run python -B experimentos_dyna_q.py --ronda 2 --salida ../.CODEX/a11-ronda-2
+poetry run python -B ../experimentos/acrobot/A11/comparar_ronda_2.py --archivado \
+    ../experimentos/acrobot/A11/ronda-2 ../.CODEX/a11-ronda-2-recalculo
+```

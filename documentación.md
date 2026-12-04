@@ -240,6 +240,19 @@ y comparar las variantes en A06.
   primera ronda usó un calendario de ε de 500 episodios.
 - **Evidencia** — [Registro y resultados de A11](experimentos/acrobot/A11/registro.md#acr-041-a-acr-049--primera-ronda-exploratoria).
 
+### 2026-12-04 — ACROBAT — Selección de Dyna-Q tras contrastar dos grillas
+
+- **Tarea** — A11, segunda ronda de 500 episodios con tres semillas.
+- **Decisión** — Llevar la angular con un paso de planificación a A12.
+  Obtuvo el mejor retorno medio entre las variantes con planificación
+  (−405,96), frente a −368,81 del control angular.
+- **Alternativas y costo** — Un paso mejoró 29,98 puntos en promedio en
+  la directa uniforme, con diferencias de signo entre semillas. Quince
+  pasos empeoraron el retorno medio en ambas grillas. En la directa
+  uniforme, uno y quince pasos costaron 1,40 y 2,71 veces el tiempo por
+  interacción real del control, respectivamente.
+- **Evidencia** — [Ronda emparejada de Dyna-Q](experimentos/acrobot/A11/registro.md#acr-056-a-acr-067--segunda-ronda-con-dos-grillas).
+
 ## COUNTER — Connect Four (Minimax, Alpha-Beta y Expectimax)
 
 ### 2026-11-24 — COUNTER — Rival oficial y protocolo base de partidas
