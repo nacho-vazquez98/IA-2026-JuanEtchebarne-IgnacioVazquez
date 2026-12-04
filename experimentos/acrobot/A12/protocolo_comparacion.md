@@ -51,6 +51,27 @@ condiciones de concurrencia. Las curvas de retorno durante el
 entrenamiento se construirán sobre los CSV disponibles para ambos
 métodos. [Controles angulares de A06](../registro.md#acr-004-a-acr-008--comparación-de-grillas-iteración-1)
 
+## Plan de ejecución verificable
+
+La [matriz formal](plan_formal.json) identifica los tres controles y sus
+huellas SHA-256, las corridas previstas ACR-068–070 y su emparejamiento.
+El presupuesto máximo es de 21 millones de pasos reales de entrenamiento,
+21 millones de actualizaciones simuladas, 2,1 millones de pasos de
+validación y 4,9 millones de evaluación final.
+
+Desde `Acrobot/`, este comando carga los tres NPZ de control, verifica
+sus metadatos y recalcula las métricas guardadas desde los CSV. La salida
+debe coincidir con el plan archivado.
+
+```sh
+poetry run python -B ../experimentos/acrobot/A12/preparar_comparacion.py     | cmp - ../experimentos/acrobot/A12/plan_formal.json
+```
+
+Esta comprobación usa los datos archivados de validación y emite el
+presupuesto por fase. Los modelos de Dyna-Q previstos se incorporarán
+tras el entrenamiento formal. Antes de la evaluación final quedarán
+registrados el commit ejecutado y las huellas de los seis modelos.
+
 ## Eficiencia de aprendizaje y costo
 
 - Mostrar curvas de retorno de entrenamiento con la misma ventana y,
