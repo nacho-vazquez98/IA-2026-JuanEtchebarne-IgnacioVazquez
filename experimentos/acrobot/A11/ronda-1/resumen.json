@@ -1,0 +1,210 @@
+{
+  "replicas": [
+    {
+      "id": "ACR-041",
+      "n": 0,
+      "semilla_entorno": 10000,
+      "semilla_agente": 310001,
+      "episodios_entrenamiento": 500,
+      "episodios_validacion": 100,
+      "pasos_entrenamiento": 285002,
+      "pasos_validacion": 32112,
+      "actualizaciones_simuladas": 0,
+      "segundos_entrenamiento": 25.625321923,
+      "segundos_validacion": 2.8280151799999658,
+      "retorno_greedy": -320.16,
+      "exito_greedy": 0.96,
+      "commit": "9f8ce611fdd04c9024fbdcaae35ae25542acf88c",
+      "sha256_modelo": "a668bbdda7de2ee76516222d6a5a3705726136f4a566dc9b945beeefbbd8c118"
+    },
+    {
+      "id": "ACR-042",
+      "n": 5,
+      "semilla_entorno": 10000,
+      "semilla_agente": 310001,
+      "episodios_entrenamiento": 500,
+      "episodios_validacion": 100,
+      "pasos_entrenamiento": 291344,
+      "pasos_validacion": 40928,
+      "actualizaciones_simuladas": 1456720,
+      "segundos_entrenamiento": 39.067911777000006,
+      "segundos_validacion": 3.8641344250000316,
+      "retorno_greedy": -408.32,
+      "exito_greedy": 0.96,
+      "commit": "9f8ce611fdd04c9024fbdcaae35ae25542acf88c",
+      "sha256_modelo": "755036475f2c46749c30333813624c583fb0473e204e18bbac452981f0b18c8d"
+    },
+    {
+      "id": "ACR-043",
+      "n": 15,
+      "semilla_entorno": 10000,
+      "semilla_agente": 310001,
+      "episodios_entrenamiento": 500,
+      "episodios_validacion": 100,
+      "pasos_entrenamiento": 308436,
+      "pasos_validacion": 53285,
+      "actualizaciones_simuladas": 4626540,
+      "segundos_entrenamiento": 62.76345747199997,
+      "segundos_validacion": 5.221668131000001,
+      "retorno_greedy": -532.1,
+      "exito_greedy": 0.75,
+      "commit": "9f8ce611fdd04c9024fbdcaae35ae25542acf88c",
+      "sha256_modelo": "05492c2f2cd37169dcfc00f4036edf22877e9d49e9f5c48e5e53941a230221c8"
+    },
+    {
+      "id": "ACR-044",
+      "n": 0,
+      "semilla_entorno": 20000,
+      "semilla_agente": 310002,
+      "episodios_entrenamiento": 500,
+      "episodios_validacion": 100,
+      "pasos_entrenamiento": 277067,
+      "pasos_validacion": 47491,
+      "actualizaciones_simuladas": 0,
+      "segundos_entrenamiento": 38.281426231999944,
+      "segundos_validacion": 7.9874379150001005,
+      "retorno_greedy": -474.18,
+      "exito_greedy": 0.73,
+      "commit": "9f8ce611fdd04c9024fbdcaae35ae25542acf88c",
+      "sha256_modelo": "ac8db74e98ec44fa2764205f8650cd46f7e0c82195c2881fd1ec5269c28817c0"
+    },
+    {
+      "id": "ACR-045",
+      "n": 5,
+      "semilla_entorno": 20000,
+      "semilla_agente": 310002,
+      "episodios_entrenamiento": 500,
+      "episodios_validacion": 100,
+      "pasos_entrenamiento": 295126,
+      "pasos_validacion": 33559,
+      "actualizaciones_simuladas": 1475630,
+      "segundos_entrenamiento": 65.51981087899992,
+      "segundos_validacion": 5.198132238000085,
+      "retorno_greedy": -334.59,
+      "exito_greedy": 1.0,
+      "commit": "9f8ce611fdd04c9024fbdcaae35ae25542acf88c",
+      "sha256_modelo": "da9a7f903a2ffb962b1f9867ee51cad4b0a1b645e08fd183b5ddca420e2eeb20"
+    },
+    {
+      "id": "ACR-046",
+      "n": 15,
+      "semilla_entorno": 20000,
+      "semilla_agente": 310002,
+      "episodios_entrenamiento": 500,
+      "episodios_validacion": 100,
+      "pasos_entrenamiento": 300793,
+      "pasos_validacion": 36236,
+      "actualizaciones_simuladas": 4511895,
+      "segundos_entrenamiento": 79.79098249699996,
+      "segundos_validacion": 3.2765664050000396,
+      "retorno_greedy": -361.41,
+      "exito_greedy": 0.95,
+      "commit": "9f8ce611fdd04c9024fbdcaae35ae25542acf88c",
+      "sha256_modelo": "a11690ac8f8853acedd671d36c1dfaaca8c2cce2c7266d6df0c4066a809b9b88"
+    },
+    {
+      "id": "ACR-047",
+      "n": 0,
+      "semilla_entorno": 30000,
+      "semilla_agente": 310003,
+      "episodios_entrenamiento": 500,
+      "episodios_validacion": 100,
+      "pasos_entrenamiento": 279231,
+      "pasos_validacion": 31305,
+      "actualizaciones_simuladas": 0,
+      "segundos_entrenamiento": 44.866678794999984,
+      "segundos_validacion": 5.432969372999992,
+      "retorno_greedy": -312.08,
+      "exito_greedy": 0.97,
+      "commit": "9f8ce611fdd04c9024fbdcaae35ae25542acf88c",
+      "sha256_modelo": "6956e4011ddc736be0cd3baa20bf7bf22b51e9d23a0c61e572add3261f911c86"
+    },
+    {
+      "id": "ACR-048",
+      "n": 5,
+      "semilla_entorno": 30000,
+      "semilla_agente": 310003,
+      "episodios_entrenamiento": 500,
+      "episodios_validacion": 100,
+      "pasos_entrenamiento": 297652,
+      "pasos_validacion": 69448,
+      "actualizaciones_simuladas": 1488260,
+      "segundos_entrenamiento": 42.35459374700008,
+      "segundos_validacion": 6.253634086000034,
+      "retorno_greedy": -694.45,
+      "exito_greedy": 0.03,
+      "commit": "9f8ce611fdd04c9024fbdcaae35ae25542acf88c",
+      "sha256_modelo": "1f434230f4b58149c08a77529ae69ddad3d519a2fb0d9e7186c08886f79954fd"
+    },
+    {
+      "id": "ACR-049",
+      "n": 15,
+      "semilla_entorno": 30000,
+      "semilla_agente": 310003,
+      "episodios_entrenamiento": 500,
+      "episodios_validacion": 100,
+      "pasos_entrenamiento": 300941,
+      "pasos_validacion": 37643,
+      "actualizaciones_simuladas": 4514115,
+      "segundos_entrenamiento": 54.71235082700002,
+      "segundos_validacion": 3.346099208000055,
+      "retorno_greedy": -375.52,
+      "exito_greedy": 0.91,
+      "commit": "9f8ce611fdd04c9024fbdcaae35ae25542acf88c",
+      "sha256_modelo": "c1ee26f82c55d10ea81e573080eab1eb58d5311b703329fc55f9437b5fbe176e"
+    }
+  ],
+  "agregados": [
+    {
+      "n": 0,
+      "retorno_greedy": -368.8066666666667,
+      "desviacion_muestral_retorno": 91.34536733372599,
+      "diferencias_por_semilla": {
+        "10000": 0.0,
+        "20000": 0.0,
+        "30000": 0.0
+      },
+      "diferencia_media_frente_a_n0": 0.0,
+      "desviacion_muestral_diferencia": 0.0,
+      "exito_greedy": 0.8866666666666666,
+      "segundos_por_millon_de_pasos_reales": 129.2920800546772
+    },
+    {
+      "n": 5,
+      "retorno_greedy": -479.12,
+      "desviacion_muestral_retorno": 190.0902020094671,
+      "diferencias_por_semilla": {
+        "10000": -88.15999999999997,
+        "20000": 139.59000000000003,
+        "30000": -382.37000000000006
+      },
+      "diferencia_media_frente_a_n0": -110.31333333333333,
+      "desviacion_muestral_diferencia": 261.6842334443047,
+      "exito_greedy": 0.6633333333333333,
+      "segundos_por_millon_de_pasos_reales": 166.2014025247647
+    },
+    {
+      "n": 15,
+      "retorno_greedy": -423.01,
+      "desviacion_muestral_retorno": 94.73776490924831,
+      "diferencias_por_semilla": {
+        "10000": -211.94,
+        "20000": 112.76999999999998,
+        "30000": -63.44
+      },
+      "diferencia_media_frente_a_n0": -54.20333333333334,
+      "desviacion_muestral_diferencia": 162.55193949422238,
+      "exito_greedy": 0.87,
+      "segundos_por_millon_de_pasos_reales": 216.7362040014502
+    }
+  ],
+  "referencia_aleatoria": {
+    "retorno_greedy": -697.14,
+    "tasa_exito": 0.05
+  },
+  "equivalencia_exacta_n0_para_semillas": [
+    10000,
+    20000,
+    30000
+  ]
+}
