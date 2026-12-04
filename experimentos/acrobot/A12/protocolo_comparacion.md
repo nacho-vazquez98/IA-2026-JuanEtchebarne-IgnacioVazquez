@@ -92,6 +92,22 @@ registrados el commit ejecutado y las huellas de los seis modelos.
   mide el modelo disperso, indicar cómo se contó su tamaño.
   [Diseño de Dyna-Q y puntos de control](../../../Acrobot/diseno_dyna_q.md#comparación-en-a11-y-a12)
 
+El [generador de curvas](graficar_aprendizaje.py) usa una media móvil de
+100 episodios. Muestra las tres réplicas de cada método por episodios
+completados y por pasos reales acumulados. La tabla de costos registra
+pasos reales, actualizaciones simuladas, tiempos y tamaños. Ambas salidas
+se obtienen de los registros de entrenamiento. Las curvas corresponden
+a retornos con exploración durante el entrenamiento.
+
+Desde `Acrobot/`, con A11 integrado, el ensayo usa los tres pares de 500
+episodios de A11. La ejecución formal omite `--ensayo` y usa los IDs de la
+matriz de A12.
+
+```sh
+poetry run python -B ../experimentos/acrobot/A12/graficar_aprendizaje.py --ensayo ../.CODEX/a12-ensayo-curvas
+poetry run python -B ../experimentos/acrobot/A12/graficar_aprendizaje.py ../.CODEX/a12-curvas
+```
+
 ## Evaluación final y criterio de cierre
 
 Registrar primero los IDs, parámetros, réplicas y huellas a evaluar.
