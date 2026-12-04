@@ -1,0 +1,8 @@
+{
+  "episodios": 10000,
+  "segundos": 429.0246932230001,
+  "retorno_promedio": -477.7376,
+  "tasa_exito": 0.7213,
+  "celdas_q_no_nulas": 8904,
+  "bytes_tabla_q": 221184
+}
