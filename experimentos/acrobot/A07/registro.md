@@ -214,3 +214,16 @@ poetry run python -B experimentos_qlearning.py evaluar --conjunto validacion \
 poetry run python -B ../experimentos/acrobot/A07/comparar_confirmacion.py \
     --archivado ../experimentos/acrobot ../.CODEX/a07-confirmacion-recalculo
 ```
+
+### Alcance del criterio de selección
+
+La candidata angular superó al control en dos pares. Si se ordenaran
+las configuraciones angulares por la mediana de sus tres retornos, la
+candidata quedaría por delante (−219,77 frente a −286,19). Se mantuvo
+la media como criterio de selección para que también pese el costo
+de una réplica de bajo rendimiento, como ACR-052.
+
+En el piloto, ε final = 0,20 superó a 0,02 en los cuatro pares a α
+y γ fijos. La confirmación formal cambió α, γ y ε final a la vez.
+El efecto aislado de ε final frente al valor de referencia (0,05)
+en el horizonte de 10.000 episodios queda abierto.
