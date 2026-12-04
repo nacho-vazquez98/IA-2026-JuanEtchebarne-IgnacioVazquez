@@ -214,6 +214,15 @@ y comparar las variantes en A06.
   real y se evaluó el NPZ desde otro proceso. La comparación de rendimiento
   corresponde a A11 y A12.
 
+### 2026-12-04 — ACROBAT — Modelo de Q-Learning aceptado para la entrega
+
+- **Tarea** — A08.
+- **Decisión** — Entregar el NPZ archivado de ACR-004, la réplica
+  mediana de la configuración seleccionada en A07. Se conserva su
+  procedencia de A06 y se reservan las semillas finales para A12.
+- **Evidencia** — La carga en un proceso nuevo reprodujo exactamente
+  20 episodios y comprobó la huella del NPZ. [Modelo y verificación](experimentos/acrobot/A08/seleccion.md).
+
 ## COUNTER — Connect Four (Minimax, Alpha-Beta y Expectimax)
 
 ### 2026-11-24 — COUNTER — Rival oficial y protocolo base de partidas
