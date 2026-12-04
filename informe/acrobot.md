@@ -101,9 +101,17 @@ quedó 43,28 puntos debajo de su referencia angular y 87,01 por debajo
 de la directa uniforme. En la angular, dos pares favorecieron la
 candidata y una réplica solo alcanzó el objetivo en 12 de 1.000
 episodios. La configuración angular de referencia mantuvo el mayor
-retorno medio (−327,40). Se eligió su réplica mediana ACR-004 como
-modelo de entrega; la carga en un proceso nuevo reprodujo exactamente
-20 episodios y confirmó la huella del archivo.
+retorno medio (−327,40). Con la mediana, la candidata angular quedaría
+primera. La media refleja el costo de la réplica con bajo rendimiento.
+La confirmación cambió α, γ y ε final juntos, así que el efecto aislado
+de ε final queda abierto.
+
+Se eligió ACR-004, la réplica mediana de la configuración angular de
+referencia. En Linux con Python 3.12 se reprodujeron los episodios
+y se confirmó la huella. En Windows con Python 3.11, Juan verificó la
+misma huella, un retorno medio de −286,22 frente a −286,19 archivado y
+100 % de éxito. Algunas trayectorias difirieron. La prueba de entrega
+compara el NPZ y las métricas agregadas de 1.000 episodios.
 [Confirmación formal](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/15)
 [Modelo y verificación](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/19)
 
@@ -127,6 +135,13 @@ retorno medio de las variantes con planificación, la angular con un
 paso pasa a la comparación de horizonte formal. Los datos actuales no
 establecen una mejora general por planificar.
 [Segunda ronda de A11](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/17)
+
+La discretización reúne estados continuos que pueden producir
+transiciones distintas para el mismo par discreto. Reutilizar la última
+transición puede amplificar una muestra poco representativa al aumentar
+la planificación. Esta hipótesis queda abierta. Al comparar costos,
+usamos los conteos de actualizaciones como medida principal. Los
+tiempos de corridas con distinta carga son descriptivos.
 
 ## Datos para cerrar el informe
 
