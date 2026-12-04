@@ -1,0 +1,24 @@
+{
+  "id": "ACR-004",
+  "sha256_modelo": "efca47e49343aaf7ec87b66ecf91beb8f50ea4216c522fbf64346bf3472f2d67",
+  "plataforma_verificacion": "Linux",
+  "python_verificacion": "3.12.14",
+  "commit_evaluacion": "880149981e0a2c3d4f89c66ea6ee78d1ba624aa3",
+  "episodios": 1000,
+  "primera_semilla": 100000,
+  "episodios_distintos": 0,
+  "metricas": {
+    "retorno_promedio": {
+      "archivada": -286.194,
+      "reproducida": -286.194,
+      "diferencia_absoluta": 0.0,
+      "tolerancia": 5.0
+    },
+    "tasa_exito": {
+      "archivada": 1.0,
+      "reproducida": 1.0,
+      "diferencia_absoluta": 0.0,
+      "tolerancia": 0.01
+    }
+  }
+}

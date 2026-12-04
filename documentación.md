@@ -293,6 +293,18 @@ y comparar las variantes en A06.
   interacción real del control, respectivamente.
 - **Evidencia** — [Ronda emparejada de Dyna-Q](experimentos/acrobot/A11/registro.md#acr-056-a-acr-067--segunda-ronda-con-dos-grillas).
 
+### 2026-12-04 — ACROBAT — Modelo de Q-Learning aceptado para la entrega
+
+- **Tarea** — A08.
+- **Decisión** — Entregar el NPZ archivado de ACR-004, la réplica
+  mediana de la configuración seleccionada en A07. Se conserva su
+  procedencia de A06 y se reservan las semillas finales para A12.
+- **Evidencia** — En Linux con Python 3.12.14 se reprodujeron
+  exactamente los episodios y se comprobó la huella del NPZ. En
+  Windows se verificó la misma huella y el rendimiento agregado.
+  La aceptación compara 1.000 episodios con tolerancias de retorno
+  y éxito. [Modelo y verificación](experimentos/acrobot/A08/seleccion.md).
+
 ## COUNTER — Connect Four (Minimax, Alpha-Beta y Expectimax)
 
 ### 2026-11-24 — COUNTER — Rival oficial y protocolo base de partidas
