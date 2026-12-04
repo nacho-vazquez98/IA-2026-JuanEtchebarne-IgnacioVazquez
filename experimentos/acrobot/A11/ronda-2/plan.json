@@ -1,0 +1,93 @@
+{
+  "corridas": [
+    {
+      "grilla": "angular",
+      "n": 1,
+      "semilla_entorno": 10000,
+      "semilla_agente": 310001
+    },
+    {
+      "grilla": "angular",
+      "n": 1,
+      "semilla_entorno": 20000,
+      "semilla_agente": 310002
+    },
+    {
+      "grilla": "angular",
+      "n": 1,
+      "semilla_entorno": 30000,
+      "semilla_agente": 310003
+    },
+    {
+      "grilla": "directa",
+      "n": 0,
+      "semilla_entorno": 10000,
+      "semilla_agente": 310001
+    },
+    {
+      "grilla": "directa",
+      "n": 1,
+      "semilla_entorno": 10000,
+      "semilla_agente": 310001
+    },
+    {
+      "grilla": "directa",
+      "n": 15,
+      "semilla_entorno": 10000,
+      "semilla_agente": 310001
+    },
+    {
+      "grilla": "directa",
+      "n": 0,
+      "semilla_entorno": 20000,
+      "semilla_agente": 310002
+    },
+    {
+      "grilla": "directa",
+      "n": 1,
+      "semilla_entorno": 20000,
+      "semilla_agente": 310002
+    },
+    {
+      "grilla": "directa",
+      "n": 15,
+      "semilla_entorno": 20000,
+      "semilla_agente": 310002
+    },
+    {
+      "grilla": "directa",
+      "n": 0,
+      "semilla_entorno": 30000,
+      "semilla_agente": 310003
+    },
+    {
+      "grilla": "directa",
+      "n": 1,
+      "semilla_entorno": 30000,
+      "semilla_agente": 310003
+    },
+    {
+      "grilla": "directa",
+      "n": 15,
+      "semilla_entorno": 30000,
+      "semilla_agente": 310003
+    }
+  ],
+  "grilla": [
+    "angular",
+    "directa"
+  ],
+  "episodios_entrenamiento_por_corrida": 500,
+  "episodios_validacion_por_corrida": 100,
+  "max_pasos_entrenamiento": 4200000,
+  "max_actualizaciones_simuladas": 17850000,
+  "max_pasos_validacion": 840000,
+  "reutilizadas": [
+    "ACR-041",
+    "ACR-043",
+    "ACR-044",
+    "ACR-046",
+    "ACR-047",
+    "ACR-049"
+  ]
+}
