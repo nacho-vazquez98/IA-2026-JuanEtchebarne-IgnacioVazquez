@@ -25,6 +25,28 @@ evaluación usa la semilla 300.000. Se informan las versiones del entorno,
 el commit, la cantidad de episodios y la huella de cada modelo.
 [Protocolo de Acrobot](../protocolo.md)
 
+## Configuración de Dyna-Q para confirmar
+
+En A11 se eligió Dyna-Q con la grilla angular, un paso de planificación,
+α = 0,5, γ = 0,99 y ε lineal de 1 a 0,05. Fue la variante con
+planificación de mayor retorno medio (−405,96), 37,15 puntos por debajo
+del control angular en la evaluación de 100 episodios. La selección
+se hizo con tres réplicas de 500 episodios. En la grilla directa,
+un paso tuvo una diferencia media de signo opuesto y amplia dispersión.
+[Registro de A11](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/17)
+
+Para estimar el efecto aislado con el horizonte formal, usar tres nuevas
+réplicas de Dyna-Q de 10.000 episodios y 1.000 de validación con la grilla,
+los hiperparámetros y los pares de semillas de ACR-002, ACR-004 y ACR-005.
+Esos modelos de Q-Learning se conservan como control de n = 0.
+La comparación de las políticas seleccionadas incluirá también la
+configuración consolidada en A08 si difiere del control. Cada comparación
+aplica a su propia pregunta y conserva sus respectivos presupuestos.
+Los tiempos de A06 y de las nuevas corridas se reportarán junto con sus
+condiciones de concurrencia. Las curvas de retorno durante el
+entrenamiento se construirán sobre los CSV disponibles para ambos
+métodos. [Controles angulares de A06](../registro.md#acr-004-a-acr-008--comparación-de-grillas-iteración-1)
+
 ## Eficiencia de aprendizaje y costo
 
 - Mostrar curvas de retorno de entrenamiento con la misma ventana y,
