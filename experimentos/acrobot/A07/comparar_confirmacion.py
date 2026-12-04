@@ -26,6 +26,9 @@ GRILLAS = ("angular", "directa")
 
 
 def resumir_grilla(grupos):
+    semillas = [f["semilla_entorno"] for f in grupos["referencia"]]
+    if semillas != [f["semilla_entorno"] for f in grupos["candidata"]]:
+        raise ValueError("Las dos configuraciones deben compartir semillas de entrenamiento.")
     agregados = {}
     for nombre, filas in grupos.items():
         retornos = [f["retorno_promedio"] for f in filas]
@@ -36,7 +39,7 @@ def resumir_grilla(grupos):
         }
     diferencias = {
         c["semilla_entorno"]: c["retorno_promedio"] - r["retorno_promedio"]
-        for r, c in zip(grupos["referencia"], grupos["candidata"], strict=True)
+        for r, c in zip(grupos["referencia"], grupos["candidata"])
     }
     return {
         **agregados, "diferencias_por_semilla": diferencias,
@@ -50,8 +53,8 @@ def graficar(replicas, aleatoria, destino):
 
     figura = Figure(figsize=(9.5, 4.2), layout="constrained")
     ejes = figura.subplots(1, 2, sharey=True)
-    for grilla, eje in zip(GRILLAS, ejes, strict=True):
-        for semilla, color in zip(SEMILLAS, ("#1b6e91", "#a84826", "#4b7450"), strict=True):
+    for grilla, eje in zip(GRILLAS, ejes):
+        for semilla, color in zip(SEMILLAS, ("#1b6e91", "#a84826", "#4b7450")):
             filas = [f for f in replicas if f["grilla"] == grilla and f["semilla_entorno"] == semilla]
             eje.plot([0, 1], [f["retorno_promedio"] for f in filas], marker="o", color=color, label=semilla)
         eje.axhline(aleatoria["retorno_promedio"], color="#666666", linestyle="--", label="Aleatoria")
@@ -74,7 +77,9 @@ def main():
     filas, grillas = [], {}
     for posicion, grilla in enumerate(GRILLAS):
         grupos = {nombre: [] for nombre in CONJUNTOS}
-        for i, (semilla, control) in enumerate(zip(SEMILLAS, REPLICAS[grilla], strict=True)):
+        if len(SEMILLAS) != len(REPLICAS[grilla]):
+            raise ValueError(f"La grilla {grilla} debe tener un control por semilla.")
+        for i, (semilla, control) in enumerate(zip(SEMILLAS, REPLICAS[grilla])):
             semilla_agente = 310_001 + i
             id_candidato = f"ACR-{50 + posicion * len(SEMILLAS) + i:03d}"
             candidata = args.datos / (id_candidato if args.archivado else f"{grilla}/semilla-{semilla}")
