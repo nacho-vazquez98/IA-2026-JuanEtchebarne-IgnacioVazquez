@@ -1,0 +1,61 @@
+{
+  "referencia_aleatoria": {
+    "episodios": 1000,
+    "retorno_promedio": -691.552,
+    "desviacion_retorno": 42.177094447104814,
+    "retorno_descontado_promedio": -99.87440747573507,
+    "max_q_inicial_promedio": null,
+    "tasa_exito": 0.063,
+    "pasos_promedio_exitos": 566.9047619047619,
+    "segundos_validacion": 42.21792696900002
+  },
+  "grillas": {
+    "angular": {
+      "referencia": {
+        "retorno_promedio": -327.40066666666667,
+        "desviacion_muestral": 96.6067446368696,
+        "tasa_exito": 0.9766666666666667,
+        "pasos_entrenamiento": 5339702
+      },
+      "candidata": {
+        "retorno_promedio": -370.68399999999997,
+        "desviacion_muestral": 282.3489862492869,
+        "tasa_exito": 0.6693333333333333,
+        "pasos_entrenamiento": 4793024.666666667
+      },
+      "diferencias_por_semilla": {
+        "10000": 218.00400000000002,
+        "20000": 90.33600000000001,
+        "30000": -438.18999999999994
+      },
+      "diferencia_media": -43.2833333333333,
+      "desviacion_muestral_diferencias": 347.9054987914582
+    },
+    "directa": {
+      "referencia": {
+        "retorno_promedio": -337.91,
+        "desviacion_muestral": 127.24507325236603,
+        "tasa_exito": 0.956,
+        "pasos_entrenamiento": 6384479
+      },
+      "candidata": {
+        "retorno_promedio": -424.9236666666667,
+        "desviacion_muestral": 181.15337119229477,
+        "tasa_exito": 0.8176666666666667,
+        "pasos_entrenamiento": 6221426
+      },
+      "diferencias_por_semilla": {
+        "10000": -332.317,
+        "20000": 49.204999999999984,
+        "30000": 22.070999999999998
+      },
+      "diferencia_media": -87.01366666666668,
+      "desviacion_muestral_diferencias": 212.87169256933467
+    }
+  },
+  "seleccion": {
+    "grilla": "angular",
+    "configuracion": "referencia",
+    "replica_mediana": "ACR-004"
+  }
+}
