@@ -360,8 +360,32 @@ def capturas_por_jugada(jugadas):
     return salida
 
 
+def ganador_sin_capturas_en_la_ultima_jugada(jugadas):
+    """Ganador que habría si la última jugada colocara la ficha sin capturar nada.
+
+    ``Board.occupy_space`` calcula el ganador al colocar la ficha y recién
+    después aplica las capturas. Si el ganador no cambia al deshabilitarlas en
+    la última jugada, la partida ya estaba ganada por la ficha colocada y la
+    captura de esa jugada no fue la causa.
+    """
+    tablero, jugador = Board(6, 7), 1
+    for columna in jugadas[:-1]:
+        tablero.add_tile(columna, jugador)
+        jugador = 2 if jugador == 1 else 1
+    tablero._add_connectedd_tiles = lambda celda: None  # solo en esta copia local
+    tablero.add_tile(jugadas[-1], jugador)
+    return int(tablero.winner)
+
+
 def analizar_capturas(carpeta):
-    """Cuenta, por variante, capturas por partida y partidas decididas por una captura.
+    """Cuenta, por variante, capturas por partida y su papel en el desenlace.
+
+    Distingue dos métricas para la última jugada de cada partida decidida:
+
+    - ``*_con_captura_en_ultima_jugada``: la jugada que terminó la partida
+      convirtió al menos una ficha;
+    - ``*_causadas_por_captura``: además, sin esa captura no habría ganador
+      (la victoria la produjo la conversión, no la ficha colocada).
 
     Lee ``partidas.csv`` de una corrida contra Stratego (agente = jugador 1) y
     escribe ``analisis_capturas.json`` en la misma carpeta.
@@ -371,21 +395,23 @@ def analizar_capturas(carpeta):
     resumen = {}
     for fila in filas:
         r = resumen.setdefault(fila["variante"], {
-            "partidas": 0, "derrotas": 0, "derrotas_por_captura": 0,
-            "victorias": 0, "victorias_por_captura": 0,
+            "partidas": 0,
+            "derrotas": 0, "derrotas_con_captura_en_ultima_jugada": 0, "derrotas_causadas_por_captura": 0,
+            "victorias": 0, "victorias_con_captura_en_ultima_jugada": 0, "victorias_causadas_por_captura": 0,
             "capturas_agente": 0, "capturas_stratego": 0,
         })
-        capturas = capturas_por_jugada([int(c) for c in fila["secuencia"].split()])
-        ultima_captura = capturas[-1][1] > 0
+        jugadas = [int(c) for c in fila["secuencia"].split()]
+        capturas = capturas_por_jugada(jugadas)
+        con_captura = capturas[-1][1] > 0
+        causada = con_captura and ganador_sin_capturas_en_la_ultima_jugada(jugadas) != int(fila["ganador"])
         r["partidas"] += 1
         r["capturas_agente"] += sum(n for j, n in capturas if j == 1)
         r["capturas_stratego"] += sum(n for j, n in capturas if j == 2)
-        if fila["desenlace"] == "derrota":
-            r["derrotas"] += 1
-            r["derrotas_por_captura"] += ultima_captura
-        elif fila["desenlace"] == "victoria":
-            r["victorias"] += 1
-            r["victorias_por_captura"] += ultima_captura
+        for desenlace, clave in (("derrota", "derrotas"), ("victoria", "victorias")):
+            if fila["desenlace"] == desenlace:
+                r[clave] += 1
+                r[f"{clave}_con_captura_en_ultima_jugada"] += con_captura
+                r[f"{clave}_causadas_por_captura"] += causada
     for r in resumen.values():
         r["capturas_agente_por_partida"] = round(r.pop("capturas_agente") / r["partidas"], 3)
         r["capturas_stratego_por_partida"] = round(r.pop("capturas_stratego") / r["partidas"], 3)
@@ -394,43 +420,69 @@ def analizar_capturas(carpeta):
     return resumen
 
 
-def clasificar_aperturas(carpeta, profundidad=8):
-    """Marca las aperturas de una corrida que ya son derrotas forzadas para el agente.
+def clasificar_aperturas(carpeta, profundidad=8, reutilizar=True):
+    """Separa las aperturas con derrota forzada detectada y las derrotas evitables contra Stratego.
 
     Desde la posición posterior a cada apertura se calcula con Alpha-Beta (W4,
     ``preferir_rapidez``) el valor para el jugador 1 a ``profundidad`` jugadas.
-    Un valor ``<= -UTILIDAD_VICTORIA`` significa que, contra un rival perfecto,
-    el agente pierde haga lo que haga. Escribe ``analisis_aperturas.json``.
+    Un valor ``<= -UTILIDAD_VICTORIA`` significa que **un rival perfecto** puede
+    forzar la victoria dentro de ese horizonte. Stratego no es perfecto: una
+    apertura así puede ganarse igual, y entonces perderla también es un error
+    evitable contra este rival. Por eso se informa aparte, para cada variante,
+    cuántas derrotas ocurrieron en aperturas que **otra variante ganó**.
+
+    Si ``analisis_aperturas.json`` ya existe con la misma profundidad y
+    ``reutilizar`` es verdadero, se reutiliza la lista de aperturas forzadas
+    (la búsqueda a profundidad 8 tarda unos minutos). Escribe el mismo archivo.
     """
-    with open(Path(carpeta) / "partidas.csv", encoding="utf-8") as archivo:
+    carpeta = Path(carpeta)
+    with open(carpeta / "partidas.csv", encoding="utf-8") as archivo:
         filas = list(csv.DictReader(archivo))
-    evaluacion = FuncionEvaluacion(VARIANTES_ITERACION_4["W4_l3_5_cap5"], nombre="W4")
-    forzadas = {}
-    for apertura in dict.fromkeys(f["apertura"] for f in filas):
-        tablero, jugador = Board(6, 7), 1
-        for columna in map(int, apertura.split()):
-            tablero.add_tile(columna, jugador)
-            jugador = 2 if jugador == 1 else 1
-        buscador = Buscador(evaluacion, 1, ORDENES["centro"], preferir_rapidez=True)
-        forzadas[apertura] = buscador.alfabeta(tablero, profundidad, jugador) <= -UTILIDAD_VICTORIA
-    resumen = {"profundidad": profundidad, "aperturas": len(forzadas),
-               "aperturas_perdidas_forzadas": sorted(a for a, f in forzadas.items() if f),
-               "variantes": {}}
+    aperturas_corrida = list(dict.fromkeys(f["apertura"] for f in filas))
+    previo = carpeta / "analisis_aperturas.json"
+    anterior = json.loads(previo.read_text(encoding="utf-8")) if reutilizar and previo.exists() else {}
+    if anterior.get("profundidad") == profundidad and anterior.get("aperturas") == len(aperturas_corrida):
+        lista = anterior.get("aperturas_con_derrota_forzada_detectada",
+                             anterior.get("aperturas_perdidas_forzadas"))
+        forzadas = {a: a in set(lista) for a in aperturas_corrida}
+    else:
+        evaluacion = FuncionEvaluacion(VARIANTES_ITERACION_4["W4_l3_5_cap5"], nombre="W4")
+        forzadas = {}
+        for apertura in aperturas_corrida:
+            tablero, jugador = Board(6, 7), 1
+            for columna in map(int, apertura.split()):
+                tablero.add_tile(columna, jugador)
+                jugador = 2 if jugador == 1 else 1
+            buscador = Buscador(evaluacion, 1, ORDENES["centro"], preferir_rapidez=True)
+            forzadas[apertura] = buscador.alfabeta(tablero, profundidad, jugador) <= -UTILIDAD_VICTORIA
+
+    ganadas_por_alguna = {f["apertura"] for f in filas if f["desenlace"] == "victoria"}
+    resumen = {
+        "profundidad": profundidad,
+        "aperturas": len(forzadas),
+        "criterio": ("derrota forzada detectada: un rival perfecto gana dentro de "
+                     f"{profundidad} jugadas desde la posición posterior a la apertura"),
+        "aperturas_con_derrota_forzada_detectada": sorted(a for a, f in forzadas.items() if f),
+        "variantes": {},
+    }
     for variante in dict.fromkeys(f["variante"] for f in filas):
         grupo = [f for f in filas if f["variante"] == variante]
-        jugables = [f for f in grupo if not forzadas[f["apertura"]]]
+        sin_forzada = [f for f in grupo if not forzadas[f["apertura"]]]
+        con_forzada = [f for f in grupo if forzadas[f["apertura"]]]
         resumen["variantes"][variante] = {
             "derrotas": sum(f["desenlace"] == "derrota" for f in grupo),
-            "derrotas_en_aperturas_forzadas": sum(
-                f["desenlace"] == "derrota" for f in grupo if forzadas[f["apertura"]]),
-            "victorias_en_aperturas_forzadas": sum(
-                f["desenlace"] == "victoria" for f in grupo if forzadas[f["apertura"]]),
-            "partidas_no_forzadas": len(jugables),
-            "victorias_no_forzadas": sum(f["desenlace"] == "victoria" for f in jugables),
-            "derrotas_no_forzadas": [f["apertura"] for f in jugables if f["desenlace"] == "derrota"],
+            "partidas_con_derrota_forzada_detectada": len(con_forzada),
+            "victorias_con_derrota_forzada_detectada": sum(f["desenlace"] == "victoria" for f in con_forzada),
+            "derrotas_con_derrota_forzada_detectada": sum(f["desenlace"] == "derrota" for f in con_forzada),
+            "partidas_sin_derrota_forzada_detectada": len(sin_forzada),
+            "victorias_sin_derrota_forzada_detectada": sum(f["desenlace"] == "victoria" for f in sin_forzada),
+            "derrotas_sin_derrota_forzada_detectada": [
+                f["apertura"] for f in sin_forzada if f["desenlace"] == "derrota"],
+            "derrotas_en_aperturas_que_otra_variante_gano": [
+                f["apertura"] for f in grupo
+                if f["desenlace"] == "derrota" and f["apertura"] in ganadas_por_alguna],
         }
-    (Path(carpeta) / "analisis_aperturas.json").write_text(
-        json.dumps(resumen, indent=2, ensure_ascii=False), encoding="utf-8")
+    previo.write_text(json.dumps(resumen, indent=2, ensure_ascii=False), encoding="utf-8")
     return resumen
 
 

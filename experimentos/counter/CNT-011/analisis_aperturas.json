@@ -1,7 +1,8 @@
 {
   "profundidad": 8,
   "aperturas": 343,
-  "aperturas_perdidas_forzadas": [
+  "criterio": "derrota forzada detectada: un rival perfecto gana dentro de 8 jugadas desde la posición posterior a la apertura",
+  "aperturas_con_derrota_forzada_detectada": [
     "0 2 0",
     "0 2 2",
     "0 2 3",
@@ -102,27 +103,43 @@
   "variantes": {
     "alfabeta_d4_W4": {
       "derrotas": 29,
-      "derrotas_en_aperturas_forzadas": 29,
-      "victorias_en_aperturas_forzadas": 67,
-      "partidas_no_forzadas": 247,
-      "victorias_no_forzadas": 247,
-      "derrotas_no_forzadas": []
+      "partidas_con_derrota_forzada_detectada": 96,
+      "victorias_con_derrota_forzada_detectada": 67,
+      "derrotas_con_derrota_forzada_detectada": 29,
+      "partidas_sin_derrota_forzada_detectada": 247,
+      "victorias_sin_derrota_forzada_detectada": 247,
+      "derrotas_sin_derrota_forzada_detectada": [],
+      "derrotas_en_aperturas_que_otra_variante_gano": [
+        "0 3 0",
+        "3 2 5",
+        "5 2 3"
+      ]
     },
     "alfabeta_d4_W2": {
       "derrotas": 28,
-      "derrotas_en_aperturas_forzadas": 28,
-      "victorias_en_aperturas_forzadas": 68,
-      "partidas_no_forzadas": 247,
-      "victorias_no_forzadas": 247,
-      "derrotas_no_forzadas": []
+      "partidas_con_derrota_forzada_detectada": 96,
+      "victorias_con_derrota_forzada_detectada": 68,
+      "derrotas_con_derrota_forzada_detectada": 28,
+      "partidas_sin_derrota_forzada_detectada": 247,
+      "victorias_sin_derrota_forzada_detectada": 247,
+      "derrotas_sin_derrota_forzada_detectada": [],
+      "derrotas_en_aperturas_que_otra_variante_gano": [
+        "3 2 5",
+        "5 2 3"
+      ]
     },
     "expectimax_d3_W4_eps0.5": {
       "derrotas": 28,
-      "derrotas_en_aperturas_forzadas": 27,
-      "victorias_en_aperturas_forzadas": 69,
-      "partidas_no_forzadas": 247,
-      "victorias_no_forzadas": 246,
-      "derrotas_no_forzadas": [
+      "partidas_con_derrota_forzada_detectada": 96,
+      "victorias_con_derrota_forzada_detectada": 69,
+      "derrotas_con_derrota_forzada_detectada": 27,
+      "partidas_sin_derrota_forzada_detectada": 247,
+      "victorias_sin_derrota_forzada_detectada": 246,
+      "derrotas_sin_derrota_forzada_detectada": [
+        "5 2 5"
+      ],
+      "derrotas_en_aperturas_que_otra_variante_gano": [
+        "0 4 0",
         "5 2 5"
       ]
     }

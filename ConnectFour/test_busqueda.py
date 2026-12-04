@@ -280,6 +280,19 @@ class AnalisisDeCapturas(unittest.TestCase):
         # Sin capturas verticales.
         self.assertEqual(capturas_por_jugada([0, 0, 0]), [(1, 0), (2, 0), (1, 0)])
 
+    def test_distingue_victoria_causada_por_captura_de_captura_accesoria(self):
+        from experimentos_busqueda import capturas_por_jugada, ganador_sin_capturas_en_la_ultima_jugada
+        # Causada: jugar 3 encierra la ficha rival de la columna 2 y recién así hay cinco en línea.
+        causada = [0, 2, 1, 6, 4, 6, 3]
+        self.assertEqual(capturas_por_jugada(causada)[-1], (1, 1))
+        self.assertEqual(tablero_alternado(causada).winner, 1)
+        self.assertEqual(ganador_sin_capturas_en_la_ultima_jugada(causada), 0)
+        # Accesoria: jugar 3 ya completa 0-1-2-3 al colocar la ficha y además captura la columna 4.
+        accesoria = [0, 4, 1, 6, 2, 6, 5, 6, 3]
+        self.assertEqual(capturas_por_jugada(accesoria)[-1], (1, 1))
+        self.assertEqual(tablero_alternado(accesoria).winner, 1)
+        self.assertEqual(ganador_sin_capturas_en_la_ultima_jugada(accesoria), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

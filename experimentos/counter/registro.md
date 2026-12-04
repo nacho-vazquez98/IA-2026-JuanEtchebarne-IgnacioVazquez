@@ -328,3 +328,35 @@ El `config.json` de CNT-002 indica `5fd8882-sucio`. El código era el del commit
   - Las 49 aperturas de `aperturas(2)` dejan libre nuestra segunda jugada y por eso daban 100 %. Con 3 jugadas forzadas el banco es más exigente y más grande, pero mezcla la calidad del agente con la de la apertura. Para comparar agentes conviene separar las aperturas salvables, como se hace aquí.
   - Los tres finalistas son equivalentes en resultados dentro del error. Alpha-Beta lo logra con una evaluación de dos términos (W4), sin necesidad de un modelo del rival y con menos costo por nodo.
 - **Próximo paso:** el equipo decide la configuración final (C12). La propuesta es Alpha-Beta, profundidad 4, W4, orden centro y `preferir_rapidez=True`.
+
+### Corrección de CNT-007, CNT-008 y CNT-011 tras la revisión del PR #20 (2026-12-04)
+
+- **Autor:** Juan Etchebarne (con Claude Code), a partir de la revisión de Ignacio Vázquez.
+- **Qué se corrige:** dos métricas de análisis. Las partidas registradas y sus resultados no cambian; las entradas originales se conservan tal como se escribieron.
+
+**1. "Derrota por captura" medía otra cosa.** El análisis contaba toda derrota cuya **última jugada incluyó una captura**. Pero `Board.occupy_space` calcula el ganador al colocar la ficha y recién después aplica las conversiones, así que en algunas derrotas el rival ya ganaba con la ficha colocada y la captura fue accesoria (por ejemplo, CNT-007 `d1_H3_capturas`, apertura `4 3`). `analizar_capturas` ahora informa dos métricas: `*_con_captura_en_ultima_jugada` y `*_causadas_por_captura`. La segunda repite la última jugada sin capturas (`ganador_sin_capturas_en_la_ultima_jugada`) y cuenta la derrota solo si así no habría ganador. Hay una prueba con un caso de cada tipo.
+
+| Corrida | Derrotas | Con captura en la última jugada | Causadas por captura |
+|---|---:|---:|---:|
+| CNT-007 | 182 | 152 (84 %) | **147 (81 %)** |
+| CNT-008 | 61 | 54 | 51 |
+| CNT-009 | 18 | 14 | 11 |
+| CNT-011 | 85 | 80 | 80 |
+
+Cifras citadas antes que cambian:
+- CNT-007: el 84 % de las derrotas pasa a ser 81 % si se mide la causa.
+- CNT-007, `capturas` sola a d = 1: de sus 14 derrotas, 4 tienen una captura en la última jugada y **2** son causadas por captura.
+- CNT-008, W2 a d = 1: 24 de sus victorias terminan con una captura propia, y 23 son causadas por ella.
+
+Las conclusiones cualitativas se mantienen: la captura es la principal forma de perder contra Stratego a poca profundidad, y subir el peso de `capturas` la reduce.
+
+**2. "Aperturas salvables" estaba mal rotulado.** `clasificar_aperturas` marcaba como "perdidas forzadas" las aperturas donde **un rival perfecto** gana dentro de 8 jugadas, y llamaba "salvables" al resto. Stratego no es perfecto: por ejemplo, en `0 3 0` (forzada a d = 8) W4 pierde en 26 jugadas y W2 gana en 19. Entonces "247 de 247 en las salvables" describe solo las aperturas **sin derrota forzada detectada a 8 jugadas**, y no prueba que a d = 4 no haya derrotas evitables contra este rival. El análisis ahora usa esa etiqueta y agrega, por variante, las derrotas en aperturas que **otra variante ganó**. Es una cota inferior descriptiva de las derrotas evitables contra Stratego:
+
+| Variante (CNT-011) | Victorias sin derrota forzada detectada (247) | Victorias con derrota forzada detectada (96) | Derrotas en aperturas que otra variante ganó |
+|---|---:|---:|---|
+| Alpha-Beta d = 4, W4 | 247 | 67 | 3: `0 3 0`, `3 2 5`, `5 2 3` |
+| Alpha-Beta d = 4, W2 | 247 | 68 | 2: `3 2 5`, `5 2 3` |
+| ExpectiMax d = 3, W4, ε = 0,5 | 246 | 69 | 2: `0 4 0`, `5 2 5` |
+
+- **Conclusión corregida:** con 343 aperturas los tres finalistas siguen empatados dentro del error. Ninguno pierde una apertura sin derrota forzada detectada, salvo una de ExpectiMax. Pero **todos tienen derrotas evitables contra este rival** en aperturas difíciles. Queda descartada la afirmación de que a d = 4 ya no hay derrotas evitables. Por eso, probar más profundidad (d = 6–7, que según CNT-004 cabe en un tiempo similar al de Stratego) pasa a ser una mejora candidata y no una medición innecesaria.
+- **Comandos:** `poetry run python experimentos_busqueda.py capturas CNT-007 CNT-008 CNT-009 CNT-011` y `poetry run python experimentos_busqueda.py aperturas CNT-011`. Este último reutiliza la clasificación a d = 8 ya guardada; borrando `analisis_aperturas.json` se recalcula desde cero (unos 10 minutos).

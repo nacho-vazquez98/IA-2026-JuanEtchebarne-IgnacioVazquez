@@ -2,27 +2,33 @@
   "alfabeta_d4_W4": {
     "partidas": 343,
     "derrotas": 29,
-    "derrotas_por_captura": 28,
+    "derrotas_con_captura_en_ultima_jugada": 28,
+    "derrotas_causadas_por_captura": 28,
     "victorias": 314,
-    "victorias_por_captura": 196,
+    "victorias_con_captura_en_ultima_jugada": 196,
+    "victorias_causadas_por_captura": 196,
     "capturas_agente_por_partida": 1.012,
     "capturas_stratego_por_partida": 0.309
   },
   "alfabeta_d4_W2": {
     "partidas": 343,
     "derrotas": 28,
-    "derrotas_por_captura": 28,
+    "derrotas_con_captura_en_ultima_jugada": 28,
+    "derrotas_causadas_por_captura": 28,
     "victorias": 315,
-    "victorias_por_captura": 188,
+    "victorias_con_captura_en_ultima_jugada": 188,
+    "victorias_causadas_por_captura": 184,
     "capturas_agente_por_partida": 0.994,
     "capturas_stratego_por_partida": 0.213
   },
   "expectimax_d3_W4_eps0.5": {
     "partidas": 343,
     "derrotas": 28,
-    "derrotas_por_captura": 24,
+    "derrotas_con_captura_en_ultima_jugada": 24,
+    "derrotas_causadas_por_captura": 24,
     "victorias": 315,
-    "victorias_por_captura": 222,
+    "victorias_con_captura_en_ultima_jugada": 222,
+    "victorias_causadas_por_captura": 218,
     "capturas_agente_por_partida": 0.991,
     "capturas_stratego_por_partida": 0.297
   }
