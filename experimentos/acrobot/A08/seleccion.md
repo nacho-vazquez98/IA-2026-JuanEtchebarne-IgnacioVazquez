@@ -13,23 +13,20 @@ los 1.000 episodios registrados. Se conservaron ACR-002 y ACR-005
 para evaluar las tres réplicas en A12.
 [Confirmación de A07](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/15)
 
-El NPZ estaba archivado desde A06. Se cargó desde un proceso nuevo y
-reprodujo exactamente los primeros 20 episodios greedy de validación
-(100.000–100.019, con la semilla de política 300.000), con retorno
-medio −292,30 y éxito en los 20 episodios. Se recalcularon los
-agregados de las 1.000 filas archivadas y se verificó la misma
-huella SHA-256 antes y después de evaluar. Las semillas finales
-200.000–200.999 quedan reservadas para A12.
-[Verificación y huella](verificacion-modelo.json)
+El NPZ se conserva desde A06. En Linux con Python 3.12.14, un proceso
+nuevo reprodujo exactamente 20 episodios greedy de validación y la
+comprobación completa reprodujo los 1.000. En la revisión, Juan obtuvo
+la misma huella en Windows con Python 3.11.8. Allí difirieron 35
+episodios, con retorno medio de −286,22 frente al −286,19 archivado
+y 100 % de éxito en ambos casos. Las diferencias numéricas entre
+plataformas pueden alterar trayectorias. La aceptación compara huella
+y métricas agregadas con tolerancias explícitas.
+[Revisión en Windows](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/19)
 
-Desde `Acrobot/`, con el entorno Poetry sincronizado y una ruta de
-salida nueva:
-
-```sh
-poetry run python -B experimentos_qlearning.py evaluar \
-    --modelo ../experimentos/acrobot/ACR-004/entrenamiento/modelo.npz \
-    --conjunto validacion --episodios 20 --salida ../.CODEX/a08-acr-004
-```
+La [verificación en Linux](verificacion-aceptacion-linux.json) y el
+[procedimiento multiplataforma](aceptacion.md#comprobación-reproducible-de-carga)
+usan semillas de validación. Las semillas finales 200.000–200.999
+quedan reservadas para A12.
 
 Los [episodios archivados](../ACR-004/validacion/episodios.csv), el
 [resumen](../ACR-004/validacion/resumen.json) y el

@@ -32,5 +32,6 @@
   "retorno_promedio_reproducido": -292.3,
   "tasa_exito_reproducida": 1.0,
   "retorno_promedio_archivado": -286.194,
-  "tasa_exito_archivada": 1.0
+  "tasa_exito_archivada": 1.0,
+  "plataforma": "Linux"
 }

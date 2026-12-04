@@ -25,53 +25,26 @@ previo de carga y ejecución.
 
 ## Comprobación reproducible de carga
 
-Desde la raíz del repositorio, con el entorno de Poetry de Acrobot ya instalado,
-crear una carpeta de salida nueva. La prueba carga la tabla en un proceso de
-evaluación, verifica su huella y reproduce los primeros 20 episodios de
-validación que ya están registrados para el mismo modelo.
+Desde `Acrobot/`, con el entorno Poetry instalado, usar una carpeta de
+salida nueva. Los comandos funcionan con Poetry en Linux y Windows.
 
 ```sh
-mkdir -p .CODEX
-salida="$(mktemp -d "$(pwd)/.CODEX/a08-carga-XXXXXX")"
-cd Acrobot
-referencia=../experimentos/acrobot/ACR-002
-modelo="$referencia/entrenamiento/modelo.npz"
-poetry run python -B experimentos_qlearning.py evaluar \
-    --modelo "$modelo" --conjunto validacion --episodios 20 \
-    --salida "$salida/validacion"
-poetry run python -B - "$referencia" "$salida/validacion" <<'PY'
-import hashlib
-import sys
-from pathlib import Path
-
-from comparar_grillas import leer_episodios, leer_json
-from experimentos_qlearning import EPISODIOS_EVALUACION, SEMILLAS_EVALUACION
-
-experimento, nueva_validacion = map(Path, sys.argv[1:])
-archivada = experimento / "validacion"
-modelo = experimento / "entrenamiento" / "modelo.npz"
-semilla = SEMILLAS_EVALUACION["validacion"]
-cantidad = 20
-
-esperadas = leer_episodios(archivada, semilla, EPISODIOS_EVALUACION)[:cantidad]
-observadas = leer_episodios(nueva_validacion, semilla, cantidad)
-assert esperadas == observadas, "Los episodios guardados y reproducidos difieren."
-huella = hashlib.sha256(modelo.read_bytes()).hexdigest()
-for fase in (archivada, nueva_validacion):
-    config = leer_json(fase, "config.json")
-    assert config["sha256_modelo"] == huella, "La huella del NPZ difiere."
-    assert config["politica"] == "greedy" and config["epsilon"] == 0
-print(f"{cantidad} episodios idénticos y SHA-256 verificado: {huella}")
-PY
+poetry run python -B experimentos_qlearning.py evaluar --modelo ../experimentos/acrobot/ACR-004/entrenamiento/modelo.npz --conjunto validacion --episodios 1000 --salida ../.CODEX/a08-acr-004
+poetry run python -B ../experimentos/acrobot/A08/verificar_aceptacion.py ../experimentos/acrobot/ACR-004 ../.CODEX/a08-acr-004
 ```
 
-Para la aceptación del modelo de entrega, usar la carpeta del experimento
-seleccionado en `referencia` y repetir la comprobación. El registro completo
-de validación de cada candidato formal debe corresponder al mismo NPZ.
+La aceptación exige la misma huella SHA-256, la política greedy y las
+1.000 semillas de validación archivadas. Luego compara dos métricas con
+tolerancia absoluta de **5 puntos de retorno medio sin descuento** y **1
+punto porcentual de éxito**. Son márgenes operativos para detectar
+desviaciones del rendimiento agregado en una escala de retornos de
+−700 a 0. La opción `--exacta` agrega la igualdad por episodio, útil
+cuando se repite en el mismo entorno. Para otro modelo se cambia el NPZ y
+el directorio de la corrida original por los que correspondan.
 
 ## Evidencia de la comprobación
 
-El modelo ACR-002 reprodujo exactamente los 20 episodios de validación con
+En Linux con Python 3.12.14, ACR-002 reprodujo exactamente los 20 episodios de validación con
 las semillas 100.000–100.019. En esa muestra obtuvo un retorno medio sin
 descuento de −462,85 y alcanzó el objetivo en 19 episodios. Se comprobó que
 la huella del archivo coincide con la validación archivada y con la nueva.

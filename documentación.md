@@ -220,8 +220,11 @@ y comparar las variantes en A06.
 - **Decisión** — Entregar el NPZ archivado de ACR-004, la réplica
   mediana de la configuración seleccionada en A07. Se conserva su
   procedencia de A06 y se reservan las semillas finales para A12.
-- **Evidencia** — La carga en un proceso nuevo reprodujo exactamente
-  20 episodios y comprobó la huella del NPZ. [Modelo y verificación](experimentos/acrobot/A08/seleccion.md).
+- **Evidencia** — En Linux con Python 3.12.14 se reprodujeron
+  exactamente los episodios y se comprobó la huella del NPZ. En
+  Windows se verificó la misma huella y el rendimiento agregado.
+  La aceptación compara 1.000 episodios con tolerancias de retorno
+  y éxito. [Modelo y verificación](experimentos/acrobot/A08/seleccion.md).
 
 ## COUNTER — Connect Four (Minimax, Alpha-Beta y Expectimax)
 
