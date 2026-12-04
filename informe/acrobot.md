@@ -95,6 +95,18 @@ configuración de referencia y la superó en los tres pares de semillas.
 Se seleccionó para confirmar el resultado con 10.000 episodios y las dos
 grillas conservadas. [Registro de A07](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/15)
 
+La confirmación con 10.000 episodios de entrenamiento y 1.000 de
+validación por réplica cambió la selección. La combinación candidata
+quedó 43,28 puntos debajo de su referencia angular y 87,01 por debajo
+de la directa uniforme. En la angular, dos pares favorecieron la
+candidata y una réplica solo alcanzó el objetivo en 12 de 1.000
+episodios. La configuración angular de referencia mantuvo el mayor
+retorno medio (−327,40). Se eligió su réplica mediana ACR-004 como
+modelo de entrega; la carga en un proceso nuevo reprodujo exactamente
+20 episodios y confirmó la huella del archivo.
+[Confirmación formal](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/15)
+[Modelo y verificación](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/19)
+
 La primera ronda emparejada de Dyna-Q mantuvo la grilla angular, los
 parámetros de referencia y 500 episodios. El retorno con 0, 5 y 15 pasos
 de planificación fue −368,81, −479,12 y −423,01, respectivamente. Los
@@ -118,9 +130,7 @@ establecen una mejora general por planificar.
 
 ## Datos para cerrar el informe
 
-Completar la secuencia de hiperparámetros de Q-Learning y las
-rondas de Dyna-Q con hipótesis, corridas, resultados y decisiones, incluidas
-las variantes descartadas. Agregar la comparación final, el modelo
-entregable con su comando de carga y el anexo experimental completo. El
+Incorporar la comparación final de Q-Learning y Dyna-Q y el anexo
+experimental completo con los resultados y las variantes descartadas. El
 equipo debe cotejar este borrador con el código y las corridas antes de
 integrarlo al PDF final.
