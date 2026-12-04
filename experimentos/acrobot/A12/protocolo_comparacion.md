@@ -38,10 +38,14 @@ un paso tuvo una diferencia media de signo opuesto y amplia dispersión.
 Para estimar el efecto aislado con el horizonte formal, usar tres nuevas
 réplicas de Dyna-Q de 10.000 episodios y 1.000 de validación con la grilla,
 los hiperparámetros y los pares de semillas de ACR-002, ACR-004 y ACR-005.
-Esos modelos de Q-Learning se conservan como control de n = 0.
-La comparación de las políticas seleccionadas incluirá también la
-configuración consolidada en A08 si difiere del control. Cada comparación
-aplica a su propia pregunta y conserva sus respectivos presupuestos.
+Esos modelos de Q-Learning se conservan como control de n = 0 y
+corresponden a la configuración seleccionada en A07 y A08. ACR-004 es
+el modelo de entrega representativo y se conservan ACR-002 y ACR-005
+para el análisis entre réplicas. El mismo control permite comparar las
+configuraciones seleccionadas y aislar el efecto de planificar. El
+plan final incluye siete evaluaciones de 1.000 episodios (tres réplicas
+de cada método y la política aleatoria).
+[Selección y modelo de A08](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/19)
 Los tiempos de A06 y de las nuevas corridas se reportarán junto con sus
 condiciones de concurrencia. Las curvas de retorno durante el
 entrenamiento se construirán sobre los CSV disponibles para ambos
