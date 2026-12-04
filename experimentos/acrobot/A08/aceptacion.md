@@ -1,8 +1,9 @@
 # A08 — Selección y aceptación del modelo de Q-Learning
 
-A08 requiere los resultados formales de A07 para elegir la configuración.
-[ACR-002](../ACR-002/) permite probar ahora la carga y ejecución de un modelo
-de referencia. El modelo de entrega queda pendiente de la selección.
+La configuración de entrega se eligió con los resultados formales
+de A07. [Modelo seleccionado y verificación de aceptación](seleccion.md).
+El procedimiento siguiente también conserva ACR-002 como ejercicio
+previo de carga y ejecución.
 
 ## Selección con los resultados de A07
 
