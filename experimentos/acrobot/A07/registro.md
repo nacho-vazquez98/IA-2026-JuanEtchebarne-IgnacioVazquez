@@ -148,3 +148,69 @@ Desde `Acrobot/`, con una ruta de salida nueva en `.CODEX`:
 poetry run python -B ../experimentos/acrobot/A07/analizar_ronda.py \
     --archivado ../experimentos/acrobot ../.CODEX/a07-ronda-1-recalculo
 ```
+
+## ACR-050 a ACR-055 — Confirmación formal en dos grillas
+
+- **Fecha y procedencia** — 2026-12-04 (UTC), Codex Cloud, código
+  `11b727c` para las seis corridas nuevas. Los controles son ACR-002,
+  ACR-004–008 y la política aleatoria ACR-003, ya archivados en A06.
+- **Hipótesis** — La ventaja observada con α = 0,25, γ = 0,995 y
+  ε final = 0,20 podría sostenerse al distribuir el decaimiento en
+  10.000 episodios e interactuar con la grilla. Se comparó con
+  α = 0,5, γ = 0,99 y ε final = 0,05 en las dos grillas.
+- **Configuración** — Ambas configuraciones partieron de ε = 1 y
+  lo redujeron linealmente una vez por episodio. Para el episodio i
+  desde cero se usó ε = 1 + (ε final − 1) × i / (10.000 − 1).
+  Se reutilizaron los pares 10.000/310.001, 20.000/310.002 y
+  30.000/310.003 por grilla. Cada modelo se validó en las mismas
+  1.000 semillas 100.000–100.999, con ε = 0 y desempate con semilla
+  300.000. El límite del entorno fue 700 pasos.
+- **Costo de las seis corridas nuevas** — 33.043.352 pasos de
+  entrenamiento. La suma de los tiempos internos fue 2.840,56 s de
+  entrenamiento y 274,61 s de validación. El lote duró 28 min 42 s
+  con dos procesos de A07, uno por grilla. Durante parte del lote
+  también se ejecutó A11.
+
+| Grilla | Parámetros | IDs por semilla | Retorno sin descuento ± desviación entre réplicas | Éxito greedy |
+| --- | --- | --- | ---: | ---: |
+| Angular | Referencia | [002](../ACR-002/), [004](../ACR-004/), [005](../ACR-005/) | −327,40 ± 96,61 | 97,67 % |
+| Angular | Candidata | [050](../ACR-050/), [051](../ACR-051/), [052](../ACR-052/) | −370,68 ± 282,35 | 66,93 % |
+| Directa uniforme | Referencia | [006](../ACR-006/), [007](../ACR-007/), [008](../ACR-008/) | −337,91 ± 127,25 | 95,60 % |
+| Directa uniforme | Candidata | [053](../ACR-053/), [054](../ACR-054/), [055](../ACR-055/) | −424,92 ± 181,15 | 81,77 % |
+| [Aleatoria](../ACR-003/) | — | Mismas 1.000 semillas | −691,55 | 6,30 % |
+
+En la angular, las diferencias de la candidata frente al control
+fueron +218,00, +90,34 y −438,19 puntos (media −43,28). En la
+directa fueron −332,32, +49,20 y +22,07 (media −87,01). La candidata
+angular de la semilla 30.000 solo alcanzó el objetivo en 12 de los
+1.000 episodios. La mejora observada con 500 episodios dejó de
+sostenerse en promedio al confirmar con 10.000.
+
+**Selección para A08** — Ranking por retorno medio sin descuento,
+con tasa de éxito y menor dispersión como desempates. La grilla
+angular con los parámetros de referencia quedó primera. Se
+identificó ACR-004 como modelo representativo por tener el retorno
+mediano de sus tres réplicas de validación. Las semillas finales
+se mantienen reservadas para A12.
+
+**Evidencia** — [Métricas por réplica](confirmacion/replicas.csv),
+[resumen](confirmacion/resumen.json) y [gráfico](confirmacion/comparacion.png).
+Se comprobaron las semillas, el calendario de ε y las huellas de
+los modelos. El recálculo desde los archivos archivados reprodujo
+el CSV, el resumen y el gráfico. Pasaron las 30 pruebas de Acrobot.
+
+Ejemplo de reproducción de ACR-050 desde `Acrobot/`. Para las otras
+cinco corridas se cambia la grilla o el par de semillas de la tabla.
+
+```sh
+salida="../.CODEX/a07-formal-050"
+poetry run python -B experimentos_qlearning.py entrenar --grilla angular \
+    --episodios 10000 --alpha 0.25 --gamma 0.995 --epsilon-inicial 1 \
+    --epsilon-final 0.20 --semilla 10000 --semilla-agente 310001 \
+    --salida "$salida/entrenamiento"
+poetry run python -B experimentos_qlearning.py evaluar --conjunto validacion \
+    --episodios 1000 --modelo "$salida/entrenamiento/modelo.npz" \
+    --salida "$salida/validacion"
+poetry run python -B ../experimentos/acrobot/A07/comparar_confirmacion.py \
+    --archivado ../experimentos/acrobot ../.CODEX/a07-confirmacion-recalculo
+```

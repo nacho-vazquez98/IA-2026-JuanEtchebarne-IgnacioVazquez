@@ -242,6 +242,18 @@ y comparar las variantes en A06.
   10.000 episodios y validación de 1.000.
 - **Evidencia** — [Registro y resultados de A07](experimentos/acrobot/A07/registro.md#acr-029-a-acr-040--resultados-de-la-ronda-exploratoria).
 
+### 2026-12-04 — ACROBAT — Selección formal de Q-Learning
+
+- **Tarea** — A07, confirmación con 10.000 episodios, dos grillas y
+  tres pares de semillas.
+- **Resultado** — La candidata de la ronda exploratoria quedó por
+  debajo de su control por 43,28 puntos en angular y por 87,01 en
+  directa uniforme. La variación por semilla fue mayor en la candidata.
+- **Decisión** — Conservar la grilla angular con α = 0,5, γ = 0,99 y
+  ε lineal de 1 a 0,05. Fue la de mayor retorno medio de validación.
+  ACR-004 es la réplica de retorno mediano de esa configuración.
+- **Evidencia** — [Confirmación formal de A07](experimentos/acrobot/A07/registro.md#acr-050-a-acr-055--confirmación-formal-en-dos-grillas).
+
 ## COUNTER — Connect Four (Minimax, Alpha-Beta y Expectimax)
 
 ### 2026-11-24 — COUNTER — Rival oficial y protocolo base de partidas
