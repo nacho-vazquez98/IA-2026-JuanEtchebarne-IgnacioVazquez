@@ -1,6 +1,7 @@
 {
   "profundidad": 8,
   "aperturas": 343,
+  "huella_aperturas": "a934ee5ee8675f7b1c7732794592d116c211572105d43b34e5b8832359fb8107",
   "criterio": "derrota forzada detectada: un rival perfecto gana dentro de 8 jugadas desde la posición posterior a la apertura",
   "aperturas_con_derrota_forzada_detectada": [
     "0 2 0",

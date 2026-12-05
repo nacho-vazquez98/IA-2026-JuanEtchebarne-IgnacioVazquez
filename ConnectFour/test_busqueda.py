@@ -294,5 +294,53 @@ class AnalisisDeCapturas(unittest.TestCase):
         self.assertEqual(ganador_sin_capturas_en_la_ultima_jugada(accesoria), 1)
 
 
+class ClasificacionDeAperturas(unittest.TestCase):
+    """La caché de ``clasificar_aperturas`` se invalida si cambia el conjunto de aperturas."""
+
+    @staticmethod
+    def escribir_csv(carpeta, aperturas):
+        import csv
+        with open(carpeta / "partidas.csv", "w", newline="", encoding="utf-8") as archivo:
+            escritor = csv.DictWriter(archivo, fieldnames=["variante", "apertura", "desenlace"])
+            escritor.writeheader()
+            for a in aperturas:
+                escritor.writerow({"variante": "v", "apertura": a, "desenlace": "victoria"})
+
+    def clasificar_contando(self, carpeta, **kwargs):
+        from unittest import mock
+        import experimentos_busqueda
+        original = Buscador.alfabeta
+        with mock.patch.object(Buscador, "alfabeta", autospec=True, side_effect=original) as alfabeta:
+            resumen = experimentos_busqueda.clasificar_aperturas(carpeta, profundidad=2, **kwargs)
+        return resumen, alfabeta.call_count
+
+    def test_reutiliza_solo_con_el_mismo_conjunto_y_recalcula_formato_anterior(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as base:
+            carpeta = Path(base)
+            self.escribir_csv(carpeta, ["0 3 0", "3 3 3"])
+            _, llamadas = self.clasificar_contando(carpeta)
+            self.assertGreater(llamadas, 0)  # buscó (las llamadas incluyen la recursión)
+            # Mismo conjunto, otro orden: se reutiliza sin buscar.
+            self.escribir_csv(carpeta, ["3 3 3", "0 3 0"])
+            _, llamadas = self.clasificar_contando(carpeta)
+            self.assertEqual(llamadas, 0)
+            # Misma cantidad pero otra apertura (el espejo de la revisión): se recalcula.
+            self.escribir_csv(carpeta, ["6 3 6", "3 3 3"])
+            con_cache, llamadas = self.clasificar_contando(carpeta)
+            self.assertGreater(llamadas, 0)  # buscó (las llamadas incluyen la recursión)
+            sin_cache, _ = self.clasificar_contando(carpeta, reutilizar=False)
+            self.assertEqual(con_cache, sin_cache)
+            # Archivo del formato anterior (sin huella): se recalcula.
+            previo = carpeta / "analisis_aperturas.json"
+            datos = json.loads(previo.read_text(encoding="utf-8"))
+            del datos["huella_aperturas"]
+            previo.write_text(json.dumps(datos), encoding="utf-8")
+            _, llamadas = self.clasificar_contando(carpeta)
+            self.assertGreater(llamadas, 0)  # buscó (las llamadas incluyen la recursión)
+
+
 if __name__ == "__main__":
     unittest.main()

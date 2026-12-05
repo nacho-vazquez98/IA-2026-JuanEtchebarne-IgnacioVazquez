@@ -13,6 +13,7 @@ profundidades, órdenes de columnas y funciones de evaluación.
 """
 import argparse
 import csv
+import hashlib
 import json
 import random
 import statistics
@@ -420,6 +421,11 @@ def analizar_capturas(carpeta):
     return resumen
 
 
+def huella_aperturas(aperturas):
+    """SHA-256 del conjunto de aperturas (sin importar el orden ni las repeticiones)."""
+    return hashlib.sha256("\n".join(sorted(set(aperturas))).encode("utf-8")).hexdigest()
+
+
 def clasificar_aperturas(carpeta, profundidad=8, reutilizar=True):
     """Separa las aperturas con derrota forzada detectada y las derrotas evitables contra Stratego.
 
@@ -431,20 +437,22 @@ def clasificar_aperturas(carpeta, profundidad=8, reutilizar=True):
     evitable contra este rival. Por eso se informa aparte, para cada variante,
     cuántas derrotas ocurrieron en aperturas que **otra variante ganó**.
 
-    Si ``analisis_aperturas.json`` ya existe con la misma profundidad y
-    ``reutilizar`` es verdadero, se reutiliza la lista de aperturas forzadas
-    (la búsqueda a profundidad 8 tarda unos minutos). Escribe el mismo archivo.
+    Si ``analisis_aperturas.json`` ya existe, ``reutilizar`` es verdadero y
+    coinciden la profundidad y la huella del **conjunto** de aperturas de la
+    corrida, se reutiliza la clasificación (la búsqueda a profundidad 8 tarda
+    unos minutos). Un archivo sin huella (formato anterior) se recalcula.
+    Escribe el mismo archivo.
     """
     carpeta = Path(carpeta)
     with open(carpeta / "partidas.csv", encoding="utf-8") as archivo:
         filas = list(csv.DictReader(archivo))
     aperturas_corrida = list(dict.fromkeys(f["apertura"] for f in filas))
     previo = carpeta / "analisis_aperturas.json"
+    huella = huella_aperturas(aperturas_corrida)
     anterior = json.loads(previo.read_text(encoding="utf-8")) if reutilizar and previo.exists() else {}
-    if anterior.get("profundidad") == profundidad and anterior.get("aperturas") == len(aperturas_corrida):
-        lista = anterior.get("aperturas_con_derrota_forzada_detectada",
-                             anterior.get("aperturas_perdidas_forzadas"))
-        forzadas = {a: a in set(lista) for a in aperturas_corrida}
+    if anterior.get("profundidad") == profundidad and anterior.get("huella_aperturas") == huella:
+        lista = set(anterior["aperturas_con_derrota_forzada_detectada"])
+        forzadas = {a: a in lista for a in aperturas_corrida}
     else:
         evaluacion = FuncionEvaluacion(VARIANTES_ITERACION_4["W4_l3_5_cap5"], nombre="W4")
         forzadas = {}
@@ -460,6 +468,7 @@ def clasificar_aperturas(carpeta, profundidad=8, reutilizar=True):
     resumen = {
         "profundidad": profundidad,
         "aperturas": len(forzadas),
+        "huella_aperturas": huella,
         "criterio": ("derrota forzada detectada: un rival perfecto gana dentro de "
                      f"{profundidad} jugadas desde la posición posterior a la apertura"),
         "aperturas_con_derrota_forzada_detectada": sorted(a for a, f in forzadas.items() if f),
