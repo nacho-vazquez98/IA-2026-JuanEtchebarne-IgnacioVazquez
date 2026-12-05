@@ -13,6 +13,7 @@ import gymnasium as gym
 from comparar_grillas import leer_episodios, leer_json
 from experimentos_qlearning import (
     ENTORNO,
+    EPISODIOS_EVALUACION,
     GRILLAS,
     MAX_PASOS,
     SEMILLAS_EVALUACION,
@@ -29,11 +30,17 @@ EPISODIOS = 500
 VALIDACIONES = 100
 
 
-def ejecutar_corrida(carpeta, clase_agente, n, semilla_entorno, semilla_agente, *, grilla="angular"):
+def ejecutar_corrida(
+    carpeta, clase_agente, n, semilla_entorno, semilla_agente, *, grilla="angular",
+    episodios_entrenamiento=EPISODIOS, episodios_validacion=VALIDACIONES,
+):
+    """Entrena el agente y vuelve a cargar su tabla para validación greedy."""
+    if not 1 <= episodios_validacion <= EPISODIOS_EVALUACION:
+        raise ValueError(f"Se requieren entre 1 y {EPISODIOS_EVALUACION} episodios de validación.")
     configuracion = {
         "version": VERSION_MODELO, "entorno": ENTORNO, "max_pasos": MAX_PASOS,
         "algoritmo": "dyna-q", "grilla": grilla, "alpha": 0.5, "gamma": 0.99,
-        "episodios": EPISODIOS, "semilla_entorno_inicial": semilla_entorno,
+        "episodios": episodios_entrenamiento, "semilla_entorno_inicial": semilla_entorno,
         "semilla_agente": semilla_agente, "pasos_planificacion": n,
         "decaimiento": "lineal_por_episodio", "epsilon_inicial": 1.0, "epsilon_final": 0.05,
     }
@@ -45,7 +52,7 @@ def ejecutar_corrida(carpeta, clase_agente, n, semilla_entorno, semilla_agente, 
         )
         inicio = perf_counter()
         filas = entrenar(
-            entorno, agente, episodios=EPISODIOS, semilla=semilla_entorno,
+            entorno, agente, episodios=episodios_entrenamiento, semilla=semilla_entorno,
             epsilon_inicial=configuracion["epsilon_inicial"],
             epsilon_final=configuracion["epsilon_final"],
         )
@@ -64,22 +71,22 @@ def ejecutar_corrida(carpeta, clase_agente, n, semilla_entorno, semilla_agente, 
     }
     entrenamiento, validacion = carpeta / "entrenamiento", carpeta / "validacion"
     guardar_resultados(entrenamiento, configuracion, filas, resumen, modelo=agente)
-    leer_episodios(entrenamiento, semilla_entorno, EPISODIOS)
+    leer_episodios(entrenamiento, semilla_entorno, episodios_entrenamiento)
     modelo = entrenamiento / "modelo.npz"
     huella = hashlib.sha256(modelo.read_bytes()).hexdigest()
 
     with gym.make(ENTORNO, render_mode=None, max_episode_steps=MAX_PASOS) as entorno:
         medidas = ejecutar_evaluacion(SimpleNamespace(
-            modelo=modelo, conjunto="validacion", episodios=VALIDACIONES, salida=validacion,
+            modelo=modelo, conjunto="validacion", episodios=episodios_validacion, salida=validacion,
         ), entorno)
-    episodios_validacion = leer_episodios(validacion, SEMILLAS_EVALUACION["validacion"], VALIDACIONES)
+    filas_validacion = leer_episodios(validacion, SEMILLAS_EVALUACION["validacion"], episodios_validacion)
     if (leer_json(validacion, "config.json")["sha256_modelo"] != huella
             or hashlib.sha256(modelo.read_bytes()).hexdigest() != huella):
         raise ValueError(f"La huella del modelo no coincide en {carpeta}.")
     return {
         "n": n, "semilla_entorno": semilla_entorno, "semilla_agente": semilla_agente,
-        "episodios_entrenamiento": len(filas), "episodios_validacion": VALIDACIONES,
-        "pasos_entrenamiento": pasos, "pasos_validacion": sum(int(f["pasos"]) for f in episodios_validacion),
+        "episodios_entrenamiento": len(filas), "episodios_validacion": episodios_validacion,
+        "pasos_entrenamiento": pasos, "pasos_validacion": sum(int(f["pasos"]) for f in filas_validacion),
         "actualizaciones_simuladas": agente.actualizaciones_simuladas,
         "segundos_entrenamiento": segundos, "segundos_validacion": medidas["segundos"],
         "retorno_greedy": medidas["retorno_promedio"], "exito_greedy": medidas["tasa_exito"],
