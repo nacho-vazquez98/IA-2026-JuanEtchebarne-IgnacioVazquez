@@ -1,0 +1,29 @@
+{
+  "id": "CNT-013",
+  "fecha": "2026-12-05T19:31:49",
+  "commit": "50bf01d",
+  "python": "3.11.8",
+  "plataforma": "Windows-10-10.0.26300-SP0",
+  "configuracion": {
+    "pregunta": "Las combinaciones l3+cap, l2+l3+cap y l2+cap fueron las mejores de CNT-012 a profundidad 2 y 3, pero con 49 partidas no se distinguen. Con la profundidad de entrega (4) y todas las aperturas de 3 jugadas, ¿alguna supera a W4 de CNT-011?",
+    "agente": "AgenteBusqueda(alfabeta, profundidad 4, orden centro, preferir_rapidez=True) como jugador 1",
+    "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+    "aperturas": "arena.aperturas(3): 343 partidas por variante",
+    "pesos": {
+      "l3+cap": {
+        "lineas_de_3": 14.492753623188406,
+        "capturas": 7.142857142857143
+      },
+      "l2+l3+cap": {
+        "lineas_de_2": 14.492753623188406,
+        "lineas_de_3": 14.492753623188406,
+        "capturas": 7.142857142857143
+      },
+      "l2+cap": {
+        "lineas_de_2": 14.492753623188406,
+        "capturas": 7.142857142857143
+      }
+    },
+    "referencia": "CNT-011 alfabeta_d4_W4 (5·l3 + 5·cap), mismas aperturas y mismo rival"
+  }
+}
