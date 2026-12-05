@@ -143,9 +143,46 @@ la planificación. Esta hipótesis queda abierta. Al comparar costos,
 usamos los conteos de actualizaciones como medida principal. Los
 tiempos de corridas con distinta carga son descriptivos.
 
-## Datos para cerrar el informe
+## Comparación final y modelo de entrega
 
-Incorporar la comparación final de Q-Learning y Dyna-Q y el anexo
-experimental completo con los resultados y las variantes descartadas. El
-equipo debe cotejar este borrador con el código y las corridas antes de
-integrarlo al PDF final.
+Se compararon las tres réplicas angulares de Q-Learning de A06 con
+Dyna-Q de un paso de planificación. Los controles de Q-Learning
+equivalen a Dyna-Q con cero pasos de planificación. Cada par compartió
+semillas, α = 0,5, γ = 0,99, ε lineal de 1 a 0,05 y 10.000 episodios
+de entrenamiento. Las huellas de los seis NPZ se fijaron según la
+validación antes de evaluar las siete políticas con las mismas 1.000
+semillas reservadas, 200.000–200.999.
+[Protocolo de A12](../experimentos/acrobot/A12/protocolo_comparacion.md)
+
+| Política | Retorno medio sin descuento | Éxito final |
+| --- | ---: | ---: |
+| Q-Learning | −329,802 | 98,20 % |
+| Dyna-Q, un paso | −369,326 | 97,07 % |
+| Aleatoria | −691,145 | 7,30 % |
+
+Dyna-Q mejoró +143,040 puntos en el par de semilla 10.000 y quedó
+78,373 y 183,238 puntos por debajo en los otros dos. La diferencia
+media fue −39,524 y su desviación muestral, 166,572 puntos. Con tres
+pares, el resultado no muestra un beneficio consistente de planificar
+ni establece superioridad general. El retorno móvil durante la
+exploración favoreció a Q-Learning en los tres cortes comparables
+de 1, 3 y 5 millones de interacciones reales. Dyna-Q hizo 16.637.847
+actualizaciones reales y otras tantas simuladas, frente a 16.019.106
+reales de Q-Learning. Los tiempos de reloj son descriptivos porque
+las corridas tuvieron distinta concurrencia.
+[Curvas, costos y resultados por réplica](../experimentos/acrobot/A12/resultados.md)
+
+Se conserva ACR-004 como modelo de entrega. En la evaluación final
+obtuvo −285,778 y completó los 1.000 episodios. ACR-069 quedó como
+representante de Dyna-Q por su retorno mediano en validación. Juan
+repitió su evaluación final en Windows con Python 3.11.8 y obtuvo
+−363,759 y 95,7 % de éxito, frente a −364,151 y 95,3 % en Linux.
+[Revisión de A12](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/16#pullrequestreview-6205783123)
+[Modelo ACR-004 y aceptación](../experimentos/acrobot/A08/seleccion.md)
+
+## Integración del informe
+
+Incorporar el capítulo de COUNTER, la declaración de uso de IA y el
+anexo de experimentos de ambos proyectos, incluidas las configuraciones
+descartadas. El equipo debe cotejar los capítulos con el código y las
+corridas antes de generar el PDF final.
