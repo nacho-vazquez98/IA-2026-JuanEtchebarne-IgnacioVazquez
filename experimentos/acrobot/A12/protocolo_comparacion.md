@@ -45,7 +45,8 @@ para el análisis entre réplicas. El mismo control permite comparar las
 configuraciones seleccionadas y aislar el efecto de planificar. El
 plan final incluye siete evaluaciones de 1.000 episodios (tres réplicas
 de cada método y la política aleatoria).
-[Selección y modelo de A08](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/19)
+[Selección y aceptación del modelo ACR-004](../A08/seleccion.md)
+
 Los tiempos de A06 y de las nuevas corridas se reportarán junto con sus
 condiciones de concurrencia. Las curvas de retorno durante el
 entrenamiento se construirán sobre los CSV disponibles para ambos
