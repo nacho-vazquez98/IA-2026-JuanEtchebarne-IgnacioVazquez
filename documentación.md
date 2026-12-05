@@ -372,3 +372,12 @@ y comparar las variantes en A06.
 - **Alternativas consideradas** — ExpectiMax con ε = 0,5: igual de efectivo en CNT-011, pero depende de un modelo del rival calibrado contra este Stratego, y a igual profundidad cuesta unas 15 veces más tiempo (CNT-010). Alpha-Beta con más profundidad: todavía no se midió contra Stratego. Como hay derrotas evitables contra este rival en aperturas difíciles, es una mejora candidata; CNT-004 muestra que d = 6–7 cabe en un tiempo por jugada similar al de Stratego.
 - **Impacto o limitaciones** — Las conclusiones valen contra el Stratego oficial. Las diferencias entre finalistas no son significativas. Las duraciones totales de CNT-008 y CNT-011 no son confiables (probable suspensión de la máquina), aunque los tiempos por decisión sí lo son.
 - **Evidencia** — CNT-009, CNT-010 y CNT-011 en `experimentos/counter/registro.md`, con `analisis_capturas.json` y `analisis_aperturas.json`.
+
+### 2026-12-05 — COUNTER — Selección de términos con un diseño factorial
+
+- **Tarea** — C09 y C12.
+- **Decisión** — Elegir los términos de la evaluación con un barrido completo: los 31 subconjuntos no vacíos de los cinco términos, con pesos normalizados por la cota de cada término (`w_i = 1000 / cota(f_i)`), y no solo con combinaciones elegidas a mano. Se mantiene W4 = 5·`lineas_de_3` + 5·`capturas`.
+- **Motivo** — A profundidad 1, donde la evaluación decide casi todo, solo `lineas_de_3` (+6,6 puntos) y `capturas` (+5,6) tienen efecto principal positivo. `centro` (−18,4) y `lineas_posibles` (−8,2) restan, y agregar términos empeora la tasa media (0,53 con un término y 0,37 con cinco). La mejor combinación de las 31 es `lineas_de_3`+`capturas` (CNT-012). A d = 4 con 343 aperturas, esa combinación normalizada pierde exactamente las mismas 29 aperturas que W4. Las variantes con `lineas_de_2` no ganan ninguna apertura nueva y pierden aperturas sin derrota forzada detectada (CNT-013).
+- **Alternativas consideradas** — `lineas_de_2`+`capturas` y `lineas_de_2`+`lineas_de_3`+`capturas`, las mejores a d = 2–3 en CNT-012. Se descartaron por CNT-013. Normalizar los pesos (2:1 en lugar de 1:1) no cambia ninguna partida a d = 4, así que se conservan los pesos enteros de W4.
+- **Impacto o limitaciones** — Sin el conjunto vacío el diseño no está balanceado: un término sin efecto daría −3,3 puntos. Con 49 partidas por variante, a d = 2–3 los efectos (±3,5 puntos) no se distinguen del ruido. Las conclusiones valen contra el Stratego oficial.
+- **Evidencia** — CNT-012 y CNT-013 en `experimentos/counter/registro.md`.

@@ -364,3 +364,84 @@ Las conclusiones cualitativas se mantienen: la captura es la principal forma de 
 #### Nota sobre la caché de `clasificar_aperturas` (2026-12-05)
 
 En la revisión del PR #20, Ignacio Vázquez detectó que la reutilización de la clasificación solo comparaba la profundidad y la cantidad de aperturas. Si se cambiaba una apertura por otra (por ejemplo `0 3 0` por su espejo `6 3 6`), se reutilizaba un resultado ajeno. Ahora `analisis_aperturas.json` guarda `huella_aperturas`, el SHA-256 del conjunto de aperturas de la corrida. Solo se reutiliza si coinciden la profundidad y la huella; un archivo del formato anterior, sin huella, se recalcula. Hay una prueba que cubre el mismo conjunto en otro orden (se reutiliza), una apertura sustituida y el formato anterior (en ambos casos se recalcula). Se recalculó desde cero la clasificación de CNT-011: las 96 aperturas con derrota forzada detectada y todas las métricas por variante coinciden con las publicadas.
+
+### CNT-012 — Diseño factorial de los términos de evaluación (C09, iteración 5)
+
+- **Fecha / autor:** 2026-12-05 · Juan Etchebarne (con Claude Code)
+- **Tarea:** C09
+- **Pregunta:** las iteraciones CNT-005 a CNT-008 probaron cada término solo y algunas combinaciones elegidas a mano. ¿Qué pasa con **todas** las combinaciones? Se prueba cada término solo, de a pares, de a tres, de a cuatro y los cinco juntos: los 31 subconjuntos no vacíos de `lineas_posibles` (lp), `lineas_de_2` (l2), `lineas_de_3` (l3), `centro` (c) y `capturas` (cap).
+- **Hipótesis:** a profundidad 1 la evaluación decide casi todo, así que ahí deberían verse las diferencias. Según CNT-007 y CNT-008, l3 y cap deberían ayudar, y centro no. A d = 2–3 las diferencias deberían achicarse por efecto techo.
+- **Configuración:**
+  - Alpha-Beta a profundidad 1, 2 y 3, orden centro, `preferir_rapidez=True`, jugador 1 contra el Stratego oficial.
+  - `aperturas(2)`: 49 partidas por variante, 93 variantes, 4.557 partidas.
+  - **Pesos normalizados:** `w_i = 1000 / cota(f_i)`. Así cada término aporta como máximo ±1000 y ninguno domina por tener una escala mayor. Las cotas son 69 para lp, l2 y l3, 6 para c y 140 para cap.
+  - Commit `4dce4ac`. Comando: `poetry run python experimentos_busqueda.py CNT-012 --largo-apertura 2`.
+  - El resumen incluye, por profundidad, el **efecto principal** de cada término: la tasa media de las 16 combinaciones que lo incluyen menos la de las 15 que no.
+  - **Advertencia:** sin el conjunto vacío el diseño no está balanceado. Un término sin ningún efecto igual daría 8/16 − 8/15 = −3,3 puntos. Solo se interpretan efectos claramente mayores que ese margen. Además, con 49 partidas el IC 95 % de cada variante es de unos ±10 puntos.
+- **Resultados.** Efecto principal en puntos porcentuales de tasa de victoria; entre paréntesis, victorias del término solo sobre 49:
+
+  | Término | d = 1 | d = 2 | d = 3 |
+  |---|---:|---:|---:|
+  | lp | −8,2 (21) | −3,5 (41) | −2,6 (45) |
+  | l2 | −4,5 (24) | +0,5 (39) | −1,6 (44) |
+  | l3 | **+6,6** (32) | +2,9 (46) | +2,7 (46) |
+  | c | **−18,4** (17) | +3,4 (43) | −2,6 (42) |
+  | cap | **+5,6** (35) | +2,6 (43) | +2,4 (46) |
+
+  | Cantidad de términos | 1 | 2 | 3 | 4 | 5 |
+  |---|---:|---:|---:|---:|---:|
+  | Tasa media a d = 1 | 0,527 | 0,500 | 0,441 | 0,404 | 0,367 |
+  | Tasa media a d = 2 | 0,865 | 0,906 | 0,916 | 0,914 | 0,918 |
+  | Tasa media a d = 3 | 0,910 | 0,920 | 0,914 | 0,902 | 0,898 |
+
+  Mejores combinaciones:
+  - **d = 1:** l3+cap 44/49, cap 35, l2+l3+cap 33, l3 32.
+  - **d = 2:** l2+cap y l2+l3+cap 48, l3+cap y l3+c+cap 47.
+  - **d = 3:** l2+cap y l2+l3+cap 49, l3+cap, l3+c y l3+c+cap 48.
+
+  Peores combinaciones:
+  - **d = 1:** l2+c 16 y c 17.
+  - **d = 3:** c, l2+c y l2+c+cap 42.
+
+  El costo por decisión casi no depende de la evaluación: unos 8, 25 y 110 nodos a d = 1, 2 y 3.
+- **Tiempo:** 5.187 s, unos 1,1 s por partida, más del doble de lo estimado en el ensayo corto.
+- **Análisis:**
+  - **A d = 1 la evaluación lo decide casi todo.** Allí se repite la evidencia de CNT-007 y CNT-008:
+    - l3 y cap son los únicos términos con efecto positivo.
+    - c es claramente dañino, porque sin búsqueda lleva a apilar en el centro sin mirar amenazas ni capturas.
+    - lp también resta.
+    - La mejor combinación de las 31 es **l3+cap**, los mismos dos términos de W4, ahora con pesos normalizados (2:1 en vez de 1:1). Encontrarla con un barrido completo, y no por elección manual, respalda la selección de CNT-008.
+  - **Agregar términos empeora a d = 1:** la tasa media baja de 0,53 con un término a 0,37 con cinco. Cada término extra diluye la señal de l3 y cap con términos que no ayudan.
+  - **A d = 2–3 hay efecto techo.** Todos los efectos quedan dentro de ±3,5 puntos, del orden del sesgo del diseño y muy por debajo del error de 49 partidas, así que no se distinguen. La búsqueda compensa una evaluación pobre.
+  - Las combinaciones con l2 (l2+cap y l2+l3+cap) ganan 48–49 a d = 2–3, pero a d = 1 no se sostienen: 30 y 33.
+- **Conclusión:** l3 y cap son los términos útiles; c, lp y l2 no aportan o restan. Quedan tres candidatas para la profundidad de entrega: l3+cap, l2+l3+cap y l2+cap. Con 49 partidas no se pueden separar.
+- **Próximo paso:** CNT-013 las compara a d = 4 con 343 aperturas.
+
+### CNT-013 — Confirmación de las mejores combinaciones a profundidad 4 (C09, C12)
+
+- **Fecha / autor:** 2026-12-05 · Juan Etchebarne (con Claude Code)
+- **Tarea:** C09, C12
+- **Pregunta:** a la profundidad de entrega (4) y con todas las aperturas de 3 jugadas, ¿alguna de las tres candidatas de CNT-012 supera a W4 de CNT-011?
+- **Hipótesis:** si l2 aporta algo, l2+l3+cap o l2+cap deberían perder menos aperturas que W4. Si no, deberían quedar iguales o peor.
+- **Configuración:**
+  - Alpha-Beta d = 4, orden centro, `preferir_rapidez=True`, jugador 1, `aperturas(3)` (343 partidas por variante).
+  - Pesos normalizados como en CNT-012.
+  - Referencia: CNT-011 `alfabeta_d4_W4` (5·l3 + 5·cap), con las mismas aperturas y el mismo rival. Agente y rival son deterministas, así que no hace falta repetirla.
+  - Commit `50bf01d`. Comando: `poetry run python experimentos_busqueda.py CNT-013 --largo-apertura 3`.
+  - Para clasificar las aperturas se usan las 96 con derrota forzada detectada a d = 8 de CNT-011, que corresponden al mismo conjunto de aperturas.
+- **Resultados:**
+
+  | Variante | Victorias / 343 | IC 95 % | Derrotas en aperturas sin derrota forzada detectada | Derrotas en aperturas que otra variante (CNT-011 o CNT-013) ganó | Nodos por decisión |
+  |---|---:|---|---:|---|---:|
+  | W4 = 5·l3 + 5·cap (CNT-011) | 314 | 0,881–0,941 | 0 | 3: `0 3 0`, `3 2 5`, `5 2 3` | 363 |
+  | l3+cap normalizada | 314 | 0,881–0,941 | 0 | 3: las mismas | 399 |
+  | l2+cap normalizada | 314 | 0,881–0,941 | 1: `5 0 5` | 3: `3 2 5`, `5 0 5`, `5 2 3` | 362 |
+  | l2+l3+cap normalizada | 311 | 0,871–0,933 | 4: `4 1 6`, `5 0 5`, `6 1 4`, `6 6 6` | 6 | 367 |
+
+  Las seis variantes de CNT-011 y CNT-013 pierden juntas 26 aperturas. Las derrotas causadas por captura son 28 de 29 en l3+cap y en l2+cap, y 29 de 32 en l2+l3+cap.
+- **Tiempo:** 758 s, unos 0,014 s por decisión.
+- **Análisis:**
+  - **l3+cap normalizada pierde exactamente las mismas 29 aperturas que W4.** Pasar de pesos 1:1 a 2:1 no cambia ninguna partida a d = 4.
+  - Agregar l2 no gana ninguna apertura nueva, y pierde aperturas donde no se detectó derrota forzada: una en l2+cap y cuatro en l2+l3+cap. Es decir, l2 introduce errores propios.
+  - Ninguna combinación supera a W4.
+- **Conclusión:** se confirma la elección de **W4 = 5·lineas_de_3 + 5·capturas**. El barrido completo de CNT-012 y esta confirmación llegan a los mismos dos términos que la iteración manual de CNT-008. Las tres derrotas evitables de W4 (`0 3 0`, `3 2 5`, `5 2 3`) no se resuelven cambiando la evaluación, y quedan como límite conocido de la profundidad 4.
