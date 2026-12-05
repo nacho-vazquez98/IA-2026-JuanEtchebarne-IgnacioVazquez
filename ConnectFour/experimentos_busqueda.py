@@ -428,8 +428,37 @@ def cnt_012(largo_apertura):
     }
 
 
+FINALISTAS_CNT_013 = (("lineas_de_3", "capturas"),
+                      ("lineas_de_2", "lineas_de_3", "capturas"),
+                      ("lineas_de_2", "capturas"))
+
+
+def cnt_013(largo_apertura):
+    """C09 y C12: confirmación de las mejores combinaciones de CNT-012 a profundidad 4."""
+    variantes = {
+        f"alfabeta_d4_{nombre_combinacion(c)}": agente(pesos_normalizados(c), profundidad=4,
+                                                        preferir_rapidez=True)
+        for c in FINALISTAS_CNT_013
+    }
+    filas = torneo_contra_stratego("CNT-013", variantes, largo_apertura)
+    configuracion = {
+        "pregunta": (
+            "Las combinaciones l3+cap, l2+l3+cap y l2+cap fueron las mejores de CNT-012 a "
+            "profundidad 2 y 3, pero con 49 partidas no se distinguen. Con la profundidad de "
+            "entrega (4) y todas las aperturas de 3 jugadas, ¿alguna supera a W4 de CNT-011?"
+        ),
+        "agente": "AgenteBusqueda(alfabeta, profundidad 4, orden centro, preferir_rapidez=True) como jugador 1",
+        "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+        "aperturas": f"arena.aperturas({largo_apertura}): {7 ** largo_apertura} partidas por variante",
+        "pesos": {nombre_combinacion(c): pesos_normalizados(c) for c in FINALISTAS_CNT_013},
+        "referencia": "CNT-011 alfabeta_d4_W4 (5·l3 + 5·cap), mismas aperturas y mismo rival",
+    }
+    return configuracion, filas, {"variantes": resumir_torneo(filas)}
+
+
 EXPERIMENTOS_TORNEO = {"CNT-005": cnt_005, "CNT-006": cnt_006, "CNT-007": cnt_007, "CNT-008": cnt_008,
-                       "CNT-009": cnt_009, "CNT-010": cnt_010, "CNT-011": cnt_011, "CNT-012": cnt_012}
+                       "CNT-009": cnt_009, "CNT-010": cnt_010, "CNT-011": cnt_011, "CNT-012": cnt_012,
+                       "CNT-013": cnt_013}
 
 
 def capturas_por_jugada(jugadas):

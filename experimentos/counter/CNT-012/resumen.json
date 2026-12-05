@@ -1,0 +1,3161 @@
+{
+  "variantes": {
+    "d1_lp": {
+      "partidas": 49,
+      "victorias": 21,
+      "derrotas": 28,
+      "empates": 0,
+      "tasa_victoria": 0.4286,
+      "ic95_tasa_victoria": [
+        0.3002,
+        0.5673
+      ],
+      "jugadas_promedio": 9.78,
+      "tiempo_medio_por_jugada_s": 0.000207,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.000433,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 2",
+        "0 3",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "2 4",
+        "2 6",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "4 2",
+        "5 0",
+        "5 1",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 3",
+        "6 4"
+      ]
+    },
+    "d1_l2": {
+      "partidas": 49,
+      "victorias": 24,
+      "derrotas": 25,
+      "empates": 0,
+      "tasa_victoria": 0.4898,
+      "ic95_tasa_victoria": [
+        0.3557,
+        0.6253
+      ],
+      "jugadas_promedio": 7.47,
+      "tiempo_medio_por_jugada_s": 0.000209,
+      "nodos_por_decision_media": 8.0,
+      "tiempo_max_por_jugada_s": 0.000429,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "2 4",
+        "2 5",
+        "3 2",
+        "3 4",
+        "3 5",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 2",
+        "6 3"
+      ]
+    },
+    "d1_l3": {
+      "partidas": 49,
+      "victorias": 32,
+      "derrotas": 17,
+      "empates": 0,
+      "tasa_victoria": 0.6531,
+      "ic95_tasa_victoria": [
+        0.5131,
+        0.7708
+      ],
+      "jugadas_promedio": 8.73,
+      "tiempo_medio_por_jugada_s": 0.000206,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.000587,
+      "aperturas_perdidas": [
+        "0 2",
+        "0 3",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 1",
+        "3 5",
+        "5 0",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 3",
+        "6 4"
+      ]
+    },
+    "d1_c": {
+      "partidas": 49,
+      "victorias": 17,
+      "derrotas": 32,
+      "empates": 0,
+      "tasa_victoria": 0.3469,
+      "ic95_tasa_victoria": [
+        0.2292,
+        0.4869
+      ],
+      "jugadas_promedio": 7.73,
+      "tiempo_medio_por_jugada_s": 0.000149,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.000311,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "2 4",
+        "2 5",
+        "3 0",
+        "3 1",
+        "3 2",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_cap": {
+      "partidas": 49,
+      "victorias": 35,
+      "derrotas": 14,
+      "empates": 0,
+      "tasa_victoria": 0.7143,
+      "ic95_tasa_victoria": [
+        0.5759,
+        0.8215
+      ],
+      "jugadas_promedio": 11.16,
+      "tiempo_medio_por_jugada_s": 0.000274,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.000756,
+      "aperturas_perdidas": [
+        "0 1",
+        "0 2",
+        "0 3",
+        "1 1",
+        "1 2",
+        "1 3",
+        "1 5",
+        "2 3",
+        "3 0",
+        "3 6",
+        "4 3",
+        "5 0",
+        "5 1",
+        "5 3"
+      ]
+    },
+    "d1_lp+l2": {
+      "partidas": 49,
+      "victorias": 20,
+      "derrotas": 29,
+      "empates": 0,
+      "tasa_victoria": 0.4082,
+      "ic95_tasa_victoria": [
+        0.2822,
+        0.5475
+      ],
+      "jugadas_promedio": 9.59,
+      "tiempo_medio_por_jugada_s": 0.00024,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.00032,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 2",
+        "0 3",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "2 4",
+        "2 6",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "4 2",
+        "5 0",
+        "5 1",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 0",
+        "6 1",
+        "6 3",
+        "6 4"
+      ]
+    },
+    "d1_lp+l3": {
+      "partidas": 49,
+      "victorias": 26,
+      "derrotas": 23,
+      "empates": 0,
+      "tasa_victoria": 0.5306,
+      "ic95_tasa_victoria": [
+        0.3938,
+        0.663
+      ],
+      "jugadas_promedio": 9.8,
+      "tiempo_medio_por_jugada_s": 0.000251,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.000731,
+      "aperturas_perdidas": [
+        "0 2",
+        "0 3",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "2 4",
+        "3 1",
+        "3 3",
+        "3 5",
+        "3 6",
+        "4 2",
+        "5 0",
+        "5 1",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 3"
+      ]
+    },
+    "d1_lp+c": {
+      "partidas": 49,
+      "victorias": 19,
+      "derrotas": 30,
+      "empates": 0,
+      "tasa_victoria": 0.3878,
+      "ic95_tasa_victoria": [
+        0.2643,
+        0.5275
+      ],
+      "jugadas_promedio": 7.94,
+      "tiempo_medio_por_jugada_s": 0.000194,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.000644,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_lp+cap": {
+      "partidas": 49,
+      "victorias": 22,
+      "derrotas": 27,
+      "empates": 0,
+      "tasa_victoria": 0.449,
+      "ic95_tasa_victoria": [
+        0.3185,
+        0.5869
+      ],
+      "jugadas_promedio": 9.92,
+      "tiempo_medio_por_jugada_s": 0.000316,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.000744,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 2",
+        "0 3",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 5",
+        "1 6",
+        "2 4",
+        "2 6",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "4 2",
+        "5 0",
+        "5 1",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 3",
+        "6 4"
+      ]
+    },
+    "d1_l2+l3": {
+      "partidas": 49,
+      "victorias": 28,
+      "derrotas": 21,
+      "empates": 0,
+      "tasa_victoria": 0.5714,
+      "ic95_tasa_victoria": [
+        0.4327,
+        0.6998
+      ],
+      "jugadas_promedio": 7.35,
+      "tiempo_medio_por_jugada_s": 0.000265,
+      "nodos_por_decision_media": 8.0,
+      "tiempo_max_por_jugada_s": 0.000652,
+      "aperturas_perdidas": [
+        "0 3",
+        "0 4",
+        "0 5",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "2 4",
+        "2 5",
+        "3 5",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 2",
+        "6 3"
+      ]
+    },
+    "d1_l2+c": {
+      "partidas": 49,
+      "victorias": 16,
+      "derrotas": 33,
+      "empates": 0,
+      "tasa_victoria": 0.3265,
+      "ic95_tasa_victoria": [
+        0.2121,
+        0.4662
+      ],
+      "jugadas_promedio": 7.76,
+      "tiempo_medio_por_jugada_s": 0.000216,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.000631,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "2 4",
+        "2 5",
+        "3 0",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_l2+cap": {
+      "partidas": 49,
+      "victorias": 30,
+      "derrotas": 19,
+      "empates": 0,
+      "tasa_victoria": 0.6122,
+      "ic95_tasa_victoria": [
+        0.4725,
+        0.7357
+      ],
+      "jugadas_promedio": 7.59,
+      "tiempo_medio_por_jugada_s": 0.000307,
+      "nodos_por_decision_media": 8.0,
+      "tiempo_max_por_jugada_s": 0.000456,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "6 1",
+        "6 2",
+        "6 3"
+      ]
+    },
+    "d1_l3+c": {
+      "partidas": 49,
+      "victorias": 20,
+      "derrotas": 29,
+      "empates": 0,
+      "tasa_victoria": 0.4082,
+      "ic95_tasa_victoria": [
+        0.2822,
+        0.5475
+      ],
+      "jugadas_promedio": 8.0,
+      "tiempo_medio_por_jugada_s": 0.000198,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.000483,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 1",
+        "3 2",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_l3+cap": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 9.71,
+      "tiempo_medio_por_jugada_s": 0.000326,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.001178,
+      "aperturas_perdidas": [
+        "0 2",
+        "0 3",
+        "1 4",
+        "5 2",
+        "6 3"
+      ]
+    },
+    "d1_c+cap": {
+      "partidas": 49,
+      "victorias": 20,
+      "derrotas": 29,
+      "empates": 0,
+      "tasa_victoria": 0.4082,
+      "ic95_tasa_victoria": [
+        0.2822,
+        0.5475
+      ],
+      "jugadas_promedio": 7.84,
+      "tiempo_medio_por_jugada_s": 0.000272,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.000737,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 0",
+        "3 1",
+        "3 2",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 2",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_lp+l2+l3": {
+      "partidas": 49,
+      "victorias": 25,
+      "derrotas": 24,
+      "empates": 0,
+      "tasa_victoria": 0.5102,
+      "ic95_tasa_victoria": [
+        0.3747,
+        0.6443
+      ],
+      "jugadas_promedio": 9.24,
+      "tiempo_medio_por_jugada_s": 0.000293,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.00073,
+      "aperturas_perdidas": [
+        "0 2",
+        "0 3",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "2 4",
+        "2 6",
+        "3 1",
+        "3 5",
+        "4 2",
+        "5 0",
+        "5 1",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 0",
+        "6 1",
+        "6 3",
+        "6 4"
+      ]
+    },
+    "d1_lp+l2+c": {
+      "partidas": 49,
+      "victorias": 18,
+      "derrotas": 31,
+      "empates": 0,
+      "tasa_victoria": 0.3673,
+      "ic95_tasa_victoria": [
+        0.2466,
+        0.5073
+      ],
+      "jugadas_promedio": 7.92,
+      "tiempo_medio_por_jugada_s": 0.000261,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.001001,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 0",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_lp+l2+cap": {
+      "partidas": 49,
+      "victorias": 20,
+      "derrotas": 29,
+      "empates": 0,
+      "tasa_victoria": 0.4082,
+      "ic95_tasa_victoria": [
+        0.2822,
+        0.5475
+      ],
+      "jugadas_promedio": 9.59,
+      "tiempo_medio_por_jugada_s": 0.000382,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.001149,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 2",
+        "0 3",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "2 4",
+        "2 6",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "4 2",
+        "5 0",
+        "5 1",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 0",
+        "6 1",
+        "6 3",
+        "6 4"
+      ]
+    },
+    "d1_lp+l3+c": {
+      "partidas": 49,
+      "victorias": 19,
+      "derrotas": 30,
+      "empates": 0,
+      "tasa_victoria": 0.3878,
+      "ic95_tasa_victoria": [
+        0.2643,
+        0.5275
+      ],
+      "jugadas_promedio": 7.94,
+      "tiempo_medio_por_jugada_s": 0.000255,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.000537,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_lp+l3+cap": {
+      "partidas": 49,
+      "victorias": 26,
+      "derrotas": 23,
+      "empates": 0,
+      "tasa_victoria": 0.5306,
+      "ic95_tasa_victoria": [
+        0.3938,
+        0.663
+      ],
+      "jugadas_promedio": 9.8,
+      "tiempo_medio_por_jugada_s": 0.000374,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.001342,
+      "aperturas_perdidas": [
+        "0 2",
+        "0 3",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "2 4",
+        "3 1",
+        "3 3",
+        "3 5",
+        "3 6",
+        "4 2",
+        "5 0",
+        "5 1",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 3"
+      ]
+    },
+    "d1_lp+c+cap": {
+      "partidas": 49,
+      "victorias": 19,
+      "derrotas": 30,
+      "empates": 0,
+      "tasa_victoria": 0.3878,
+      "ic95_tasa_victoria": [
+        0.2643,
+        0.5275
+      ],
+      "jugadas_promedio": 8.02,
+      "tiempo_medio_por_jugada_s": 0.000339,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.00102,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_l2+l3+c": {
+      "partidas": 49,
+      "victorias": 18,
+      "derrotas": 31,
+      "empates": 0,
+      "tasa_victoria": 0.3673,
+      "ic95_tasa_victoria": [
+        0.2466,
+        0.5073
+      ],
+      "jugadas_promedio": 7.8,
+      "tiempo_medio_por_jugada_s": 0.000266,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.001037,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 0",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_l2+l3+cap": {
+      "partidas": 49,
+      "victorias": 33,
+      "derrotas": 16,
+      "empates": 0,
+      "tasa_victoria": 0.6735,
+      "ic95_tasa_victoria": [
+        0.5338,
+        0.7879
+      ],
+      "jugadas_promedio": 7.2,
+      "tiempo_medio_por_jugada_s": 0.000377,
+      "nodos_por_decision_media": 8.0,
+      "tiempo_max_por_jugada_s": 0.001063,
+      "aperturas_perdidas": [
+        "0 3",
+        "0 4",
+        "0 5",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "6 1",
+        "6 2",
+        "6 3"
+      ]
+    },
+    "d1_l2+c+cap": {
+      "partidas": 49,
+      "victorias": 18,
+      "derrotas": 31,
+      "empates": 0,
+      "tasa_victoria": 0.3673,
+      "ic95_tasa_victoria": [
+        0.2466,
+        0.5073
+      ],
+      "jugadas_promedio": 7.8,
+      "tiempo_medio_por_jugada_s": 0.000343,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.001458,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 0",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_l3+c+cap": {
+      "partidas": 49,
+      "victorias": 20,
+      "derrotas": 29,
+      "empates": 0,
+      "tasa_victoria": 0.4082,
+      "ic95_tasa_victoria": [
+        0.2822,
+        0.5475
+      ],
+      "jugadas_promedio": 8.08,
+      "tiempo_medio_por_jugada_s": 0.000341,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.000815,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 1",
+        "3 2",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_lp+l2+l3+c": {
+      "partidas": 49,
+      "victorias": 18,
+      "derrotas": 31,
+      "empates": 0,
+      "tasa_victoria": 0.3673,
+      "ic95_tasa_victoria": [
+        0.2466,
+        0.5073
+      ],
+      "jugadas_promedio": 8.16,
+      "tiempo_medio_por_jugada_s": 0.000331,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.002041,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 0",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_lp+l2+l3+cap": {
+      "partidas": 49,
+      "victorias": 26,
+      "derrotas": 23,
+      "empates": 0,
+      "tasa_victoria": 0.5306,
+      "ic95_tasa_victoria": [
+        0.3938,
+        0.663
+      ],
+      "jugadas_promedio": 9.39,
+      "tiempo_medio_por_jugada_s": 0.000419,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.001216,
+      "aperturas_perdidas": [
+        "0 2",
+        "0 3",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 5",
+        "1 6",
+        "2 4",
+        "2 6",
+        "3 1",
+        "3 5",
+        "4 2",
+        "5 0",
+        "5 1",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 0",
+        "6 1",
+        "6 3",
+        "6 4"
+      ]
+    },
+    "d1_lp+l2+c+cap": {
+      "partidas": 49,
+      "victorias": 18,
+      "derrotas": 31,
+      "empates": 0,
+      "tasa_victoria": 0.3673,
+      "ic95_tasa_victoria": [
+        0.2466,
+        0.5073
+      ],
+      "jugadas_promedio": 7.92,
+      "tiempo_medio_por_jugada_s": 0.000396,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.001724,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 0",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_lp+l3+c+cap": {
+      "partidas": 49,
+      "victorias": 19,
+      "derrotas": 30,
+      "empates": 0,
+      "tasa_victoria": 0.3878,
+      "ic95_tasa_victoria": [
+        0.2643,
+        0.5275
+      ],
+      "jugadas_promedio": 7.86,
+      "tiempo_medio_por_jugada_s": 0.000395,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.00088,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_l2+l3+c+cap": {
+      "partidas": 49,
+      "victorias": 18,
+      "derrotas": 31,
+      "empates": 0,
+      "tasa_victoria": 0.3673,
+      "ic95_tasa_victoria": [
+        0.2466,
+        0.5073
+      ],
+      "jugadas_promedio": 7.96,
+      "tiempo_medio_por_jugada_s": 0.000418,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.001138,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 0",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d1_lp+l2+l3+c+cap": {
+      "partidas": 49,
+      "victorias": 18,
+      "derrotas": 31,
+      "empates": 0,
+      "tasa_victoria": 0.3673,
+      "ic95_tasa_victoria": [
+        0.2466,
+        0.5073
+      ],
+      "jugadas_promedio": 8.16,
+      "tiempo_medio_por_jugada_s": 0.000524,
+      "nodos_por_decision_media": 7.9,
+      "tiempo_max_por_jugada_s": 0.003387,
+      "aperturas_perdidas": [
+        "0 0",
+        "0 1",
+        "0 2",
+        "0 3",
+        "0 4",
+        "0 5",
+        "0 6",
+        "1 0",
+        "1 1",
+        "1 3",
+        "1 4",
+        "1 5",
+        "1 6",
+        "3 1",
+        "3 2",
+        "3 3",
+        "3 4",
+        "3 5",
+        "3 6",
+        "5 0",
+        "5 1",
+        "5 2",
+        "5 3",
+        "5 5",
+        "5 6",
+        "6 0",
+        "6 1",
+        "6 2",
+        "6 3",
+        "6 4",
+        "6 5"
+      ]
+    },
+    "d2_lp": {
+      "partidas": 49,
+      "victorias": 41,
+      "derrotas": 8,
+      "empates": 0,
+      "tasa_victoria": 0.8367,
+      "ic95_tasa_victoria": [
+        0.7096,
+        0.9149
+      ],
+      "jugadas_promedio": 12.67,
+      "tiempo_medio_por_jugada_s": 0.000555,
+      "nodos_por_decision_media": 26.3,
+      "tiempo_max_por_jugada_s": 0.001919,
+      "aperturas_perdidas": [
+        "1 0",
+        "1 5",
+        "1 6",
+        "2 4",
+        "4 2",
+        "5 0",
+        "5 1",
+        "5 6"
+      ]
+    },
+    "d2_l2": {
+      "partidas": 49,
+      "victorias": 39,
+      "derrotas": 10,
+      "empates": 0,
+      "tasa_victoria": 0.7959,
+      "ic95_tasa_victoria": [
+        0.6636,
+        0.8852
+      ],
+      "jugadas_promedio": 8.67,
+      "tiempo_medio_por_jugada_s": 0.000591,
+      "nodos_por_decision_media": 26.8,
+      "tiempo_max_por_jugada_s": 0.00251,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 4",
+        "1 6",
+        "5 0",
+        "5 2",
+        "5 3",
+        "5 5",
+        "6 1",
+        "6 2",
+        "6 3"
+      ]
+    },
+    "d2_l3": {
+      "partidas": 49,
+      "victorias": 46,
+      "derrotas": 3,
+      "empates": 0,
+      "tasa_victoria": 0.9388,
+      "ic95_tasa_victoria": [
+        0.8348,
+        0.979
+      ],
+      "jugadas_promedio": 11.43,
+      "tiempo_medio_por_jugada_s": 0.000531,
+      "nodos_por_decision_media": 25.2,
+      "tiempo_max_por_jugada_s": 0.003003,
+      "aperturas_perdidas": [
+        "0 3",
+        "0 5",
+        "5 0"
+      ]
+    },
+    "d2_c": {
+      "partidas": 49,
+      "victorias": 43,
+      "derrotas": 6,
+      "empates": 0,
+      "tasa_victoria": 0.8776,
+      "ic95_tasa_victoria": [
+        0.7576,
+        0.9427
+      ],
+      "jugadas_promedio": 11.12,
+      "tiempo_medio_por_jugada_s": 0.00035,
+      "nodos_por_decision_media": 22.9,
+      "tiempo_max_por_jugada_s": 0.001015,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 1",
+        "1 4",
+        "1 6",
+        "5 2",
+        "5 5"
+      ]
+    },
+    "d2_cap": {
+      "partidas": 49,
+      "victorias": 43,
+      "derrotas": 6,
+      "empates": 0,
+      "tasa_victoria": 0.8776,
+      "ic95_tasa_victoria": [
+        0.7576,
+        0.9427
+      ],
+      "jugadas_promedio": 10.92,
+      "tiempo_medio_por_jugada_s": 0.000821,
+      "nodos_por_decision_media": 25.6,
+      "tiempo_max_por_jugada_s": 0.003461,
+      "aperturas_perdidas": [
+        "4 1",
+        "5 1",
+        "5 2",
+        "5 3",
+        "6 1",
+        "6 3"
+      ]
+    },
+    "d2_lp+l2": {
+      "partidas": 49,
+      "victorias": 41,
+      "derrotas": 8,
+      "empates": 0,
+      "tasa_victoria": 0.8367,
+      "ic95_tasa_victoria": [
+        0.7096,
+        0.9149
+      ],
+      "jugadas_promedio": 12.84,
+      "tiempo_medio_por_jugada_s": 0.000795,
+      "nodos_por_decision_media": 25.9,
+      "tiempo_max_por_jugada_s": 0.003061,
+      "aperturas_perdidas": [
+        "0 2",
+        "0 4",
+        "0 5",
+        "1 6",
+        "2 4",
+        "4 2",
+        "5 0",
+        "6 3"
+      ]
+    },
+    "d2_lp+l3": {
+      "partidas": 49,
+      "victorias": 42,
+      "derrotas": 7,
+      "empates": 0,
+      "tasa_victoria": 0.8571,
+      "ic95_tasa_victoria": [
+        0.7333,
+        0.929
+      ],
+      "jugadas_promedio": 12.94,
+      "tiempo_medio_por_jugada_s": 0.000762,
+      "nodos_por_decision_media": 26.0,
+      "tiempo_max_por_jugada_s": 0.003442,
+      "aperturas_perdidas": [
+        "0 2",
+        "0 4",
+        "1 5",
+        "1 6",
+        "2 4",
+        "4 2",
+        "5 1"
+      ]
+    },
+    "d2_lp+c": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 11.61,
+      "tiempo_medio_por_jugada_s": 0.000626,
+      "nodos_por_decision_media": 23.7,
+      "tiempo_max_por_jugada_s": 0.003217,
+      "aperturas_perdidas": [
+        "0 2",
+        "1 1",
+        "1 6",
+        "5 5"
+      ]
+    },
+    "d2_lp+cap": {
+      "partidas": 49,
+      "victorias": 40,
+      "derrotas": 9,
+      "empates": 0,
+      "tasa_victoria": 0.8163,
+      "ic95_tasa_victoria": [
+        0.6864,
+        0.9002
+      ],
+      "jugadas_promedio": 12.49,
+      "tiempo_medio_por_jugada_s": 0.001166,
+      "nodos_por_decision_media": 26.8,
+      "tiempo_max_por_jugada_s": 0.005268,
+      "aperturas_perdidas": [
+        "1 0",
+        "1 5",
+        "1 6",
+        "2 4",
+        "4 2",
+        "5 0",
+        "5 1",
+        "5 6",
+        "6 1"
+      ]
+    },
+    "d2_l2+l3": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 9.86,
+      "tiempo_medio_por_jugada_s": 0.000865,
+      "nodos_por_decision_media": 26.4,
+      "tiempo_max_por_jugada_s": 0.003746,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 5",
+        "6 1"
+      ]
+    },
+    "d2_l2+c": {
+      "partidas": 49,
+      "victorias": 46,
+      "derrotas": 3,
+      "empates": 0,
+      "tasa_victoria": 0.9388,
+      "ic95_tasa_victoria": [
+        0.8348,
+        0.979
+      ],
+      "jugadas_promedio": 11.63,
+      "tiempo_medio_por_jugada_s": 0.000615,
+      "nodos_por_decision_media": 23.6,
+      "tiempo_max_por_jugada_s": 0.003489,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 5"
+      ]
+    },
+    "d2_l2+cap": {
+      "partidas": 49,
+      "victorias": 48,
+      "derrotas": 1,
+      "empates": 0,
+      "tasa_victoria": 0.9796,
+      "ic95_tasa_victoria": [
+        0.8931,
+        0.9964
+      ],
+      "jugadas_promedio": 8.57,
+      "tiempo_medio_por_jugada_s": 0.001226,
+      "nodos_por_decision_media": 26.7,
+      "tiempo_max_por_jugada_s": 0.004763,
+      "aperturas_perdidas": [
+        "5 3"
+      ]
+    },
+    "d2_l3+c": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 11.61,
+      "tiempo_medio_por_jugada_s": 0.000589,
+      "nodos_por_decision_media": 23.2,
+      "tiempo_max_por_jugada_s": 0.002752,
+      "aperturas_perdidas": [
+        "0 3",
+        "0 4",
+        "0 5",
+        "5 0"
+      ]
+    },
+    "d2_l3+cap": {
+      "partidas": 49,
+      "victorias": 47,
+      "derrotas": 2,
+      "empates": 0,
+      "tasa_victoria": 0.9592,
+      "ic95_tasa_victoria": [
+        0.8629,
+        0.9887
+      ],
+      "jugadas_promedio": 9.69,
+      "tiempo_medio_por_jugada_s": 0.00104,
+      "nodos_por_decision_media": 26.0,
+      "tiempo_max_por_jugada_s": 0.005806,
+      "aperturas_perdidas": [
+        "0 3",
+        "6 4"
+      ]
+    },
+    "d2_c+cap": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 10.92,
+      "tiempo_medio_por_jugada_s": 0.00079,
+      "nodos_por_decision_media": 23.1,
+      "tiempo_max_por_jugada_s": 0.004543,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 5",
+        "6 3"
+      ]
+    },
+    "d2_lp+l2+l3": {
+      "partidas": 49,
+      "victorias": 43,
+      "derrotas": 6,
+      "empates": 0,
+      "tasa_victoria": 0.8776,
+      "ic95_tasa_victoria": [
+        0.7576,
+        0.9427
+      ],
+      "jugadas_promedio": 13.04,
+      "tiempo_medio_por_jugada_s": 0.000943,
+      "nodos_por_decision_media": 25.3,
+      "tiempo_max_por_jugada_s": 0.003736,
+      "aperturas_perdidas": [
+        "0 2",
+        "0 4",
+        "1 6",
+        "2 4",
+        "4 2",
+        "6 3"
+      ]
+    },
+    "d2_lp+l2+c": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 11.29,
+      "tiempo_medio_por_jugada_s": 0.000712,
+      "nodos_por_decision_media": 23.7,
+      "tiempo_max_por_jugada_s": 0.003364,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 5",
+        "6 3"
+      ]
+    },
+    "d2_lp+l2+cap": {
+      "partidas": 49,
+      "victorias": 41,
+      "derrotas": 8,
+      "empates": 0,
+      "tasa_victoria": 0.8367,
+      "ic95_tasa_victoria": [
+        0.7096,
+        0.9149
+      ],
+      "jugadas_promedio": 13.12,
+      "tiempo_medio_por_jugada_s": 0.001339,
+      "nodos_por_decision_media": 26.2,
+      "tiempo_max_por_jugada_s": 0.009302,
+      "aperturas_perdidas": [
+        "0 2",
+        "0 4",
+        "0 5",
+        "1 6",
+        "2 4",
+        "4 2",
+        "5 0",
+        "6 3"
+      ]
+    },
+    "d2_lp+l3+c": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 11.47,
+      "tiempo_medio_por_jugada_s": 0.000855,
+      "nodos_por_decision_media": 23.7,
+      "tiempo_max_por_jugada_s": 0.003105,
+      "aperturas_perdidas": [
+        "0 2",
+        "0 5",
+        "1 1",
+        "1 6",
+        "5 5"
+      ]
+    },
+    "d2_lp+l3+cap": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 12.2,
+      "tiempo_medio_por_jugada_s": 0.001203,
+      "nodos_por_decision_media": 26.3,
+      "tiempo_max_por_jugada_s": 0.005626,
+      "aperturas_perdidas": [
+        "1 5",
+        "1 6",
+        "2 4",
+        "4 2",
+        "5 1"
+      ]
+    },
+    "d2_lp+c+cap": {
+      "partidas": 49,
+      "victorias": 46,
+      "derrotas": 3,
+      "empates": 0,
+      "tasa_victoria": 0.9388,
+      "ic95_tasa_victoria": [
+        0.8348,
+        0.979
+      ],
+      "jugadas_promedio": 11.31,
+      "tiempo_medio_por_jugada_s": 0.001149,
+      "nodos_por_decision_media": 23.8,
+      "tiempo_max_por_jugada_s": 0.004623,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 5"
+      ]
+    },
+    "d2_l2+l3+c": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 11.78,
+      "tiempo_medio_por_jugada_s": 0.000829,
+      "nodos_por_decision_media": 23.7,
+      "tiempo_max_por_jugada_s": 0.003177,
+      "aperturas_perdidas": [
+        "0 4",
+        "1 1",
+        "5 0",
+        "5 5"
+      ]
+    },
+    "d2_l2+l3+cap": {
+      "partidas": 49,
+      "victorias": 48,
+      "derrotas": 1,
+      "empates": 0,
+      "tasa_victoria": 0.9796,
+      "ic95_tasa_victoria": [
+        0.8931,
+        0.9964
+      ],
+      "jugadas_promedio": 8.86,
+      "tiempo_medio_por_jugada_s": 0.001473,
+      "nodos_por_decision_media": 26.6,
+      "tiempo_max_por_jugada_s": 0.004107,
+      "aperturas_perdidas": [
+        "6 3"
+      ]
+    },
+    "d2_l2+c+cap": {
+      "partidas": 49,
+      "victorias": 46,
+      "derrotas": 3,
+      "empates": 0,
+      "tasa_victoria": 0.9388,
+      "ic95_tasa_victoria": [
+        0.8348,
+        0.979
+      ],
+      "jugadas_promedio": 11.51,
+      "tiempo_medio_por_jugada_s": 0.001034,
+      "nodos_por_decision_media": 23.6,
+      "tiempo_max_por_jugada_s": 0.004893,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 5"
+      ]
+    },
+    "d2_l3+c+cap": {
+      "partidas": 49,
+      "victorias": 47,
+      "derrotas": 2,
+      "empates": 0,
+      "tasa_victoria": 0.9592,
+      "ic95_tasa_victoria": [
+        0.8629,
+        0.9887
+      ],
+      "jugadas_promedio": 11.2,
+      "tiempo_medio_por_jugada_s": 0.001056,
+      "nodos_por_decision_media": 23.4,
+      "tiempo_max_por_jugada_s": 0.004225,
+      "aperturas_perdidas": [
+        "0 3",
+        "5 0"
+      ]
+    },
+    "d2_lp+l2+l3+c": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 11.33,
+      "tiempo_medio_por_jugada_s": 0.001401,
+      "nodos_por_decision_media": 23.7,
+      "tiempo_max_por_jugada_s": 0.005266,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 5",
+        "6 3"
+      ]
+    },
+    "d2_lp+l2+l3+cap": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 12.9,
+      "tiempo_medio_por_jugada_s": 0.001493,
+      "nodos_por_decision_media": 26.0,
+      "tiempo_max_por_jugada_s": 0.007085,
+      "aperturas_perdidas": [
+        "1 6",
+        "2 4",
+        "4 2",
+        "5 0",
+        "6 3"
+      ]
+    },
+    "d2_lp+l2+c+cap": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 11.04,
+      "tiempo_medio_por_jugada_s": 0.001165,
+      "nodos_por_decision_media": 23.8,
+      "tiempo_max_por_jugada_s": 0.005125,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 5",
+        "6 3"
+      ]
+    },
+    "d2_lp+l3+c+cap": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 11.16,
+      "tiempo_medio_por_jugada_s": 0.001179,
+      "nodos_por_decision_media": 23.8,
+      "tiempo_max_por_jugada_s": 0.004852,
+      "aperturas_perdidas": [
+        "0 5",
+        "1 1",
+        "1 6",
+        "5 5"
+      ]
+    },
+    "d2_l2+l3+c+cap": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 11.98,
+      "tiempo_medio_por_jugada_s": 0.001255,
+      "nodos_por_decision_media": 23.8,
+      "tiempo_max_por_jugada_s": 0.006318,
+      "aperturas_perdidas": [
+        "0 4",
+        "1 1",
+        "5 0",
+        "5 5"
+      ]
+    },
+    "d2_lp+l2+l3+c+cap": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 11.08,
+      "tiempo_medio_por_jugada_s": 0.001234,
+      "nodos_por_decision_media": 23.9,
+      "tiempo_max_por_jugada_s": 0.003997,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 5",
+        "6 3"
+      ]
+    },
+    "d3_lp": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 10.55,
+      "tiempo_medio_por_jugada_s": 0.001794,
+      "nodos_por_decision_media": 108.3,
+      "tiempo_max_por_jugada_s": 0.005684,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_l2": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 9.18,
+      "tiempo_medio_por_jugada_s": 0.00215,
+      "nodos_por_decision_media": 119.9,
+      "tiempo_max_por_jugada_s": 0.005748,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 1",
+        "1 6",
+        "5 1",
+        "5 5"
+      ]
+    },
+    "d3_l3": {
+      "partidas": 49,
+      "victorias": 46,
+      "derrotas": 3,
+      "empates": 0,
+      "tasa_victoria": 0.9388,
+      "ic95_tasa_victoria": [
+        0.8348,
+        0.979
+      ],
+      "jugadas_promedio": 8.12,
+      "tiempo_medio_por_jugada_s": 0.0021,
+      "nodos_por_decision_media": 119.2,
+      "tiempo_max_por_jugada_s": 0.005589,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 4",
+        "5 2"
+      ]
+    },
+    "d3_c": {
+      "partidas": 49,
+      "victorias": 42,
+      "derrotas": 7,
+      "empates": 0,
+      "tasa_victoria": 0.8571,
+      "ic95_tasa_victoria": [
+        0.7333,
+        0.929
+      ],
+      "jugadas_promedio": 9.43,
+      "tiempo_medio_por_jugada_s": 0.001366,
+      "nodos_por_decision_media": 101.9,
+      "tiempo_max_por_jugada_s": 0.005582,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 1",
+        "1 4",
+        "1 6",
+        "5 1",
+        "5 2",
+        "5 5"
+      ]
+    },
+    "d3_cap": {
+      "partidas": 49,
+      "victorias": 46,
+      "derrotas": 3,
+      "empates": 0,
+      "tasa_victoria": 0.9388,
+      "ic95_tasa_victoria": [
+        0.8348,
+        0.979
+      ],
+      "jugadas_promedio": 8.82,
+      "tiempo_medio_por_jugada_s": 0.002924,
+      "nodos_por_decision_media": 118.5,
+      "tiempo_max_por_jugada_s": 0.010743,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 4",
+        "5 2"
+      ]
+    },
+    "d3_lp+l2": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 10.12,
+      "tiempo_medio_por_jugada_s": 0.00256,
+      "nodos_por_decision_media": 111.6,
+      "tiempo_max_por_jugada_s": 0.008945,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 0",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_lp+l3": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 11.0,
+      "tiempo_medio_por_jugada_s": 0.002443,
+      "nodos_por_decision_media": 107.3,
+      "tiempo_max_por_jugada_s": 0.008574,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_lp+c": {
+      "partidas": 49,
+      "victorias": 43,
+      "derrotas": 6,
+      "empates": 0,
+      "tasa_victoria": 0.8776,
+      "ic95_tasa_victoria": [
+        0.7576,
+        0.9427
+      ],
+      "jugadas_promedio": 10.59,
+      "tiempo_medio_por_jugada_s": 0.001902,
+      "nodos_por_decision_media": 103.1,
+      "tiempo_max_por_jugada_s": 0.008589,
+      "aperturas_perdidas": [
+        "0 2",
+        "0 3",
+        "1 1",
+        "1 6",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_lp+cap": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 10.55,
+      "tiempo_medio_por_jugada_s": 0.003982,
+      "nodos_por_decision_media": 108.6,
+      "tiempo_max_por_jugada_s": 0.016741,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_l2+l3": {
+      "partidas": 49,
+      "victorias": 43,
+      "derrotas": 6,
+      "empates": 0,
+      "tasa_victoria": 0.8776,
+      "ic95_tasa_victoria": [
+        0.7576,
+        0.9427
+      ],
+      "jugadas_promedio": 9.53,
+      "tiempo_medio_por_jugada_s": 0.003775,
+      "nodos_por_decision_media": 124.0,
+      "tiempo_max_por_jugada_s": 0.015649,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 1",
+        "1 6",
+        "5 0",
+        "5 2",
+        "6 4"
+      ]
+    },
+    "d3_l2+c": {
+      "partidas": 49,
+      "victorias": 42,
+      "derrotas": 7,
+      "empates": 0,
+      "tasa_victoria": 0.8571,
+      "ic95_tasa_victoria": [
+        0.7333,
+        0.929
+      ],
+      "jugadas_promedio": 9.8,
+      "tiempo_medio_por_jugada_s": 0.002724,
+      "nodos_por_decision_media": 107.8,
+      "tiempo_max_por_jugada_s": 0.008823,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 1",
+        "1 4",
+        "1 6",
+        "5 0",
+        "5 5",
+        "6 3"
+      ]
+    },
+    "d3_l2+cap": {
+      "partidas": 49,
+      "victorias": 49,
+      "derrotas": 0,
+      "empates": 0,
+      "tasa_victoria": 1.0,
+      "ic95_tasa_victoria": [
+        0.9273,
+        1.0
+      ],
+      "jugadas_promedio": 8.96,
+      "tiempo_medio_por_jugada_s": 0.005113,
+      "nodos_por_decision_media": 118.0,
+      "tiempo_max_por_jugada_s": 0.020298,
+      "aperturas_perdidas": []
+    },
+    "d3_l3+c": {
+      "partidas": 49,
+      "victorias": 48,
+      "derrotas": 1,
+      "empates": 0,
+      "tasa_victoria": 0.9796,
+      "ic95_tasa_victoria": [
+        0.8931,
+        0.9964
+      ],
+      "jugadas_promedio": 9.71,
+      "tiempo_medio_por_jugada_s": 0.002584,
+      "nodos_por_decision_media": 99.2,
+      "tiempo_max_por_jugada_s": 0.020008,
+      "aperturas_perdidas": [
+        "0 3"
+      ]
+    },
+    "d3_l3+cap": {
+      "partidas": 49,
+      "victorias": 48,
+      "derrotas": 1,
+      "empates": 0,
+      "tasa_victoria": 0.9796,
+      "ic95_tasa_victoria": [
+        0.8931,
+        0.9964
+      ],
+      "jugadas_promedio": 8.16,
+      "tiempo_medio_por_jugada_s": 0.004748,
+      "nodos_por_decision_media": 121.0,
+      "tiempo_max_por_jugada_s": 0.015915,
+      "aperturas_perdidas": [
+        "5 2"
+      ]
+    },
+    "d3_c+cap": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 9.14,
+      "tiempo_medio_por_jugada_s": 0.003548,
+      "nodos_por_decision_media": 102.1,
+      "tiempo_max_por_jugada_s": 0.013545,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 1",
+        "1 6",
+        "5 1",
+        "5 5"
+      ]
+    },
+    "d3_lp+l2+l3": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 10.37,
+      "tiempo_medio_por_jugada_s": 0.004248,
+      "nodos_por_decision_media": 111.0,
+      "tiempo_max_por_jugada_s": 0.019106,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 0",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_lp+l2+c": {
+      "partidas": 49,
+      "victorias": 43,
+      "derrotas": 6,
+      "empates": 0,
+      "tasa_victoria": 0.8776,
+      "ic95_tasa_victoria": [
+        0.7576,
+        0.9427
+      ],
+      "jugadas_promedio": 10.22,
+      "tiempo_medio_por_jugada_s": 0.00312,
+      "nodos_por_decision_media": 103.3,
+      "tiempo_max_por_jugada_s": 0.01226,
+      "aperturas_perdidas": [
+        "0 2",
+        "0 3",
+        "1 1",
+        "1 6",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_lp+l2+cap": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 10.08,
+      "tiempo_medio_por_jugada_s": 0.005037,
+      "nodos_por_decision_media": 112.0,
+      "tiempo_max_por_jugada_s": 0.018336,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 0",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_lp+l3+c": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 10.33,
+      "tiempo_medio_por_jugada_s": 0.003487,
+      "nodos_por_decision_media": 104.4,
+      "tiempo_max_por_jugada_s": 0.014475,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 1",
+        "1 6",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_lp+l3+cap": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 10.88,
+      "tiempo_medio_por_jugada_s": 0.005295,
+      "nodos_por_decision_media": 107.8,
+      "tiempo_max_por_jugada_s": 0.016952,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_lp+c+cap": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 10.33,
+      "tiempo_medio_por_jugada_s": 0.003603,
+      "nodos_por_decision_media": 103.6,
+      "tiempo_max_por_jugada_s": 0.0161,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 1",
+        "1 6",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_l2+l3+c": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 10.14,
+      "tiempo_medio_por_jugada_s": 0.003249,
+      "nodos_por_decision_media": 110.3,
+      "tiempo_max_por_jugada_s": 0.013016,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 4",
+        "1 6",
+        "5 0"
+      ]
+    },
+    "d3_l2+l3+cap": {
+      "partidas": 49,
+      "victorias": 49,
+      "derrotas": 0,
+      "empates": 0,
+      "tasa_victoria": 1.0,
+      "ic95_tasa_victoria": [
+        0.9273,
+        1.0
+      ],
+      "jugadas_promedio": 9.0,
+      "tiempo_medio_por_jugada_s": 0.005473,
+      "nodos_por_decision_media": 121.5,
+      "tiempo_max_por_jugada_s": 0.01948,
+      "aperturas_perdidas": []
+    },
+    "d3_l2+c+cap": {
+      "partidas": 49,
+      "victorias": 42,
+      "derrotas": 7,
+      "empates": 0,
+      "tasa_victoria": 0.8571,
+      "ic95_tasa_victoria": [
+        0.7333,
+        0.929
+      ],
+      "jugadas_promedio": 9.84,
+      "tiempo_medio_por_jugada_s": 0.004076,
+      "nodos_por_decision_media": 107.0,
+      "tiempo_max_por_jugada_s": 0.020097,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 1",
+        "1 4",
+        "1 6",
+        "5 0",
+        "5 5",
+        "6 3"
+      ]
+    },
+    "d3_l3+c+cap": {
+      "partidas": 49,
+      "victorias": 48,
+      "derrotas": 1,
+      "empates": 0,
+      "tasa_victoria": 0.9796,
+      "ic95_tasa_victoria": [
+        0.8931,
+        0.9964
+      ],
+      "jugadas_promedio": 9.43,
+      "tiempo_medio_por_jugada_s": 0.003718,
+      "nodos_por_decision_media": 99.3,
+      "tiempo_max_por_jugada_s": 0.013772,
+      "aperturas_perdidas": [
+        "0 3"
+      ]
+    },
+    "d3_lp+l2+l3+c": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 10.0,
+      "tiempo_medio_por_jugada_s": 0.004036,
+      "nodos_por_decision_media": 105.0,
+      "tiempo_max_por_jugada_s": 0.014868,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 1",
+        "1 6",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_lp+l2+l3+cap": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 10.29,
+      "tiempo_medio_por_jugada_s": 0.006355,
+      "nodos_por_decision_media": 111.3,
+      "tiempo_max_por_jugada_s": 0.024801,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 6",
+        "5 0",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_lp+l2+c+cap": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 9.88,
+      "tiempo_medio_por_jugada_s": 0.005209,
+      "nodos_por_decision_media": 103.9,
+      "tiempo_max_por_jugada_s": 0.020285,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 1",
+        "1 6",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_lp+l3+c+cap": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 10.2,
+      "tiempo_medio_por_jugada_s": 0.005999,
+      "nodos_por_decision_media": 104.4,
+      "tiempo_max_por_jugada_s": 0.023394,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 1",
+        "1 6",
+        "5 3",
+        "5 5"
+      ]
+    },
+    "d3_l2+l3+c+cap": {
+      "partidas": 49,
+      "victorias": 45,
+      "derrotas": 4,
+      "empates": 0,
+      "tasa_victoria": 0.9184,
+      "ic95_tasa_victoria": [
+        0.8081,
+        0.9678
+      ],
+      "jugadas_promedio": 10.06,
+      "tiempo_medio_por_jugada_s": 0.005095,
+      "nodos_por_decision_media": 110.1,
+      "tiempo_max_por_jugada_s": 0.022327,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 4",
+        "1 6",
+        "5 0"
+      ]
+    },
+    "d3_lp+l2+l3+c+cap": {
+      "partidas": 49,
+      "victorias": 44,
+      "derrotas": 5,
+      "empates": 0,
+      "tasa_victoria": 0.898,
+      "ic95_tasa_victoria": [
+        0.7824,
+        0.9556
+      ],
+      "jugadas_promedio": 9.8,
+      "tiempo_medio_por_jugada_s": 0.005927,
+      "nodos_por_decision_media": 105.2,
+      "tiempo_max_por_jugada_s": 0.017698,
+      "aperturas_perdidas": [
+        "0 3",
+        "1 1",
+        "1 6",
+        "5 3",
+        "5 5"
+      ]
+    }
+  },
+  "factorial": {
+    "d1": {
+      "efecto_principal": {
+        "lineas_posibles": {
+          "con": 0.426,
+          "sin": 0.5075,
+          "diferencia": -0.0815
+        },
+        "lineas_de_2": {
+          "con": 0.4439,
+          "sin": 0.4885,
+          "diferencia": -0.0446
+        },
+        "lineas_de_3": {
+          "con": 0.4975,
+          "sin": 0.4313,
+          "diferencia": 0.0662
+        },
+        "centro": {
+          "con": 0.3763,
+          "sin": 0.5606,
+          "diferencia": -0.1843
+        },
+        "capturas": {
+          "con": 0.4924,
+          "sin": 0.4367,
+          "diferencia": 0.0556
+        }
+      },
+      "tasa_media_por_cantidad_de_terminos": {
+        "1": 0.5265,
+        "2": 0.5,
+        "3": 0.4408,
+        "4": 0.4041,
+        "5": 0.3673
+      },
+      "ranking": [
+        {
+          "combinacion": "l3+cap",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "cap",
+          "tasa_victoria": 0.7143
+        },
+        {
+          "combinacion": "l2+l3+cap",
+          "tasa_victoria": 0.6735
+        },
+        {
+          "combinacion": "l3",
+          "tasa_victoria": 0.6531
+        },
+        {
+          "combinacion": "l2+cap",
+          "tasa_victoria": 0.6122
+        },
+        {
+          "combinacion": "l2+l3",
+          "tasa_victoria": 0.5714
+        },
+        {
+          "combinacion": "lp+l3",
+          "tasa_victoria": 0.5306
+        },
+        {
+          "combinacion": "lp+l3+cap",
+          "tasa_victoria": 0.5306
+        },
+        {
+          "combinacion": "lp+l2+l3+cap",
+          "tasa_victoria": 0.5306
+        },
+        {
+          "combinacion": "lp+l2+l3",
+          "tasa_victoria": 0.5102
+        },
+        {
+          "combinacion": "l2",
+          "tasa_victoria": 0.4898
+        },
+        {
+          "combinacion": "lp+cap",
+          "tasa_victoria": 0.449
+        },
+        {
+          "combinacion": "lp",
+          "tasa_victoria": 0.4286
+        },
+        {
+          "combinacion": "lp+l2",
+          "tasa_victoria": 0.4082
+        },
+        {
+          "combinacion": "l3+c",
+          "tasa_victoria": 0.4082
+        },
+        {
+          "combinacion": "c+cap",
+          "tasa_victoria": 0.4082
+        },
+        {
+          "combinacion": "lp+l2+cap",
+          "tasa_victoria": 0.4082
+        },
+        {
+          "combinacion": "l3+c+cap",
+          "tasa_victoria": 0.4082
+        },
+        {
+          "combinacion": "lp+c",
+          "tasa_victoria": 0.3878
+        },
+        {
+          "combinacion": "lp+l3+c",
+          "tasa_victoria": 0.3878
+        },
+        {
+          "combinacion": "lp+c+cap",
+          "tasa_victoria": 0.3878
+        },
+        {
+          "combinacion": "lp+l3+c+cap",
+          "tasa_victoria": 0.3878
+        },
+        {
+          "combinacion": "lp+l2+c",
+          "tasa_victoria": 0.3673
+        },
+        {
+          "combinacion": "l2+l3+c",
+          "tasa_victoria": 0.3673
+        },
+        {
+          "combinacion": "l2+c+cap",
+          "tasa_victoria": 0.3673
+        },
+        {
+          "combinacion": "lp+l2+l3+c",
+          "tasa_victoria": 0.3673
+        },
+        {
+          "combinacion": "lp+l2+c+cap",
+          "tasa_victoria": 0.3673
+        },
+        {
+          "combinacion": "l2+l3+c+cap",
+          "tasa_victoria": 0.3673
+        },
+        {
+          "combinacion": "lp+l2+l3+c+cap",
+          "tasa_victoria": 0.3673
+        },
+        {
+          "combinacion": "c",
+          "tasa_victoria": 0.3469
+        },
+        {
+          "combinacion": "l2+c",
+          "tasa_victoria": 0.3265
+        }
+      ]
+    },
+    "d2": {
+      "efecto_principal": {
+        "lineas_posibles": {
+          "con": 0.8878,
+          "sin": 0.9225,
+          "diferencia": -0.0347
+        },
+        "lineas_de_2": {
+          "con": 0.9069,
+          "sin": 0.9021,
+          "diferencia": 0.0048
+        },
+        "lineas_de_3": {
+          "con": 0.9184,
+          "sin": 0.8898,
+          "diferencia": 0.0286
+        },
+        "centro": {
+          "con": 0.921,
+          "sin": 0.8871,
+          "diferencia": 0.0339
+        },
+        "capturas": {
+          "con": 0.9171,
+          "sin": 0.8912,
+          "diferencia": 0.0259
+        }
+      },
+      "tasa_media_por_cantidad_de_terminos": {
+        "1": 0.8653,
+        "2": 0.9061,
+        "3": 0.9164,
+        "4": 0.9143,
+        "5": 0.9184
+      },
+      "ranking": [
+        {
+          "combinacion": "l2+cap",
+          "tasa_victoria": 0.9796
+        },
+        {
+          "combinacion": "l2+l3+cap",
+          "tasa_victoria": 0.9796
+        },
+        {
+          "combinacion": "l3+cap",
+          "tasa_victoria": 0.9592
+        },
+        {
+          "combinacion": "l3+c+cap",
+          "tasa_victoria": 0.9592
+        },
+        {
+          "combinacion": "l3",
+          "tasa_victoria": 0.9388
+        },
+        {
+          "combinacion": "l2+c",
+          "tasa_victoria": 0.9388
+        },
+        {
+          "combinacion": "lp+c+cap",
+          "tasa_victoria": 0.9388
+        },
+        {
+          "combinacion": "l2+c+cap",
+          "tasa_victoria": 0.9388
+        },
+        {
+          "combinacion": "lp+c",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "l2+l3",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "l3+c",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "c+cap",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "lp+l2+c",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "l2+l3+c",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "lp+l2+l3+c",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "lp+l2+c+cap",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "lp+l3+c+cap",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "l2+l3+c+cap",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "lp+l2+l3+c+cap",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "lp+l3+c",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "lp+l3+cap",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "lp+l2+l3+cap",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "c",
+          "tasa_victoria": 0.8776
+        },
+        {
+          "combinacion": "cap",
+          "tasa_victoria": 0.8776
+        },
+        {
+          "combinacion": "lp+l2+l3",
+          "tasa_victoria": 0.8776
+        },
+        {
+          "combinacion": "lp+l3",
+          "tasa_victoria": 0.8571
+        },
+        {
+          "combinacion": "lp",
+          "tasa_victoria": 0.8367
+        },
+        {
+          "combinacion": "lp+l2",
+          "tasa_victoria": 0.8367
+        },
+        {
+          "combinacion": "lp+l2+cap",
+          "tasa_victoria": 0.8367
+        },
+        {
+          "combinacion": "lp+cap",
+          "tasa_victoria": 0.8163
+        },
+        {
+          "combinacion": "l2",
+          "tasa_victoria": 0.7959
+        }
+      ]
+    },
+    "d3": {
+      "efecto_principal": {
+        "lineas_posibles": {
+          "con": 0.9005,
+          "sin": 0.9265,
+          "diferencia": -0.026
+        },
+        "lineas_de_2": {
+          "con": 0.9056,
+          "sin": 0.9211,
+          "diferencia": -0.0155
+        },
+        "lineas_de_3": {
+          "con": 0.9261,
+          "sin": 0.8993,
+          "diferencia": 0.0267
+        },
+        "centro": {
+          "con": 0.9005,
+          "sin": 0.9266,
+          "diferencia": -0.026
+        },
+        "capturas": {
+          "con": 0.9248,
+          "sin": 0.9007,
+          "diferencia": 0.0241
+        }
+      },
+      "tasa_media_por_cantidad_de_terminos": {
+        "1": 0.9102,
+        "2": 0.9204,
+        "3": 0.9143,
+        "4": 0.9021,
+        "5": 0.898
+      },
+      "ranking": [
+        {
+          "combinacion": "l2+cap",
+          "tasa_victoria": 1.0
+        },
+        {
+          "combinacion": "l2+l3+cap",
+          "tasa_victoria": 1.0
+        },
+        {
+          "combinacion": "l3+c",
+          "tasa_victoria": 0.9796
+        },
+        {
+          "combinacion": "l3+cap",
+          "tasa_victoria": 0.9796
+        },
+        {
+          "combinacion": "l3+c+cap",
+          "tasa_victoria": 0.9796
+        },
+        {
+          "combinacion": "l3",
+          "tasa_victoria": 0.9388
+        },
+        {
+          "combinacion": "cap",
+          "tasa_victoria": 0.9388
+        },
+        {
+          "combinacion": "lp",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "lp+l3",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "lp+cap",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "lp+l3+cap",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "l2+l3+c",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "l2+l3+c+cap",
+          "tasa_victoria": 0.9184
+        },
+        {
+          "combinacion": "l2",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "lp+l2",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "c+cap",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "lp+l2+l3",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "lp+l2+cap",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "lp+l3+c",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "lp+c+cap",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "lp+l2+l3+c",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "lp+l2+l3+cap",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "lp+l2+c+cap",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "lp+l3+c+cap",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "lp+l2+l3+c+cap",
+          "tasa_victoria": 0.898
+        },
+        {
+          "combinacion": "lp+c",
+          "tasa_victoria": 0.8776
+        },
+        {
+          "combinacion": "l2+l3",
+          "tasa_victoria": 0.8776
+        },
+        {
+          "combinacion": "lp+l2+c",
+          "tasa_victoria": 0.8776
+        },
+        {
+          "combinacion": "c",
+          "tasa_victoria": 0.8571
+        },
+        {
+          "combinacion": "l2+c",
+          "tasa_victoria": 0.8571
+        },
+        {
+          "combinacion": "l2+c+cap",
+          "tasa_victoria": 0.8571
+        }
+      ]
+    }
+  },
+  "duracion_total_s": 5187.3
+}
