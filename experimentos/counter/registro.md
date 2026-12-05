@@ -87,3 +87,280 @@ El `config.json` de CNT-002 indica `5fd8882-sucio`. El código era el del commit
   - En costo, `capturas` es el término más caro (unas 7 veces `centro`), aunque sigue siendo barato en términos absolutos.
 - **Limitaciones:** las posiciones vienen de partidas entre agentes aleatorios, que son cortas (14 jugadas en promedio), así que hay pocas posiciones de final. Una correlación de cada término por separado no mide cuánto aporta al combinarse con los demás ni el efecto de la búsqueda. Esto se medirá jugando contra Stratego en C09.
 - **Próximo paso:** usar estos resultados para elegir las primeras combinaciones y pesos de C09: partir de `lineas_posibles` sola (la referencia del curso) y agregar `lineas_de_3` y `centro` con más peso. `capturas` se probará como término aparte.
+
+### CNT-004 — Efecto de la poda Alpha-Beta y del orden de columnas (C05, C10)
+
+- **Fecha / autor:** 2026-12-02 · Juan Etchebarne (con Claude Code)
+- **Tarea:** C05, C10
+- **Preguntas:** (1) ¿Alpha-Beta conserva la jugada y el valor de MiniMax con la misma profundidad, evaluación y orden de columnas? (2) ¿Cuántos nodos y cuánto tiempo ahorra según la profundidad? (3) ¿Influye el orden en que se exploran las columnas?
+- **Hipótesis:** (1) sí, siempre: la poda solo descarta ramas que no pueden cambiar la decisión. (2) El ahorro crece con la profundidad. Según Russell y Norvig (cap. 5), con orden perfecto se examinan unos O(b^{d/2}) nodos (factor efectivo √7 ≈ 2,65) y con orden aleatorio unos O(b^{3d/4}) (7^{3/4} ≈ 4,3). (3) Explorar primero las columnas centrales debería podar más, porque CNT-003 mostró que el centro se asocia a ganar y entonces las mejores jugadas tienden a aparecer antes.
+- **Configuración:** 60 posiciones no finales, una por partida `AgenteAleatorio(s)` contra `AgenteAleatorio(10000 + s)` (las partidas de CNT-003), en una jugada elegida con `random.Random(0)`. MAX es el jugador que mueve en cada posición. Dos evaluaciones: `lineas_posibles` (la del curso) y `combinada` = 1·`lineas_posibles` + 5·`lineas_de_3` + 2·`centro`. Dos órdenes: natural (0…6) y centro (3, 2, 4, 1, 5, 0, 6). MiniMax a profundidad 1–5 y Alpha-Beta a profundidad 1–7. Se cuentan todos los nodos visitados, incluida la raíz. Commit `3e72dc8`.
+  - Comando: `poetry run python experimentos_busqueda.py CNT-004 --posiciones 60`
+  - Un piloto previo con 5 posiciones, en el scratchpad y sin registro crudo, mostró la misma tendencia y estimó la duración.
+- **Resultados** (promedio sobre las 60 posiciones; "fracción" = nodos de Alpha-Beta / nodos de MiniMax en la misma posición; b* = nodos^{1/d}):
+
+  | Evaluación | Orden | d | Nodos MiniMax | Nodos Alpha-Beta | Fracción | b* Alpha-Beta | Tiempo Alpha-Beta (s) |
+  |---|---|---:|---:|---:|---:|---:|---:|
+  | `lineas_posibles` | natural | 3 | 349 | 141 | 0,391 | 5,20 | 0,002 |
+  | `lineas_posibles` | natural | 5 | 14 492 | 1 954 | 0,123 | 4,55 | 0,031 |
+  | `lineas_posibles` | natural | 7 | — | 25 030 | — | 4,25 | 0,398 |
+  | `lineas_posibles` | centro | 3 | 349 | 102 | 0,290 | 4,67 | 0,002 |
+  | `lineas_posibles` | centro | 5 | 14 492 | 1 052 | 0,069 | 4,02 | 0,017 |
+  | `lineas_posibles` | centro | 7 | — | 9 694 | — | 3,71 | 0,154 |
+  | `combinada` | natural | 5 | 14 492 | 2 046 | 0,128 | 4,59 | 0,048 |
+  | `combinada` | natural | 7 | — | 25 504 | — | 4,26 | 0,593 |
+  | `combinada` | centro | 5 | 14 492 | 1 011 | 0,067 | 3,99 | 0,023 |
+  | `combinada` | centro | 7 | — | 9 721 | — | 3,71 | 0,219 |
+
+  MiniMax a profundidad 5 tarda en promedio 0,24 s con `lineas_posibles` y 0,35 s con `combinada`. Las profundidades 1, 2, 4 y 6 están en `resumen.json`.
+- **Coincidencia:** Alpha-Beta eligió la misma jugada y obtuvo el mismo valor que MiniMax en **las 1 200 comparaciones** (60 posiciones × 2 evaluaciones × 2 órdenes × profundidades 1–5).
+- **Tiempo:** 197 s en total.
+- **Conclusión:**
+  - Se confirma (1): la poda no cambia la decisión.
+  - Se confirma (2): la fracción de nodos baja de 0,39 a 0,12 entre las profundidades 3 y 5 con orden natural, y de 0,29 a 0,07 con orden centro.
+  - Se confirma (3): con orden centro, Alpha-Beta visita aproximadamente la mitad de nodos que con orden natural (a profundidad 7: 9 700 contra 25 000). El factor efectivo con orden natural (≈ 4,3) coincide con el de orden aleatorio de Russell y Norvig, y con orden centro (≈ 3,7) queda entre ese valor y el ideal (2,65). Hay margen para ordenar mejor, por ejemplo con la propia evaluación, pero se deja como posible mejora.
+  - La evaluación casi no cambia la cantidad de nodos, pero `combinada` cuesta entre 35 % y 50 % más de tiempo por nodo (MiniMax d = 5: 0,35 s contra 0,24 s).
+  - **Consecuencia práctica:** con orden centro, Alpha-Beta a profundidad 7 tarda en promedio 0,15–0,22 s por jugada, un tiempo comparable al de Stratego a profundidad 4 (≈ 0,13 s en CNT-002). Con el mismo presupuesto de tiempo, nuestro agente puede mirar 3 jugadas más adelante que el rival.
+- **Decisión:** las partidas contra Stratego se juegan con Alpha-Beta y orden centro. MiniMax sin poda se usa solo como referencia de corrección.
+- **Limitaciones:** las posiciones vienen de partidas aleatorias, más cortas que las partidas reales contra Stratego (en promedio 14 jugadas). Los tiempos dependen de la máquina; se reportan para comparar variantes entre sí.
+- **Próximo paso:** CNT-005, primera ronda contra Stratego con Alpha-Beta a profundidad 4 (la misma que el rival) para aislar el efecto de la evaluación. Después, barrer la profundidad.
+
+### CNT-005 — Primera ronda contra Stratego: términos de evaluación con Alpha-Beta a profundidad 4 (C08, C09)
+
+- **Fecha / autor:** 2026-12-02 · Juan Etchebarne (con Claude Code)
+- **Tarea:** C08 (protocolo de partidas) y C09 (iteración 1)
+- **Protocolo de partidas (C08):** nuestro agente es el jugador 1 y `load_enemy_agent()` el jugador 2, como en `play_vs_loaded_agent`. Como los dos agentes son deterministas, cada variante juega las 49 aperturas de `arena.aperturas(2)`: la primera jugada propia y la primera respuesta de Stratego quedan forzadas y luego juegan los agentes. Algunas aperturas, como empezar por un costado, son malas a propósito: también miden si el agente se recupera. Se crea un agente nuevo por partida. Se registran desenlace, cantidad de jugadas, tiempo por decisión y nodos por decisión.
+- **Pregunta:** con la misma profundidad que Stratego (4), para aislar el efecto de la evaluación, ¿qué términos, solos o combinados, ganan más?
+- **Hipótesis:** a partir de CNT-003, `lineas_de_3` y `centro` solos deberían rendir mejor que `lineas_posibles`, y la combinación debería ser la mejor. `capturas` sola debería ser la peor, porque en CNT-003 no informaba nada en el final.
+- **Configuración:** `AgenteBusqueda(alfabeta, 4, orden centro)`. Variantes: H0 `lineas_posibles`; H1 `lineas_de_3`; H2 `centro`; H3 `capturas`; H4 1·`lineas_posibles` + 5·`lineas_de_3` + 2·`centro`; H5 = H4 + 2·`capturas`. Commit `70311b0`.
+  - Comando: `poetry run python experimentos_busqueda.py CNT-005`
+- **Resultados** (49 partidas por variante, sin empates):
+
+  | Variante | Victorias | IC 95 % | Jugadas promedio | Nodos por decisión | Tiempo por decisión (s) | Aperturas perdidas |
+  |---|---:|---|---:|---:|---:|---|
+  | H0 `lineas_posibles` | 49 | 0,927–1,000 | 12,6 | 264 | 0,004 | — |
+  | H1 `lineas_de_3` | 49 | 0,927–1,000 | 12,8 | 316 | 0,005 | — |
+  | H2 `centro` | 46 | 0,835–0,979 | 12,2 | 244 | 0,003 | 1 1 · 1 3 · 5 3 |
+  | H3 `capturas` | 47 | 0,863–0,989 | 11,3 | 294 | 0,007 | 1 3 · 5 3 |
+  | H4 combinada | 49 | 0,927–1,000 | 11,6 | 267 | 0,006 | — |
+  | H5 combinada + capturas | 48 | 0,893–0,996 | 11,3 | 268 | 0,010 | 5 1 |
+
+- **Tiempo:** 163,7 s en total; Stratego insume casi todo.
+- **Análisis de las derrotas:** se reprodujo la apertura `1 3` de H2. Después de `1 3 3 2`, la búsqueda a profundidad 4 encuentra que **todas** las jugadas pierden contra un rival perfecto: Stratego puede ganar completando la fila inferior por captura. Todas valen −1 000 000 y se elige la primera del orden (columna 3), que pierde en la jugada siguiente. A profundidad 2 la misma búsqueda bloqueaba en la columna 0. El agente se "rinde" porque la utilidad no distingue perder ya de perder más tarde, aunque Stratego no juega perfecto y podría no encontrar la victoria. Las derrotas `1 3` y `5 3` de H3 terminan con la misma secuencia.
+- **Conclusión:**
+  - Hay un **efecto techo**: contra el Stratego oficial, la mayoría de las variantes gana todo. Las victorias llegan rápido (11–13 jugadas). La diferencia entre H0, H1 y H4 no se puede medir con este rival, y los intervalos de todas las variantes se solapan.
+  - Esto concuerda con CNT-002: el Stratego oficial modela mal sus propias jugadas.
+  - Las pocas derrotas no vienen de la evaluación sino de cómo se valoran las derrotas forzadas.
+- **Próximo paso:** CNT-006 repite exactamente esta ronda con la utilidad ajustada por distancia (`preferir_rapidez=True`). Después hace falta un banco de pruebas que discrimine entre heurísticas.
+
+### CNT-006 — Utilidad ajustada por la distancia a la victoria o la derrota (C09, iteración 2)
+
+- **Fecha / autor:** 2026-12-02 · Juan Etchebarne (con Claude Code)
+- **Tarea:** C09
+- **Hipótesis:** las 6 derrotas de CNT-005 se deben a que el agente se "rinde" ante una derrota forzada dentro del horizonte. Si la utilidad de un estado final premia ganar antes y castiga perder antes, el agente demorará la derrota, Stratego (que no juega perfecto) dejará pasar la victoria y esas derrotas desaparecerán. Además, el agente debería ganar en menos jugadas, porque prefiere la victoria más cercana.
+- **Cambio:** `Buscador(preferir_rapidez=True)`. En un estado final alcanzado a `k` jugadas de la raíz, la utilidad pasa a ser `±(1 000 000 + 43 − k)`. El empate sigue valiendo 0. El valor ajustado siempre supera en valor absoluto la utilidad de una victoria, así que se mantiene `Eval(ganar) > Eval(s no final) > Eval(perder)`. Alpha-Beta sigue coincidiendo con MiniMax (`test_busqueda.PreferirRapidez`).
+- **Configuración:** idéntica a CNT-005 (mismas 6 variantes, profundidad 4, orden centro, 49 aperturas); el único cambio es `preferir_rapidez=True`. Commit `56535d8`.
+  - Comando: `poetry run python experimentos_busqueda.py CNT-006`
+- **Resultados:**
+
+  | Variante | Victorias CNT-005 → CNT-006 | Jugadas promedio CNT-005 → CNT-006 | Nodos por decisión CNT-006 |
+  |---|---|---|---:|
+  | H0 `lineas_posibles` | 49 → 49 | 12,6 → 10,6 | 287 |
+  | H1 `lineas_de_3` | 49 → 49 | 12,8 → 9,8 | 348 |
+  | H2 `centro` | 46 → **49** | 12,2 → 10,4 | 254 |
+  | H3 `capturas` | 47 → **49** | 11,3 → 9,7 | 306 |
+  | H4 combinada | 49 → 49 | 11,6 → 9,7 | 286 |
+  | H5 combinada + capturas | 48 → **49** | 11,3 → 9,3 | 285 |
+
+- **Tiempo:** 138,3 s.
+- **Conclusión:** se confirman las dos partes de la hipótesis. Desaparecen las 6 derrotas (294 de 294 victorias) y todas las variantes ganan entre 1,6 y 3 jugadas antes. El costo es mínimo: unos pocos nodos más por decisión, porque las victorias pierden la igualdad de valor y se poda un poco menos.
+- **Decisión:** `preferir_rapidez=True` se usa en todas las corridas siguientes. Se registra en `documentación.md`.
+- **Próximo paso:** el efecto techo sigue. El equipo decidió (2026-12-02) discriminar entre heurísticas bajando nuestra profundidad contra el Stratego oficial (CNT-007), sin cambiar de rival.
+
+### CNT-007 — Heurísticas con menor profundidad contra Stratego (C09, iteración 3)
+
+- **Fecha / autor:** 2026-12-02 · Juan Etchebarne (con Claude Code)
+- **Tarea:** C09
+- **Motivo:** en CNT-005 y CNT-006 todas las variantes ganan casi todo a profundidad 4 (efecto techo). El equipo eligió bajar nuestra profundidad contra el Stratego oficial para que la evaluación pese más en la decisión, sin cambiar de rival.
+- **Hipótesis:** a profundidad 1 el agente no ve la respuesta del rival, así que solo bloquea si la evaluación cuenta las amenazas del oponente. `lineas_de_3` y las combinaciones deberían rendir mejor que `centro` o `capturas` solas. A profundidad 2 la búsqueda ya ve las victorias inmediatas del rival y las diferencias deberían achicarse.
+- **Configuración:** las 6 variantes de CNT-005 a profundidad 1, 2 y 3, con `preferir_rapidez=True`, orden centro y las 49 aperturas de `aperturas(2)`. Commit `99f54f4`.
+  - Comando: `poetry run python experimentos_busqueda.py CNT-007`
+- **Resultados** (victorias de 49, sin empates):
+
+  | Variante | d = 1 | d = 2 | d = 3 | Total (de 147) |
+  |---|---:|---:|---:|---:|
+  | H0 `lineas_posibles` | 21 | 41 | 45 | 107 |
+  | H1 `lineas_de_3` | 32 | 46 | 46 | 124 |
+  | H2 `centro` | 17 | 43 | 42 | 102 |
+  | H3 `capturas` | **35** | 43 | 46 | 124 |
+  | H4 combinada | 26 | 46 | **48** | 120 |
+  | H5 combinada + 2·capturas | 29 | **48** | 46 | 123 |
+
+  Intervalos de Wilson a d = 1: H3 0,576–0,822; H2 0,229–0,487 (disjuntos). Entre las mejores variantes de d = 2 y d = 3 los intervalos se solapan.
+- **Tiempo:** 425,4 s. Por decisión: unos 8 nodos y 0,2–0,6 ms a d = 1; unos 25 nodos a d = 2; unos 110 nodos a d = 3.
+- **Análisis de las derrotas:** se reprodujeron las 882 partidas desde la columna `secuencia` y se contó cuándo una jugada cambia el color de fichas ya puestas.
+  - **152 de las 182 derrotas (84 %)** terminan con una jugada de Stratego que **captura** una ficha nuestra.
+  - A d = 1, con `capturas` sola, Stratego captura 0,22 veces por partida, contra 0,51–0,73 con las otras variantes, y solo 4 de sus 14 derrotas son por captura. Con H5, donde el peso de `capturas` (2) queda opacado por el de `lineas_de_3` (5), las 20 derrotas son por captura.
+  - Con `capturas` sola, 27 de las 35 victorias a d = 1 terminan con una captura nuestra.
+- **Conclusión:**
+  - La hipótesis se cumple a medias. Se confirma que a d = 1 la evaluación decide mucho (de 17 a 35 victorias) y que a d = 2–3 las diferencias se achican.
+  - **Se refuta** que `capturas` sola fuera de las peores: es la mejor a d = 1. La correlación baja de CNT-003 (medida en partidas aleatorias) no anticipaba su valor contra un rival real. La regla de captura del simulador es la principal forma de perder contra Stratego.
+  - `centro` sola es la peor, y sumarla con peso 2 parece perjudicar a poca profundidad (H4 26 contra H1 32 a d = 1).
+- **Próximo paso:** CNT-008 ajusta pesos: más peso a `capturas` y sin `centro`.
+
+### CNT-008 — Pesos de `capturas` y `centro` (C09, iteración 4)
+
+- **Fecha / autor:** 2026-12-02 · Juan Etchebarne (con Claude Code)
+- **Tarea:** C09
+- **Hipótesis:** según CNT-007, la mayoría de las derrotas a poca profundidad son por captura y en H5 el término `capturas` (peso 2) queda opacado. (a) Subir su peso debería mejorar la combinación, sobre todo a d = 1. (b) Quitar `centro` también debería ayudar. (c) Como control, multiplicar todos los pesos por una constante no debería cambiar ninguna decisión (W4 = 5·W5).
+- **Configuración:** igual que CNT-007 (profundidad 1–3, `preferir_rapidez=True`, orden centro, 49 aperturas). Variantes:
+  - W0 = H5: 1·`lineas_posibles` + 5·`lineas_de_3` + 2·`centro` + 2·`capturas`;
+  - W1 y W2: W0 con `capturas` = 5 y 10;
+  - W3: W1 sin `centro`;
+  - W4: 5·`lineas_de_3` + 5·`capturas`;
+  - W5: 1·`lineas_de_3` + 1·`capturas`.
+
+  Commit `0055aa9`. Análisis de capturas: `poetry run python experimentos_busqueda.py capturas CNT-008` (escribe `analisis_capturas.json`).
+  - Comando: `poetry run python experimentos_busqueda.py CNT-008`
+- **Resultados** (victorias de 49; entre paréntesis, derrotas por captura):
+
+  | Variante | d = 1 | d = 2 | d = 3 | Total (de 147) | Capturas de Stratego por partida a d = 1 |
+  |---|---:|---:|---:|---:|---:|
+  | W0 (= H5) | 29 (20) | 48 (1) | 46 (3) | 123 | 0,55 |
+  | W1 `capturas` 5 | 36 (12) | 48 (1) | 47 (2) | 131 | 0,33 |
+  | W2 `capturas` 10 | **48** (0) | 48 (1) | **49** (0) | **145** | 0,04 |
+  | W3 W1 sin `centro` | 40 (8) | 47 (2) | 47 (2) | 134 | 0,22 |
+  | W4 5·`l3` + 5·`cap` | 46 (1) | **49** (0) | **49** (0) | 144 | 0,16 |
+  | W5 1·`l3` + 1·`cap` | 46 (1) | **49** (0) | **49** (0) | 144 | 0,16 |
+
+- **Tiempo:** la corrida registró 5 837 s, contra unos 425 s esperables por CNT-007 con la misma cantidad de partidas. Los tiempos por decisión de nuestro agente coinciden con los de CNT-007. Lo más probable es que la máquina se haya suspendido durante la corrida, pero no se pudo verificar. Esa duración total no debe usarse como medida de costo.
+- **Conclusión:**
+  - (a) Se confirma: a d = 1 las victorias suben de 29 a 36 y a 48 al pasar el peso de `capturas` de 2 a 5 y a 10, y las capturas de Stratego caen de 0,55 a 0,04 por partida.
+  - (b) Se confirma: W3 (40) supera a W1 (36) a d = 1.
+  - (c) Se confirma: W4 y W5 producen exactamente las mismas 147 partidas. Esto es consistente con que solo importa la proporción entre los pesos.
+  - W2 y W4 son las mejores (145 y 144 de 147) y sus intervalos se solapan. W4 usa solo dos términos y es más barata por evaluación.
+- **Limitaciones:** 49 partidas por variante y profundidad. Las diferencias de 1–2 victorias no son significativas.
+- **Próximo paso:** comparar ExpectiMax con Alpha-Beta (C11) usando W2 y W4.
+
+### CNT-009 — ExpectiMax con oponente uniforme contra Alpha-Beta (C06, C11, iteración 1)
+
+- **Fecha / autor:** 2026-12-02 · Juan Etchebarne (con Claude Code)
+- **Tarea:** C06, C11
+- **Pregunta:** con las mejores evaluaciones de CNT-008 (W2 y W4), ¿ExpectiMax con `π_oponente` uniforme gana más o menos que Alpha-Beta contra el Stratego oficial, y a qué costo?
+- **Hipótesis:** Stratego no es aleatorio: busca a profundidad 4, aunque con su número de jugador mal asignado. Un modelo uniforme lo subestima, así que ExpectiMax no debería superar a Alpha-Beta. Las diferencias deberían ser chicas, porque perder con probabilidad 1/7 ya vale −142 857 y alcanza para bloquear amenazas directas. ExpectiMax no se puede podar como Alpha-Beta, así que debería visitar muchos más nodos.
+- **Configuración:** Alpha-Beta y ExpectiMax a profundidad 2, 3 y 4, con W2 y W4, `preferir_rapidez=True`, orden centro y 49 aperturas. A profundidad 1 no hay nodos del oponente y los dos algoritmos son idénticos, así que no se incluye. Commit `fb3d9c0`.
+  - Comando: `poetry run python experimentos_busqueda.py CNT-009`
+- **Resultados** (victorias de 49; nodos y tiempo por decisión):
+
+  | Algoritmo | Evaluación | d = 2 | d = 3 | d = 4 | Total (de 147) | Nodos a d = 4 | Tiempo a d = 4 (s) |
+  |---|---|---:|---:|---:|---:|---:|---:|
+  | Alpha-Beta | W2 | 48 | 49 | 49 | 146 | 292 | 0,012 |
+  | ExpectiMax | W2 | 48 | 46 | 44 | 138 | 2 431 | 0,124 |
+  | Alpha-Beta | W4 | 49 | 49 | 49 | **147** | 349 | 0,013 |
+  | ExpectiMax | W4 | 44 | 49 | 46 | 139 | 2 408 | 0,096 |
+
+- **Tiempo:** 336,7 s.
+- **Análisis de las derrotas:** en cada derrota se recorrieron las decisiones de ExpectiMax y se calculó, con Alpha-Beta a la misma profundidad, el valor MiniMax de la jugada elegida. En **las 11 derrotas a profundidad 3 y 4** hay una jugada en la que ExpectiMax eligió un movimiento con valor esperado muy alto (entre +102 000 y +571 000, porque varias respuestas del rival nos dejaban ganar), cuando el rival tenía una respuesta que le aseguraba la victoria (valor MiniMax ≈ −1 000 045). En esas posiciones Alpha-Beta elegía jugadas seguras (valores entre −13 y +18). Stratego, que busca, encontró la respuesta ganadora. A profundidad 2, las 6 derrotas vienen de posiciones que ya estaban perdidas más allá del horizonte del agente.
+- **Conclusión:**
+  - Se confirma que ExpectiMax uniforme no supera a Alpha-Beta: 277 contra 293 victorias de 294, y además cuesta entre 2 y 9 veces más nodos.
+  - El mecanismo es concreto: el promedio uniforme compensa una refutación posible con varias respuestas malas del rival. Con W2, ExpectiMax incluso **empeora al aumentar la profundidad** (48 → 46 → 44), porque se ven más líneas de este tipo.
+  - El supuesto sobre el rival es lo que perjudica a ExpectiMax contra un rival que busca.
+- **Próximo paso:** CNT-010 prueba un `π_oponente` que concentra probabilidad en la respuesta que más nos perjudica (ε-greedy a un paso).
+
+### CNT-010 — ExpectiMax con `π_oponente` ε-greedy (C11, iteración 2)
+
+- **Fecha / autor:** 2026-12-02 · Juan Etchebarne (con Claude Code)
+- **Tarea:** C06, C11
+- **Hipótesis:** CNT-009 muestra que ExpectiMax uniforme pierde por subestimar la mejor respuesta del rival. Si `π_oponente` concentra probabilidad en la respuesta que más nos perjudica, ExpectiMax debería dejar de elegir jugadas refutables y acercarse a Alpha-Beta. Con ε = 0 el modelo podría quedar demasiado seguro, porque Stratego no elige con nuestra evaluación a un paso sino con su propia búsqueda.
+- **Modelo:** `modelo_epsilon_greedy(W4, ε)`. Con probabilidad 1 − ε, el oponente juega la respuesta que minimiza W4 a un paso desde nuestro punto de vista (repartida entre empates), y con probabilidad ε juega uniforme. ε = 1 es el modelo de CNT-009.
+- **Configuración:** ExpectiMax con W4, profundidad 2–4, ε ∈ {0,5; 0,2; 0}, `preferir_rapidez=True`, orden centro, 49 aperturas. Commit `61707c8`.
+  - Comando: `poetry run python experimentos_busqueda.py CNT-010`
+  - El `config.json` dice `61707c8-sucio` porque durante la corrida se editó `documentación.md`. El código ejecutado es el del commit, sin cambios.
+- **Resultados** (victorias de 49):
+
+  | Modelo | d = 2 | d = 3 | d = 4 | Total (de 147) | Nodos a d = 4 | Tiempo a d = 4 (s) |
+  |---|---:|---:|---:|---:|---:|---:|
+  | ε = 1, uniforme (CNT-009) | 44 | 49 | 46 | 139 | 2 408 | 0,096 |
+  | ε = 0,5 | 49 | 49 | 48 | **146** | 2 360 | 0,193 |
+  | ε = 0,2 | 49 | 49 | 47 | 145 | 2 372 | 0,205 |
+  | ε = 0, greedy puro | 49 | 46 | 45 | 140 | 2 393 | 0,202 |
+  | Alpha-Beta W4 (CNT-009) | 49 | 49 | 49 | **147** | 349 | 0,013 |
+
+- **Tiempo:** 357,1 s.
+- **Conclusión:**
+  - Se confirman las dos partes de la hipótesis: concentrar probabilidad en la mejor respuesta del rival mejora a ExpectiMax (139 → 146), pero el extremo ε = 0 vuelve a empeorar (140). El resultado tiene forma de U: conviene un modelo intermedio entre "el rival juega al azar" y "el rival juega lo que nosotros creemos mejor a un paso".
+  - Aun con el mejor ε, ExpectiMax no supera a Alpha-Beta y cuesta unas 15 veces más tiempo a d = 4. El modelo agrega 7 evaluaciones por nodo del oponente y ExpectiMax no se poda.
+  - En todos los modelos, d = 4 rinde un poco peor que d = 3. Las diferencias son de 1–3 partidas y no se investigó la causa. Queda como pregunta abierta.
+- **Próximo paso:** CNT-011 confirma a los finalistas con más partidas.
+
+### CNT-011 — Confirmación de los finalistas con 343 aperturas (C11, C12)
+
+- **Fecha / autor:** 2026-12-02 · Juan Etchebarne (con Claude Code)
+- **Tarea:** C11, C12
+- **Pregunta:** ¿se sostienen los resultados de CNT-008 a CNT-010 con más partidas? Se usan todas las aperturas de 3 jugadas (`aperturas(3)`, 343 partidas por variante). En ellas también **nuestra segunda jugada** queda forzada, a veces en una columna mala.
+- **Hipótesis:** los tres finalistas deberían ganar casi todo. Si aparecen derrotas, deberían concentrarse en aperturas donde la segunda jugada forzada ya deja una victoria forzada para el rival, más que en errores del agente.
+- **Configuración:** jugador 1, orden centro, `preferir_rapidez=True`:
+  - Alpha-Beta a profundidad 4 con W4;
+  - Alpha-Beta a profundidad 4 con W2;
+  - ExpectiMax a profundidad 3 con W4 y `π_oponente` ε-greedy (ε = 0,5), la mejor variante de CNT-010.
+
+  Commit `b631ace`.
+  - Comando: `poetry run python experimentos_busqueda.py CNT-011 --largo-apertura 3`
+  - Análisis: `poetry run python experimentos_busqueda.py capturas CNT-011` y `poetry run python experimentos_busqueda.py aperturas CNT-011`. El segundo comando calcula con Alpha-Beta a profundidad 8 (W4) si cada apertura ya es una derrota forzada para nosotros contra un rival perfecto. Escribe `analisis_aperturas.json` y tardó unos 10 minutos.
+- **Resultados:**
+
+  | Variante | Victorias / 343 | IC 95 % | Derrotas por captura | Victorias en aperturas salvables (247) | Victorias en aperturas ya perdidas (96) | Tiempo por decisión (s) |
+  |---|---:|---|---:|---:|---:|---:|
+  | Alpha-Beta d = 4, W4 | 314 | 0,881–0,941 | 28 de 29 | **247** | 67 | 0,019 |
+  | Alpha-Beta d = 4, W2 | 315 | 0,885–0,943 | 28 de 28 | **247** | 68 | 0,017 |
+  | ExpectiMax d = 3, W4, ε = 0,5 | 315 | 0,885–0,943 | 24 de 28 | 246 | 69 | 0,021 |
+
+- **Tiempo:** la corrida registró 22 025,7 s, cuando lo esperable eran unos 10 minutos. Los tiempos por decisión son normales, así que, como en CNT-008, lo más probable es una suspensión de la máquina, que no se pudo verificar. Esa duración total no debe usarse como medida de costo.
+- **Análisis:**
+  - **96 de las 343 aperturas ya son derrotas forzadas** para nosotros a profundidad 8 apenas termina la apertura, antes de cualquier decisión del agente.
+  - Todas las derrotas de los dos Alpha-Beta están en esas aperturas.
+  - ExpectiMax tiene una sola derrota evitable (`5 2 5`).
+  - Contra esas posiciones perdidas, los tres agentes igual ganan 67–69 de 96, porque Stratego no encuentra la victoria forzada.
+  - 26 aperturas las pierden los tres agentes.
+- **Conclusión:**
+  - Se confirma la hipótesis. La tasa del 92 % mide sobre todo la dificultad de las aperturas forzadas, no errores de los agentes.
+  - En las posiciones salvables, Alpha-Beta con W4 o con W2 no perdió ninguna partida.
+  - Las 49 aperturas de `aperturas(2)` dejan libre nuestra segunda jugada y por eso daban 100 %. Con 3 jugadas forzadas el banco es más exigente y más grande, pero mezcla la calidad del agente con la de la apertura. Para comparar agentes conviene separar las aperturas salvables, como se hace aquí.
+  - Los tres finalistas son equivalentes en resultados dentro del error. Alpha-Beta lo logra con una evaluación de dos términos (W4), sin necesidad de un modelo del rival y con menos costo por nodo.
+- **Próximo paso:** el equipo decide la configuración final (C12). La propuesta es Alpha-Beta, profundidad 4, W4, orden centro y `preferir_rapidez=True`.
+
+### Corrección de CNT-007, CNT-008 y CNT-011 tras la revisión del PR #20 (2026-12-04)
+
+- **Autor:** Juan Etchebarne (con Claude Code), a partir de la revisión de Ignacio Vázquez.
+- **Qué se corrige:** dos métricas de análisis. Las partidas registradas y sus resultados no cambian; las entradas originales se conservan tal como se escribieron.
+
+**1. "Derrota por captura" medía otra cosa.** El análisis contaba toda derrota cuya **última jugada incluyó una captura**. Pero `Board.occupy_space` calcula el ganador al colocar la ficha y recién después aplica las conversiones, así que en algunas derrotas el rival ya ganaba con la ficha colocada y la captura fue accesoria (por ejemplo, CNT-007 `d1_H3_capturas`, apertura `4 3`). `analizar_capturas` ahora informa dos métricas: `*_con_captura_en_ultima_jugada` y `*_causadas_por_captura`. La segunda repite la última jugada sin capturas (`ganador_sin_capturas_en_la_ultima_jugada`) y cuenta la derrota solo si así no habría ganador. Hay una prueba con un caso de cada tipo.
+
+| Corrida | Derrotas | Con captura en la última jugada | Causadas por captura |
+|---|---:|---:|---:|
+| CNT-007 | 182 | 152 (84 %) | **147 (81 %)** |
+| CNT-008 | 61 | 54 | 51 |
+| CNT-009 | 18 | 14 | 11 |
+| CNT-011 | 85 | 80 | 80 |
+
+Cifras citadas antes que cambian:
+- CNT-007: el 84 % de las derrotas pasa a ser 81 % si se mide la causa.
+- CNT-007, `capturas` sola a d = 1: de sus 14 derrotas, 4 tienen una captura en la última jugada y **2** son causadas por captura.
+- CNT-008, W2 a d = 1: 24 de sus victorias terminan con una captura propia, y 23 son causadas por ella.
+
+Las conclusiones cualitativas se mantienen: la captura es la principal forma de perder contra Stratego a poca profundidad, y subir el peso de `capturas` la reduce.
+
+**2. "Aperturas salvables" estaba mal rotulado.** `clasificar_aperturas` marcaba como "perdidas forzadas" las aperturas donde **un rival perfecto** gana dentro de 8 jugadas, y llamaba "salvables" al resto. Stratego no es perfecto: por ejemplo, en `0 3 0` (forzada a d = 8) W4 pierde en 26 jugadas y W2 gana en 19. Entonces "247 de 247 en las salvables" describe solo las aperturas **sin derrota forzada detectada a 8 jugadas**, y no prueba que a d = 4 no haya derrotas evitables contra este rival. El análisis ahora usa esa etiqueta y agrega, por variante, las derrotas en aperturas que **otra variante ganó**. Es una cota inferior descriptiva de las derrotas evitables contra Stratego:
+
+| Variante (CNT-011) | Victorias sin derrota forzada detectada (247) | Victorias con derrota forzada detectada (96) | Derrotas en aperturas que otra variante ganó |
+|---|---:|---:|---|
+| Alpha-Beta d = 4, W4 | 247 | 67 | 3: `0 3 0`, `3 2 5`, `5 2 3` |
+| Alpha-Beta d = 4, W2 | 247 | 68 | 2: `3 2 5`, `5 2 3` |
+| ExpectiMax d = 3, W4, ε = 0,5 | 246 | 69 | 2: `0 4 0`, `5 2 5` |
+
+- **Conclusión corregida:** con 343 aperturas los tres finalistas siguen empatados dentro del error. Ninguno pierde una apertura sin derrota forzada detectada, salvo una de ExpectiMax. Pero **todos tienen derrotas evitables contra este rival** en aperturas difíciles. Queda descartada la afirmación de que a d = 4 ya no hay derrotas evitables. Por eso, probar más profundidad (d = 6–7, que según CNT-004 cabe en un tiempo similar al de Stratego) pasa a ser una mejora candidata y no una medición innecesaria.
+- **Comandos:** `poetry run python experimentos_busqueda.py capturas CNT-007 CNT-008 CNT-009 CNT-011` y `poetry run python experimentos_busqueda.py aperturas CNT-011`. Este último reutiliza la clasificación a d = 8 ya guardada; borrando `analisis_aperturas.json` se recalcula desde cero (unos 10 minutos).
+
+#### Nota sobre la caché de `clasificar_aperturas` (2026-12-05)
+
+En la revisión del PR #20, Ignacio Vázquez detectó que la reutilización de la clasificación solo comparaba la profundidad y la cantidad de aperturas. Si se cambiaba una apertura por otra (por ejemplo `0 3 0` por su espejo `6 3 6`), se reutilizaba un resultado ajeno. Ahora `analisis_aperturas.json` guarda `huella_aperturas`, el SHA-256 del conjunto de aperturas de la corrida. Solo se reutiliza si coinciden la profundidad y la huella; un archivo del formato anterior, sin huella, se recalcula. Hay una prueba que cubre el mismo conjunto en otro orden (se reutiliza), una apertura sustituida y el formato anterior (en ambos casos se recalcula). Se recalculó desde cero la clasificación de CNT-011: las 96 aperturas con derrota forzada detectada y todas las métricas por variante coinciden con las publicadas.
