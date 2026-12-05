@@ -1,9 +1,9 @@
 # A12 — Comparación de Q-Learning y Dyna-Q
 
 La comparación final requiere la configuración de Q-Learning consolidada
-en A08 y la configuración de Dyna-Q seleccionada en A11. La selección de
-ambas se hará con validación. El conjunto final queda reservado para evaluar
-modelos y criterios ya fijados.
+en A08 y la configuración de Dyna-Q seleccionada en A11. Los modelos se
+fijan con los resultados de validación. El conjunto final se usa después
+de archivar la selección y las huellas.
 
 ## Comparaciones
 
@@ -65,13 +65,27 @@ sus metadatos y recalcula las métricas guardadas desde los CSV. La salida
 debe coincidir con el plan archivado.
 
 ```sh
-poetry run python -B ../experimentos/acrobot/A12/preparar_comparacion.py     | cmp - ../experimentos/acrobot/A12/plan_formal.json
+poetry run python -B ../experimentos/acrobot/A12/preparar_comparacion.py | cmp - ../experimentos/acrobot/A12/plan_formal.json
 ```
 
 Esta comprobación usa los datos archivados de validación y emite el
-presupuesto por fase. Los modelos de Dyna-Q previstos se incorporarán
-tras el entrenamiento formal. Antes de la evaluación final quedarán
-registrados el commit ejecutado y las huellas de los seis modelos.
+presupuesto por fase. Para volver a entrenar una réplica, desde
+`Acrobot/` usar su ID con una carpeta de destino nueva. Las corridas
+formales usaron las tres invocaciones en paralelo, cada una en un
+proceso con un hilo numérico.
+
+```sh
+poetry run python -B ../experimentos/acrobot/A12/entrenar_replica.py ACR-068 ../.CODEX/a12-reentrenamiento
+poetry run python -B ../experimentos/acrobot/A12/entrenar_replica.py ACR-069 ../.CODEX/a12-reentrenamiento
+poetry run python -B ../experimentos/acrobot/A12/entrenar_replica.py ACR-070 ../.CODEX/a12-reentrenamiento
+```
+
+Cada comando conserva la configuración, la Q, los episodios y los
+resúmenes. La validación se hace con la tabla recargada. Se toma como
+modelo representativo de Dyna-Q la réplica de retorno mediano en las
+1.000 semillas de validación, con desempate por ID. Se mantiene ACR-004
+como representante de Q-Learning y se evalúan las tres réplicas de ambos
+métodos en el conjunto final.
 
 ## Eficiencia de aprendizaje y costo
 
@@ -111,13 +125,28 @@ poetry run python -B ../experimentos/acrobot/A12/graficar_aprendizaje.py ../.COD
 
 ## Evaluación final y criterio de cierre
 
-Registrar primero los IDs, parámetros, réplicas y huellas a evaluar.
-Luego usar `experimentos_qlearning.py evaluar --conjunto final` con
-1.000 episodios para cada NPZ y para el control `--aleatorio`. El
-entrenamiento y la selección quedan cerrados al empezar esta evaluación.
-Para cada réplica registrar las mismas semillas de entorno 200.000 a
-200.999, las banderas de terminación y truncamiento, y el retorno de los
-episodios.
+La selección previa fija los IDs, los parámetros y las huellas de
+los seis NPZ. [Modelos fijados antes de la evaluación](modelos_finales.json)
+
+Desde `Acrobot/`, se puede regenerar el manifiesto y verificar los
+resultados archivados. Ambos comandos verifican los NPZ y la validación.
+El segundo también recalcula las métricas finales a partir de los CSV.
+
+```sh
+poetry run python -B ../experimentos/acrobot/A12/resumir_comparacion.py --fijar | cmp - ../experimentos/acrobot/A12/modelos_finales.json
+poetry run python -B ../experimentos/acrobot/A12/resumir_comparacion.py --evaluaciones ../experimentos/acrobot/A12/evaluacion_final | cmp - ../experimentos/acrobot/A12/comparacion_final.json
+```
+
+Para volver a ejecutar las evaluaciones, usar los seis modelos archivados
+y la política aleatoria. Cada política recorre las mismas semillas de entorno
+200.000 a 200.999. El CLI guarda retornos, terminaciones y truncamientos.
+
+```sh
+for id in ACR-002 ACR-068 ACR-004 ACR-069 ACR-005 ACR-070; do
+    poetry run python -B experimentos_qlearning.py evaluar --conjunto final --episodios 1000 --modelo "../experimentos/acrobot/$id/entrenamiento/modelo.npz" --salida "../.CODEX/a12-evaluacion/$id" || exit
+done
+poetry run python -B experimentos_qlearning.py evaluar --conjunto final --episodios 1000 --aleatorio --salida ../.CODEX/a12-evaluacion/aleatoria
+```
 
 - Métrica principal de P05: retorno medio sin descuento. Reportar por
   réplica y como media entre réplicas, con desviación muestral entre
