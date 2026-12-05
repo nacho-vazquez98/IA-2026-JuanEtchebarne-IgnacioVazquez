@@ -305,6 +305,20 @@ y comparar las variantes en A06.
   La aceptación compara 1.000 episodios con tolerancias de retorno
   y éxito. [Modelo y verificación](experimentos/acrobot/A08/seleccion.md).
 
+### 2026-12-05 — ACROBAT — Comparación final bajo el mismo horizonte de entrenamiento
+
+- **Tarea** — A12. Se compararon tres pares con grilla angular, 10.000
+  episodios de entrenamiento y 1.000 episodios finales por política.
+- **Decisión** — Conservar Q-Learning ACR-004 para la entrega. Obtuvo
+  −285,778 de retorno medio y completó los 1.000 episodios finales.
+  Dyna-Q ACR-069 se archiva como representante por la mediana de
+  validación. La selección precedió a la evaluación final.
+- **Evidencia** — Q-Learning obtuvo −329,802 y Dyna-Q −369,326 como
+  promedios por método. Dyna-Q ganó un par de semillas y perdió dos,
+  con alrededor de 2,08 veces las actualizaciones totales en el lote.
+  Los tiempos de reloj corresponden a condiciones de concurrencia
+  distintas. [Comparación, gráficos y evidencia](experimentos/acrobot/A12/resultados.md)
+
 ## COUNTER — Connect Four (Minimax, Alpha-Beta y Expectimax)
 
 ### 2026-11-24 — COUNTER — Rival oficial y protocolo base de partidas

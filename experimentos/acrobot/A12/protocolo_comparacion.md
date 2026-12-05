@@ -162,3 +162,5 @@ poetry run python -B experimentos_qlearning.py evaluar --conjunto final --episod
   desde otro proceso. La conclusión debe identificar las configuraciones
   comparadas, el costo y las limitaciones, incluso cuando no aparezca
   una mejora consistente.
+
+[Resultados y conclusiones de A12](resultados.md)

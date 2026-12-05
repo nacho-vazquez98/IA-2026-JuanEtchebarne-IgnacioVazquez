@@ -1,0 +1,32 @@
+{
+  "fecha_utc": "2026-12-05T17:36:51+00:00",
+  "commit": "6d9b8806b140c967d7fd05cafa093cc8323d76b9",
+  "gymnasium": "1.1.1",
+  "numpy": "1.26.4",
+  "entorno": "Acrobot-v1",
+  "max_pasos": 700,
+  "politica": "greedy",
+  "epsilon": 0,
+  "modelo": {
+    "version": 1,
+    "entorno": "Acrobot-v1",
+    "max_pasos": 700,
+    "algoritmo": "dyna-q",
+    "grilla": "angular",
+    "alpha": 0.5,
+    "gamma": 0.99,
+    "episodios": 10000,
+    "semilla_entorno_inicial": 10000,
+    "semilla_agente": 310001,
+    "pasos_planificacion": 1,
+    "decaimiento": "lineal_por_episodio",
+    "epsilon_inicial": 1.0,
+    "epsilon_final": 0.05
+  },
+  "sha256_modelo": "70408832b0a4d8cb253a3d0e1ea8fad78bf1d20c94b3ed90d39b30b564f74f8d",
+  "conjunto": "final",
+  "episodios": 1000,
+  "semilla_entorno_inicial": 200000,
+  "semilla_politica": 300000,
+  "gamma_evaluacion": 0.99
+}
