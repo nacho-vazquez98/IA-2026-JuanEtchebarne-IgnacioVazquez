@@ -1,0 +1,110 @@
+{
+  "variantes": {
+    "H0_lineas_posibles": {
+      "partidas": 49,
+      "victorias": 49,
+      "derrotas": 0,
+      "empates": 0,
+      "tasa_victoria": 1.0,
+      "ic95_tasa_victoria": [
+        0.9273,
+        1.0
+      ],
+      "jugadas_promedio": 12.59,
+      "tiempo_medio_por_jugada_s": 0.004243,
+      "nodos_por_decision_media": 263.9,
+      "tiempo_max_por_jugada_s": 0.023502,
+      "aperturas_perdidas": []
+    },
+    "H1_lineas_de_3": {
+      "partidas": 49,
+      "victorias": 49,
+      "derrotas": 0,
+      "empates": 0,
+      "tasa_victoria": 1.0,
+      "ic95_tasa_victoria": [
+        0.9273,
+        1.0
+      ],
+      "jugadas_promedio": 12.8,
+      "tiempo_medio_por_jugada_s": 0.005393,
+      "nodos_por_decision_media": 315.5,
+      "tiempo_max_por_jugada_s": 0.03315,
+      "aperturas_perdidas": []
+    },
+    "H2_centro": {
+      "partidas": 49,
+      "victorias": 46,
+      "derrotas": 3,
+      "empates": 0,
+      "tasa_victoria": 0.9388,
+      "ic95_tasa_victoria": [
+        0.8348,
+        0.979
+      ],
+      "jugadas_promedio": 12.16,
+      "tiempo_medio_por_jugada_s": 0.003023,
+      "nodos_por_decision_media": 244.4,
+      "tiempo_max_por_jugada_s": 0.020655,
+      "aperturas_perdidas": [
+        "1 1",
+        "1 3",
+        "5 3"
+      ]
+    },
+    "H3_capturas": {
+      "partidas": 49,
+      "victorias": 47,
+      "derrotas": 2,
+      "empates": 0,
+      "tasa_victoria": 0.9592,
+      "ic95_tasa_victoria": [
+        0.8629,
+        0.9887
+      ],
+      "jugadas_promedio": 11.33,
+      "tiempo_medio_por_jugada_s": 0.006915,
+      "nodos_por_decision_media": 293.6,
+      "tiempo_max_por_jugada_s": 0.04151,
+      "aperturas_perdidas": [
+        "1 3",
+        "5 3"
+      ]
+    },
+    "H4_lp1_l3_5_c2": {
+      "partidas": 49,
+      "victorias": 49,
+      "derrotas": 0,
+      "empates": 0,
+      "tasa_victoria": 1.0,
+      "ic95_tasa_victoria": [
+        0.9273,
+        1.0
+      ],
+      "jugadas_promedio": 11.57,
+      "tiempo_medio_por_jugada_s": 0.005844,
+      "nodos_por_decision_media": 267.3,
+      "tiempo_max_por_jugada_s": 0.036406,
+      "aperturas_perdidas": []
+    },
+    "H5_lp1_l3_5_c2_cap2": {
+      "partidas": 49,
+      "victorias": 48,
+      "derrotas": 1,
+      "empates": 0,
+      "tasa_victoria": 0.9796,
+      "ic95_tasa_victoria": [
+        0.8931,
+        0.9964
+      ],
+      "jugadas_promedio": 11.31,
+      "tiempo_medio_por_jugada_s": 0.010056,
+      "nodos_por_decision_media": 268.2,
+      "tiempo_max_por_jugada_s": 0.05897,
+      "aperturas_perdidas": [
+        "5 1"
+      ]
+    }
+  },
+  "duracion_total_s": 163.7
+}

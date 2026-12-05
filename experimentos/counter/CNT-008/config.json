@@ -1,0 +1,47 @@
+{
+  "id": "CNT-008",
+  "fecha": "2026-12-02T10:16:46",
+  "commit": "0055aa9",
+  "python": "3.11.8",
+  "plataforma": "Windows-10-10.0.26300-SP0",
+  "configuracion": {
+    "pregunta": "En CNT-007 el 84 % de las derrotas termina con una captura de Stratego y capturas sola es la mejor a profundidad 1. ¿Mejora la combinación si se sube el peso de capturas y se quita centro?",
+    "agente": "AgenteBusqueda(alfabeta, profundidad 1, 2 o 3, orden centro, preferir_rapidez=True) como jugador 1",
+    "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+    "aperturas": "arena.aperturas(2): 49 partidas por variante",
+    "variantes": {
+      "W0_lp1_l3_5_c2_cap2": {
+        "lineas_posibles": 1,
+        "lineas_de_3": 5,
+        "centro": 2,
+        "capturas": 2
+      },
+      "W1_lp1_l3_5_c2_cap5": {
+        "lineas_posibles": 1,
+        "lineas_de_3": 5,
+        "centro": 2,
+        "capturas": 5
+      },
+      "W2_lp1_l3_5_c2_cap10": {
+        "lineas_posibles": 1,
+        "lineas_de_3": 5,
+        "centro": 2,
+        "capturas": 10
+      },
+      "W3_lp1_l3_5_cap5": {
+        "lineas_posibles": 1,
+        "lineas_de_3": 5,
+        "capturas": 5
+      },
+      "W4_l3_5_cap5": {
+        "lineas_de_3": 5,
+        "capturas": 5
+      },
+      "W5_l3_1_cap1": {
+        "lineas_de_3": 1,
+        "capturas": 1
+      }
+    },
+    "referencia": "W0 = H5 de CNT-007"
+  }
+}

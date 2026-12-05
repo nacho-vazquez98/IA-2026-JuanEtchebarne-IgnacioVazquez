@@ -2,8 +2,10 @@
 import csv
 import json
 import platform
+import shutil
 import subprocess
 import sys
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
@@ -52,3 +54,30 @@ def guardar_corrida(id_experimento, configuracion, filas, resumen, carpeta_base=
             escritor.writeheader()
             escritor.writerows(filas)
     return carpeta
+
+
+def reservar_carpeta(id_experimento, carpeta_base=None):
+    """Crea ``<carpeta_base>/<id_experimento>`` con un ``mkdir`` exclusivo y la devuelve.
+
+    El ``mkdir`` es atómico en el sistema de archivos: si la carpeta ya existe, o
+    si otro proceso la reservó primero, lanza ``FileExistsError`` sin tocar nada,
+    así una corrida registrada no se sobrescribe.
+    """
+    base = Path(carpeta_base or CARPETA_EXPERIMENTOS)
+    base.mkdir(parents=True, exist_ok=True)
+    carpeta = base / id_experimento
+    carpeta.mkdir()
+    return carpeta
+
+
+@contextmanager
+def borrar_si_falla(carpeta):
+    """Elimina ``carpeta`` si el bloque falla, para no dejar una corrida parcial.
+
+    Usar solo con una carpeta que este proceso reservó con ``reservar_carpeta``.
+    """
+    try:
+        yield carpeta
+    except BaseException:
+        shutil.rmtree(carpeta, ignore_errors=True)
+        raise

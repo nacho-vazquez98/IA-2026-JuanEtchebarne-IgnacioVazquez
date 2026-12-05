@@ -1,0 +1,19 @@
+{
+  "id": "CNT-010",
+  "fecha": "2026-12-02T10:31:01",
+  "commit": "61707c8-sucio",
+  "python": "3.11.8",
+  "plataforma": "Windows-10-10.0.26300-SP0",
+  "configuracion": {
+    "pregunta": "En CNT-009 ExpectiMax uniforme pierde por elegir jugadas con alto valor esperado que el rival puede refutar. ¿Mejora si π_oponente concentra probabilidad en la respuesta que más nos perjudica?",
+    "agente": "AgenteBusqueda(expectimax, profundidad 2-4, orden centro, preferir_rapidez=True)",
+    "modelo_oponente": "modelo_epsilon_greedy(W4, ε): 1-ε en la respuesta que minimiza W4 a un paso y ε uniforme; ε = 1 es CNT-009",
+    "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+    "aperturas": "arena.aperturas(2): 49 partidas por variante",
+    "pesos": {
+      "lineas_de_3": 5,
+      "capturas": 5
+    },
+    "referencia": "CNT-009, expectimax_d*_W4 (ε = 1) y alfabeta_d*_W4"
+  }
+}

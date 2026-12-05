@@ -10,7 +10,6 @@ CNT-003 aplica los criterios de diseño del teórico a cada término ``fᵢ``:
   (3) correlación de ``fᵢ(s)`` con el resultado real de la partida.
 """
 import argparse
-import shutil
 import statistics
 import time
 from pathlib import Path
@@ -21,7 +20,7 @@ from agentes_base import AgenteAleatorio
 from arena import jugar_partida
 from board import Board
 from heuristicas import TERMINOS, FuncionEvaluacion
-from registro import CARPETA_EXPERIMENTOS, guardar_corrida
+from registro import CARPETA_EXPERIMENTOS, borrar_si_falla, guardar_corrida, reservar_carpeta
 
 ETAPAS = (("apertura", 1, 10), ("medio", 11, 20), ("final", 21, 42))
 
@@ -135,26 +134,19 @@ def main():
     if args.partidas < 1:
         parser.error("--partidas debe ser al menos 1.")
 
-    # Se reserva la carpeta con un mkdir exclusivo (atómico en el sistema de
-    # archivos) antes de calcular: si ya existe, o si otro proceso la reservó
-    # primero, se rechaza sin escribir nada y la corrida registrada queda intacta.
+    # La carpeta se reserva antes de calcular: si ya existe, o si otro proceso
+    # la reservó primero, se rechaza sin escribir y la corrida registrada queda intacta.
     id_salida = args.id_salida or args.experimento
-    reservada = args.carpeta_base / id_salida
-    args.carpeta_base.mkdir(parents=True, exist_ok=True)
     try:
-        reservada.mkdir()
+        reservada = reservar_carpeta(id_salida, args.carpeta_base)
     except FileExistsError:
-        parser.error(f"Ya existe {reservada}; elegí otro --id.")
+        parser.error(f"Ya existe {args.carpeta_base / id_salida}; elegí otro --id.")
 
-    try:
+    with borrar_si_falla(reservada):
         inicio = time.perf_counter()
         configuracion, filas, resumen = cnt_003(args.partidas)
         resumen["duracion_total_s"] = round(time.perf_counter() - inicio, 1)
         carpeta = guardar_corrida(id_salida, configuracion, filas, resumen, carpeta_base=args.carpeta_base)
-    except BaseException:
-        # La carpeta la creó este proceso: se elimina para no dejar una corrida parcial.
-        shutil.rmtree(reservada, ignore_errors=True)
-        raise
     print(f"{id_salida}: {len(filas)} posiciones en {resumen['duracion_total_s']} s -> {carpeta}")
     for t, datos in resumen["terminos"].items():
         etapas = {e: d["correlacion"] for e, d in datos["por_etapa"].items()}
