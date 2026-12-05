@@ -74,8 +74,24 @@ fuentes del repositorio.
 
 [Configuración y ejecución de la evaluación](../experimentos/acrobot/protocolo.md)
 
-## Antes del ensayo final
+## Resultados finales y ensayo cruzado
 
-Agregar las preguntas sobre las conclusiones de A07, A11 y A12 cuando
-estén disponibles. Hacer una revisión cruzada con COUNTER y practicar
-la reproducción del modelo definitivo desde una copia limpia.
+12. ¿Por qué la configuración con α = 0,25, γ = 0,995 y ε final 0,20,
+    que obtuvo −277,12 en el piloto angular, no quedó como configuración
+    final? Comparen la prueba de 500 episodios con la confirmación de
+    10.000 y expliquen cómo influyó la réplica con 12 éxitos de 1.000.
+13. ¿Qué significa que Dyna-Q con un paso ganó un par y perdió dos?
+    Interpreten las diferencias de retorno +143,040, −78,373 y −183,238.
+    Expliquen cómo se usaron los controles de Q-Learning de A06, por qué
+    la dispersión de tres pares limita la conclusión y por qué el
+    tiempo de reloj se reportó con su contexto de concurrencia.
+14. ¿Por qué se conserva ACR-004? Expliquen la selección por mediana en
+    validación, el cierre de las huellas antes de la prueba final y la
+    diferencia entre igualdad de trayectorias y aceptación multiplataforma.
+    Practiquen la carga de ACR-004 y la verificación por huella, retorno y éxito.
+15. Para el ensayo cruzado, cada integrante ejecuta el proyecto del otro
+    y explica qué representa una medida de costo. En Acrobot distingan
+    interacciones reales y actualizaciones simuladas. En COUNTER repasen
+    nodos visitados, tiempo por decisión y la comparación contra Stratego.
+
+[Confirmación de A07](../experimentos/acrobot/A07/registro.md) · [Rondas de A11](../experimentos/acrobot/A11/registro.md) · [Resultados de A12](../experimentos/acrobot/A12/resultados.md) · [Comprobación del modelo](../experimentos/acrobot/A08/aceptacion.md)
