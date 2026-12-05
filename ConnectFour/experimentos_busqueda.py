@@ -2,7 +2,7 @@
 
 Uso, desde ``ConnectFour/``:
     poetry run python experimentos_busqueda.py CNT-004 [--posiciones 60] [--id CNT-004-r1]
-    poetry run python experimentos_busqueda.py CNT-005 | CNT-006 | CNT-007 | CNT-008 [--largo-apertura 2]
+    poetry run python experimentos_busqueda.py CNT-005 | ... | CNT-012 [--largo-apertura 2]
     poetry run python experimentos_busqueda.py capturas CNT-007 [CNT-008 ...]
     poetry run python experimentos_busqueda.py aperturas CNT-011
 
@@ -14,6 +14,7 @@ profundidades, órdenes de columnas y funciones de evaluación.
 import argparse
 import csv
 import hashlib
+import itertools
 import json
 import random
 import statistics
@@ -27,7 +28,7 @@ from board import Board
 from busqueda import ORDENES, AgenteBusqueda, Buscador, jugador_en_turno, modelo_epsilon_greedy
 from experimentos_base import fila_partida, resumir
 from experimentos_heuristicas import posiciones_de_partida
-from heuristicas import UTILIDAD_VICTORIA, FuncionEvaluacion
+from heuristicas import COTAS, TERMINOS, UTILIDAD_VICTORIA, FuncionEvaluacion
 from registro import CARPETA_EXPERIMENTOS, borrar_si_falla, guardar_corrida, reservar_carpeta
 
 # Evaluaciones usadas para medir la poda: la del ejemplo del curso y una
@@ -345,8 +346,90 @@ def cnt_011(largo_apertura):
     return configuracion, filas, {"variantes": resumir_torneo(filas)}
 
 
+ABREVIATURAS = {"lineas_posibles": "lp", "lineas_de_2": "l2", "lineas_de_3": "l3",
+                "centro": "c", "capturas": "cap"}
+# Cada término normalizado aporta como máximo ESCALA_CNT_012 en valor absoluto, así
+# ningún término domina por tener una cota mayor y la suma (≤ 5000) nunca se acerca
+# a la utilidad de una victoria.
+ESCALA_CNT_012 = 1000
+PROFUNDIDADES_CNT_012 = (1, 2, 3)
+
+
+def combinaciones_de_terminos():
+    """Los 31 subconjuntos no vacíos de ``TERMINOS``, de menor a mayor tamaño."""
+    terminos = list(TERMINOS)
+    return [c for k in range(1, len(terminos) + 1) for c in itertools.combinations(terminos, k)]
+
+
+def pesos_normalizados(terminos):
+    """``wᵢ = ESCALA_CNT_012 / cota(fᵢ)``: todos los términos con el mismo alcance."""
+    return {t: ESCALA_CNT_012 / COTAS[t] for t in terminos}
+
+
+def nombre_combinacion(terminos):
+    return "+".join(ABREVIATURAS[t] for t in terminos)
+
+
+def efectos_de_terminos(variantes, profundidades):
+    """Análisis factorial de CNT-012 a partir de ``resumir_torneo``.
+
+    Para cada profundidad y término compara la tasa de victoria media de las 16
+    combinaciones que lo incluyen con la de las 15 que no lo incluyen. También
+    agrupa por cantidad de términos y ordena las combinaciones por victorias.
+    """
+    combinaciones = combinaciones_de_terminos()
+    resultado = {}
+    for d in profundidades:
+        tasa = {c: variantes[f"d{d}_{nombre_combinacion(c)}"]["tasa_victoria"] for c in combinaciones}
+        efectos = {}
+        for t in TERMINOS:
+            con = statistics.fmean(v for c, v in tasa.items() if t in c)
+            sin = statistics.fmean(v for c, v in tasa.items() if t not in c)
+            efectos[t] = {"con": round(con, 4), "sin": round(sin, 4), "diferencia": round(con - sin, 4)}
+        por_tamano = {
+            k: round(statistics.fmean(v for c, v in tasa.items() if len(c) == k), 4)
+            for k in range(1, len(TERMINOS) + 1)
+        }
+        ranking = sorted(combinaciones, key=lambda c: (-tasa[c], len(c)))
+        resultado[f"d{d}"] = {
+            "efecto_principal": efectos,
+            "tasa_media_por_cantidad_de_terminos": por_tamano,
+            "ranking": [{"combinacion": nombre_combinacion(c), "tasa_victoria": tasa[c]} for c in ranking],
+        }
+    return resultado
+
+
+def cnt_012(largo_apertura):
+    """C09, diseño factorial: todas las combinaciones de términos, solos y combinados."""
+    variantes = {
+        f"d{d}_{nombre_combinacion(c)}": agente(pesos_normalizados(c), profundidad=d, preferir_rapidez=True)
+        for d in PROFUNDIDADES_CNT_012 for c in combinaciones_de_terminos()
+    }
+    filas = torneo_contra_stratego("CNT-012", variantes, largo_apertura)
+    resumen = resumir_torneo(filas)
+    configuracion = {
+        "pregunta": (
+            "Las iteraciones CNT-005 a CNT-008 probaron combinaciones elegidas a mano. "
+            "Probando cada término solo y todas sus combinaciones con pesos normalizados, "
+            "¿qué términos aportan victorias contra Stratego, solos y combinados?"
+        ),
+        "agente": ("AgenteBusqueda(alfabeta, profundidad 1, 2 o 3, orden centro, "
+                   "preferir_rapidez=True) como jugador 1"),
+        "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+        "aperturas": f"arena.aperturas({largo_apertura}): {7 ** largo_apertura} partidas por variante",
+        "pesos": f"w_i = {ESCALA_CNT_012} / cota(f_i), con cotas {COTAS}",
+        "abreviaturas": ABREVIATURAS,
+        "combinaciones": [nombre_combinacion(c) for c in combinaciones_de_terminos()],
+        "profundidades": list(PROFUNDIDADES_CNT_012),
+    }
+    return configuracion, filas, {
+        "variantes": resumen,
+        "factorial": efectos_de_terminos(resumen, PROFUNDIDADES_CNT_012),
+    }
+
+
 EXPERIMENTOS_TORNEO = {"CNT-005": cnt_005, "CNT-006": cnt_006, "CNT-007": cnt_007, "CNT-008": cnt_008,
-                       "CNT-009": cnt_009, "CNT-010": cnt_010, "CNT-011": cnt_011}
+                       "CNT-009": cnt_009, "CNT-010": cnt_010, "CNT-011": cnt_011, "CNT-012": cnt_012}
 
 
 def capturas_por_jugada(jugadas):
