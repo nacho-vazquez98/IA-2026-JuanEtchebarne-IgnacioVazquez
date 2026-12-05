@@ -1,0 +1,9 @@
+{
+  "episodios": 500,
+  "segundos": 62.76345747199997,
+  "retorno_promedio": -616.484,
+  "tasa_exito": 0.388,
+  "actualizaciones_reales": 308436,
+  "actualizaciones_simuladas": 4626540,
+  "bytes_tabla_q": 221184
+}
