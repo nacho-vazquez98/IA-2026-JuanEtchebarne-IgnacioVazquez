@@ -1,7 +1,10 @@
 # A12 — Resultados de la comparación final
 
 Se compararon tres controles de Q-Learning de A06 y tres réplicas
-Dyna-Q con un paso de planificación. Cada par compartió grilla angular,
+Dyna-Q con un paso de planificación. El control de cero pasos de
+cada par fue el Q-Learning archivado de A06, que usa las mismas
+decisiones y actualizaciones que Dyna-Q sin planificación. Cada par
+compartió grilla angular,
 α = 0,5, γ = 0,99, ε lineal de 1 a 0,05, 10.000 episodios y semillas
 de entrenamiento. Los seis NPZ se fijaron con la validación antes de
 evaluar las siete políticas en las semillas 200.000–200.999.
@@ -60,6 +63,7 @@ entrega de Q-Learning. Su retorno final fue −285,778 y completó 1.000 de
 1.000 episodios. [ACR-069](../ACR-069/entrenamiento/modelo.npz) se
 conserva como representante de Dyna-Q por su retorno mediano en validación
 (−361,969). Los otros NPZ permiten repetir la comparación entre réplicas.
-La planificación con los parámetros seleccionados en A11 tuvo un
-beneficio dependiente de la semilla y un mayor número de actualizaciones.
-El resultado respalda usar Q-Learning con esta grilla y este presupuesto.
+Con tres pares y esa dispersión, la comparación no muestra un beneficio
+consistente de añadir un paso de planificación. Se mantiene Q-Learning
+por su menor número de actualizaciones y porque prescinde del modelo
+de transiciones. La comparación se limita a esta grilla y este presupuesto.

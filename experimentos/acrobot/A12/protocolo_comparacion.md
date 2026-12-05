@@ -137,6 +137,14 @@ poetry run python -B ../experimentos/acrobot/A12/resumir_comparacion.py --fijar 
 poetry run python -B ../experimentos/acrobot/A12/resumir_comparacion.py --evaluaciones ../experimentos/acrobot/A12/evaluacion_final | cmp - ../experimentos/acrobot/A12/comparacion_final.json
 ```
 
+En Windows se pueden verificar los tres archivos con el siguiente
+comando desde la misma carpeta. Fuerza UTF-8 en los procesos de Python
+y compara el contenido de los JSON, por lo que admite finales CRLF y LF.
+
+```text
+poetry run python -X utf8 -c "import json, subprocess, sys; from pathlib import Path; p=Path('../experimentos/acrobot/A12'); casos=[('preparar_comparacion.py', [], 'plan_formal.json'), ('resumir_comparacion.py', ['--fijar'], 'modelos_finales.json'), ('resumir_comparacion.py', ['--evaluaciones', str(p/'evaluacion_final')], 'comparacion_final.json')]; iguales=all(json.loads(subprocess.check_output([sys.executable, '-X', 'utf8', '-B', str(p/script), *args], encoding='utf-8')) == json.loads((p/archivo).read_text(encoding='utf-8')) for script, args, archivo in casos); sys.exit(0 if iguales else 'Difieren los resultados archivados')"
+```
+
 Para volver a ejecutar las evaluaciones, usar los seis modelos archivados
 y la política aleatoria. Cada política recorre las mismas semillas de entorno
 200.000 a 200.999. El CLI guarda retornos, terminaciones y truncamientos.
