@@ -1,0 +1,9 @@
+{
+  "modelo": "ACR-004",
+  "commit_validado": "a2c24f013a8e7702440f720877bf992329d00318",
+  "episodios_identicos": 20,
+  "sha256_modelo": "efca47e49343aaf7ec87b66ecf91beb8f50ea4216c522fbf64346bf3472f2d67",
+  "semilla_inicial_validacion": 100000,
+  "python": "3.12.14",
+  "plataforma": "Linux"
+}
