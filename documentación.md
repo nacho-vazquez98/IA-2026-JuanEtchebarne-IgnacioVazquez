@@ -381,3 +381,12 @@ y comparar las variantes en A06.
 - **Alternativas consideradas** — `lineas_de_2`+`capturas` y `lineas_de_2`+`lineas_de_3`+`capturas`, las mejores a d = 2–3 en CNT-012. Se descartaron por CNT-013. Normalizar los pesos (2:1 en lugar de 1:1) no cambia ninguna partida a d = 4, así que se conservan los pesos enteros de W4.
 - **Impacto o limitaciones** — Sin el conjunto vacío el diseño no está balanceado: un término sin efecto daría −3,3 puntos. Con 49 partidas por variante, a d = 2–3 los efectos (±3,5 puntos) no se distinguen del ruido. Las conclusiones valen contra el Stratego oficial.
 - **Evidencia** — CNT-012 y CNT-013 en `experimentos/counter/registro.md`.
+
+### 2026-12-05 — COUNTER — Configuración final del agente
+
+- **Tarea** — C12.
+- **Decisión** — El agente de entrega es Alpha-Beta a profundidad 4 con W4 = 5·`lineas_de_3` + 5·`capturas`, orden de columnas desde el centro y `preferir_rapidez=True`. Se crea con `crear_agente_final()` en `ConnectFour/agente_final.py`, que también permite jugar una partida contra Stratego. El equipo confirmó esta configuración el 2026-12-05 y decidió no medir profundidades 5–6.
+- **Motivo** — En CNT-011 y CNT-013 empata con los mejores finalistas: 314 de 343 victorias y ninguna derrota en las 247 aperturas sin derrota forzada detectada. El barrido de CNT-012 y CNT-013 confirma los dos términos. No necesita un modelo del rival, a diferencia de ExpectiMax (CNT-009 y CNT-010). La poda conserva la decisión de Minimax con alrededor del 7 % de los nodos (CNT-004), y cuesta unos 0,01–0,02 s por decisión.
+- **Alternativas consideradas** — ExpectiMax a d = 3 con ε = 0,5 (equivalente en resultados, pero más caro y dependiente de un modelo calibrado contra este rival), W2 (equivalente, pero con cuatro términos) y Alpha-Beta con más profundidad (descartada por el equipo por tiempo).
+- **Impacto o limitaciones** — Quedan 3 derrotas evitables contra Stratego (`0 3 0`, `3 2 5`, `5 2 3`), todas en aperturas con derrota forzada frente a un rival perfecto. No se midió si más profundidad las recupera. Las conclusiones valen contra el Stratego oficial.
+- **Evidencia** — CNT-004 y CNT-009 a CNT-013 en `experimentos/counter/registro.md`. Pruebas en `test_busqueda.AgenteFinal`.

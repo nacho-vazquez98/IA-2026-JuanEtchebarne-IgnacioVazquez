@@ -376,3 +376,25 @@ class CombinacionesDeTerminos(unittest.TestCase):
         # queda con 8/16 - 8/15 = -0.0333, no con 0.
         self.assertEqual(efectos["efecto_principal"]["centro"]["diferencia"], round(8 / 16 - 8 / 15, 4))
         self.assertEqual(efectos["ranking"][0]["combinacion"], "cap")
+
+
+class AgenteFinal(unittest.TestCase):
+    """La configuración final elegida en C12."""
+
+    def test_configuracion(self):
+        from agente_final import crear_agente_final
+        agente = crear_agente_final()
+        self.assertEqual(agente.algoritmo, "alfabeta")
+        self.assertEqual(agente.profundidad, 4)
+        self.assertEqual(dict(agente.evaluacion.pesos), {"lineas_de_3": 5, "capturas": 5})
+        self.assertTrue(agente.preferir_rapidez)
+
+    def test_gana_a_stratego_sin_apertura(self):
+        from agente_final import crear_agente_final
+        resultado = jugar_contra_stratego(crear_agente_final())
+        self.assertEqual(resultado.ganador, 1)
+
+    def test_juega_legal_como_segundo_jugador(self):
+        from agente_final import crear_agente_final
+        resultado = jugar_partida(AgenteAleatorio(0), crear_agente_final())
+        self.assertIn(resultado.ganador, (0, 1, 2))
