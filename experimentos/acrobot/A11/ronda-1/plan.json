@@ -1,0 +1,55 @@
+{
+  "corridas": [
+    {
+      "n": 0,
+      "semilla_entorno": 10000,
+      "semilla_agente": 310001
+    },
+    {
+      "n": 5,
+      "semilla_entorno": 10000,
+      "semilla_agente": 310001
+    },
+    {
+      "n": 15,
+      "semilla_entorno": 10000,
+      "semilla_agente": 310001
+    },
+    {
+      "n": 0,
+      "semilla_entorno": 20000,
+      "semilla_agente": 310002
+    },
+    {
+      "n": 5,
+      "semilla_entorno": 20000,
+      "semilla_agente": 310002
+    },
+    {
+      "n": 15,
+      "semilla_entorno": 20000,
+      "semilla_agente": 310002
+    },
+    {
+      "n": 0,
+      "semilla_entorno": 30000,
+      "semilla_agente": 310003
+    },
+    {
+      "n": 5,
+      "semilla_entorno": 30000,
+      "semilla_agente": 310003
+    },
+    {
+      "n": 15,
+      "semilla_entorno": 30000,
+      "semilla_agente": 310003
+    }
+  ],
+  "grilla": "angular",
+  "episodios_entrenamiento_por_corrida": 500,
+  "episodios_validacion_por_corrida": 100,
+  "max_pasos_entrenamiento": 3150000,
+  "max_actualizaciones_simuladas": 21000000,
+  "max_pasos_validacion": 630000
+}

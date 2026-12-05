@@ -1,0 +1,22 @@
+{
+  "id": "CNT-006",
+  "fecha": "2026-12-02T00:23:18",
+  "commit": "56535d8",
+  "python": "3.11.8",
+  "plataforma": "Windows-10-10.0.26300-SP0",
+  "configuracion": {
+    "pregunta": "En CNT-005 las derrotas se debieron a que, ante una derrota forzada dentro del horizonte, todas las jugadas valían -utilidad y se elegía la primera del orden. ¿Desaparecen si la utilidad prefiere ganar antes y perder después?",
+    "agente": "AgenteBusqueda(alfabeta, profundidad 4, orden centro, preferir_rapidez=True) como jugador 1",
+    "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+    "aperturas": "arena.aperturas(2): 49 partidas por variante",
+    "variantes": [
+      "H0_lineas_posibles",
+      "H1_lineas_de_3",
+      "H2_centro",
+      "H3_capturas",
+      "H4_lp1_l3_5_c2",
+      "H5_lp1_l3_5_c2_cap2"
+    ],
+    "unico_cambio_respecto_de": "CNT-005"
+  }
+}

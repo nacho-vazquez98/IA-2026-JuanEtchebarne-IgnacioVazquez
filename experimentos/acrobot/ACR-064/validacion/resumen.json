@@ -1,0 +1,10 @@
+{
+  "episodios": 100,
+  "retorno_promedio": -698.95,
+  "desviacion_retorno": 10.44736808961951,
+  "retorno_descontado_promedio": -99.91032023985393,
+  "max_q_inicial_promedio": -28.97803164164816,
+  "tasa_exito": 0.01,
+  "pasos_promedio_exitos": 596,
+  "segundos": 6.054056951000007
+}

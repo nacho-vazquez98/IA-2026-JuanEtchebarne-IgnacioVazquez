@@ -1,0 +1,27 @@
+{
+  "id": "CNT-009",
+  "fecha": "2026-12-02T10:23:39",
+  "commit": "fb3d9c0",
+  "python": "3.11.8",
+  "plataforma": "Windows-10-10.0.26300-SP0",
+  "configuracion": {
+    "pregunta": "Con las mejores evaluaciones de CNT-008, ¿ExpectiMax con π_oponente uniforme gana más o menos que Alpha-Beta contra el Stratego oficial, y a qué costo?",
+    "agente": "AgenteBusqueda(alfabeta o expectimax, profundidad 2-4, orden centro, preferir_rapidez=True)",
+    "modelo_oponente": "uniforme sobre las columnas legales",
+    "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+    "aperturas": "arena.aperturas(2): 49 partidas por variante",
+    "pesos": {
+      "W2": {
+        "lineas_posibles": 1,
+        "lineas_de_3": 5,
+        "centro": 2,
+        "capturas": 10
+      },
+      "W4": {
+        "lineas_de_3": 5,
+        "capturas": 5
+      }
+    },
+    "nota": "a profundidad 1 ExpectiMax y Alpha-Beta son idénticos (no hay nodos del oponente)"
+  }
+}

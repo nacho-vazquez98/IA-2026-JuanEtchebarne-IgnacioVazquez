@@ -1,0 +1,118 @@
+{
+  "commit_evaluacion": "6d9b8806b140c967d7fd05cafa093cc8323d76b9",
+  "gymnasium": "1.1.1",
+  "numpy": "1.26.4",
+  "por_politica": {
+    "ACR-002": {
+      "episodios": 1000,
+      "retorno_promedio": -439.091,
+      "desviacion_retorno": 110.91994734492079,
+      "retorno_descontado_promedio": -98.0348670897028,
+      "max_q_inicial_promedio": -55.389470115358954,
+      "tasa_exito": 0.96,
+      "pasos_promedio_exitos": 429.21979166666665,
+      "segundos_evaluacion": 33.07897172299272
+    },
+    "ACR-068": {
+      "episodios": 1000,
+      "retorno_promedio": -296.051,
+      "desviacion_retorno": 95.78295463703341,
+      "retorno_descontado_promedio": -92.80715468204494,
+      "max_q_inicial_promedio": -60.56770365443811,
+      "tasa_exito": 0.994,
+      "pasos_promedio_exitos": 294.61267605633805,
+      "segundos_evaluacion": 22.746697529000812
+    },
+    "ACR-004": {
+      "episodios": 1000,
+      "retorno_promedio": -285.778,
+      "desviacion_retorno": 77.40637387192349,
+      "retorno_descontado_promedio": -92.83699264701858,
+      "max_q_inicial_promedio": -56.77804108866071,
+      "tasa_exito": 1.0,
+      "pasos_promedio_exitos": 286.778,
+      "segundos_evaluacion": 21.40935158600041
+    },
+    "ACR-069": {
+      "episodios": 1000,
+      "retorno_promedio": -364.151,
+      "desviacion_retorno": 126.73267218440554,
+      "retorno_descontado_promedio": -95.64939987410568,
+      "max_q_inicial_promedio": -58.981200605808695,
+      "tasa_exito": 0.953,
+      "pasos_promedio_exitos": 348.5876180482686,
+      "segundos_evaluacion": 26.856628976995125
+    },
+    "ACR-005": {
+      "episodios": 1000,
+      "retorno_promedio": -264.538,
+      "desviacion_retorno": 93.92944456345944,
+      "retorno_descontado_promedio": -90.90274914478194,
+      "max_q_inicial_promedio": -59.30863452924623,
+      "tasa_exito": 0.986,
+      "pasos_promedio_exitos": 259.3549695740365,
+      "segundos_evaluacion": 19.93467768600385
+    },
+    "ACR-070": {
+      "episodios": 1000,
+      "retorno_promedio": -447.776,
+      "desviacion_retorno": 105.98487544928285,
+      "retorno_descontado_promedio": -98.25824960392843,
+      "max_q_inicial_promedio": -57.5353652250376,
+      "tasa_exito": 0.965,
+      "pasos_promedio_exitos": 439.6279792746114,
+      "segundos_evaluacion": 34.24782425700687
+    },
+    "aleatoria": {
+      "episodios": 1000,
+      "retorno_promedio": -691.145,
+      "desviacion_retorno": 39.18839081922094,
+      "retorno_descontado_promedio": -99.88439756232202,
+      "max_q_inicial_promedio": null,
+      "tasa_exito": 0.073,
+      "pasos_promedio_exitos": 579.6986301369863,
+      "segundos_evaluacion": 34.39175804499246
+    }
+  },
+  "por_metodo_entrenado": {
+    "qlearning": {
+      "replicas": 3,
+      "retorno_medio": -329.80233333333337,
+      "desviacion_muestral_retorno": 95.24071553875125,
+      "tasa_exito_media": 0.982,
+      "retorno_descontado_medio": -93.92486962716777
+    },
+    "dyna-q": {
+      "replicas": 3,
+      "retorno_medio": -369.326,
+      "desviacion_muestral_retorno": 75.9947654447331,
+      "tasa_exito_media": 0.9706666666666667,
+      "retorno_descontado_medio": -95.57160138669302
+    }
+  },
+  "pares": [
+    {
+      "semilla_entorno_entrenamiento": 10000,
+      "control": "ACR-002",
+      "dyna_q": "ACR-068",
+      "diferencia_retorno": 143.04000000000002,
+      "diferencia_exito": 0.03400000000000003
+    },
+    {
+      "semilla_entorno_entrenamiento": 20000,
+      "control": "ACR-004",
+      "dyna_q": "ACR-069",
+      "diferencia_retorno": -78.37299999999999,
+      "diferencia_exito": -0.04700000000000004
+    },
+    {
+      "semilla_entorno_entrenamiento": 30000,
+      "control": "ACR-005",
+      "dyna_q": "ACR-070",
+      "diferencia_retorno": -183.238,
+      "diferencia_exito": -0.02100000000000002
+    }
+  ],
+  "media_diferencias_retorno": -39.52366666666666,
+  "desviacion_muestral_diferencias_retorno": 166.57216558096775
+}

@@ -1,0 +1,20 @@
+{
+  "fecha_utc": "2026-12-05T17:35:22+00:00",
+  "commit": "333777d952818ec38ea46e0062819c6cf6fd4426",
+  "gymnasium": "1.1.1",
+  "numpy": "1.26.4",
+  "version": 1,
+  "entorno": "Acrobot-v1",
+  "max_pasos": 700,
+  "algoritmo": "dyna-q",
+  "grilla": "angular",
+  "alpha": 0.5,
+  "gamma": 0.99,
+  "episodios": 10000,
+  "semilla_entorno_inicial": 30000,
+  "semilla_agente": 310003,
+  "pasos_planificacion": 1,
+  "decaimiento": "lineal_por_episodio",
+  "epsilon_inicial": 1.0,
+  "epsilon_final": 0.05
+}

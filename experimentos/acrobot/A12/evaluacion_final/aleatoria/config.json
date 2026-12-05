@@ -1,0 +1,17 @@
+{
+  "fecha_utc": "2026-12-05T17:37:49+00:00",
+  "commit": "6d9b8806b140c967d7fd05cafa093cc8323d76b9",
+  "gymnasium": "1.1.1",
+  "numpy": "1.26.4",
+  "entorno": "Acrobot-v1",
+  "max_pasos": 700,
+  "politica": "aleatoria",
+  "epsilon": null,
+  "modelo": null,
+  "sha256_modelo": null,
+  "conjunto": "final",
+  "episodios": 1000,
+  "semilla_entorno_inicial": 200000,
+  "semilla_politica": 300000,
+  "gamma_evaluacion": 0.99
+}
