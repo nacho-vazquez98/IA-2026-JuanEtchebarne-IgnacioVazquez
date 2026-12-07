@@ -377,7 +377,7 @@ En la revisión del PR #20, Ignacio Vázquez detectó que la reutilización de l
   - **Pesos normalizados:** `w_i = 1000 / cota(f_i)`. Así cada término aporta como máximo ±1000 y ninguno domina por tener una escala mayor. Las cotas son 69 para lp, l2 y l3, 6 para c y 140 para cap.
   - Commit `4dce4ac`. Comando: `poetry run python experimentos_busqueda.py CNT-012 --largo-apertura 2`.
   - El resumen incluye, por profundidad, el **efecto principal** de cada término: la tasa media de las 16 combinaciones que lo incluyen menos la de las 15 que no.
-  - **Advertencia:** sin el conjunto vacío el diseño no está balanceado. Un término sin ningún efecto igual daría 8/16 − 8/15 = −3,3 puntos. Solo se interpretan efectos claramente mayores que ese margen. Además, con 49 partidas el IC 95 % de cada variante es de unos ±10 puntos.
+  - **Advertencia:** el efecto principal es una **diferencia descriptiva entre grupos**, no un contraste emparejado. Sin el conjunto vacío el diseño no está balanceado: si agregar un término deja iguales las 15 parejas de tasas (con y sin él), la diferencia publicada no es 0 sino `(tasa del término solo − media de las 15 sin el término) / 16`. Ese desplazamiento depende de las tasas observadas y no es un margen fijo. Además, con 49 partidas el IC 95 % de cada variante es de unos ±10 puntos.
 - **Resultados.** Efecto principal en puntos porcentuales de tasa de victoria; entre paréntesis, victorias del término solo sobre 49:
 
   | Término | d = 1 | d = 2 | d = 3 |
@@ -403,6 +403,8 @@ En la revisión del PR #20, Ignacio Vázquez detectó que la reutilización de l
   - **d = 1:** l2+c 16 y c 17.
   - **d = 3:** c, l2+c y l2+c+cap 42.
 
+  Como control del desbalance, en la revisión del PR #25 se calculó a partir de los CSV el contraste emparejado de los 15 pares no vacíos (media de la tasa con el término menos la tasa sin él, para cada subconjunto no vacío de los otros cuatro). A d = 1 da +5,58 puntos para l3 y +4,08 para cap, con el mismo signo que la diferencia entre grupos. Este contraste no lo calcula `experimentos_busqueda.py`.
+
   El costo por decisión casi no depende de la evaluación: unos 8, 25 y 110 nodos a d = 1, 2 y 3.
 - **Tiempo:** 5.187 s, unos 1,1 s por partida, más del doble de lo estimado en el ensayo corto.
 - **Análisis:**
@@ -412,7 +414,7 @@ En la revisión del PR #20, Ignacio Vázquez detectó que la reutilización de l
     - lp también resta.
     - La mejor combinación de las 31 es **l3+cap**, los mismos dos términos de W4, ahora con pesos normalizados (2:1 en vez de 1:1). Encontrarla con un barrido completo, y no por elección manual, respalda la selección de CNT-008.
   - **Agregar términos empeora a d = 1:** la tasa media baja de 0,53 con un término a 0,37 con cinco. Cada término extra diluye la señal de l3 y cap con términos que no ayudan.
-  - **A d = 2–3 hay efecto techo.** Todos los efectos quedan dentro de ±3,5 puntos, del orden del sesgo del diseño y muy por debajo del error de 49 partidas, así que no se distinguen. La búsqueda compensa una evaluación pobre.
+  - **A d = 2–3 hay efecto techo.** Todos los efectos quedan dentro de ±3,5 puntos, muy por debajo del error de 49 partidas, así que no se distinguen. La búsqueda compensa una evaluación pobre.
   - Las combinaciones con l2 (l2+cap y l2+l3+cap) ganan 48–49 a d = 2–3, pero a d = 1 no se sostienen: 30 y 33.
 - **Conclusión:** l3 y cap son los términos útiles; c, lp y l2 no aportan o restan. Quedan tres candidatas para la profundidad de entrega: l3+cap, l2+l3+cap y l2+cap. Con 49 partidas no se pueden separar.
 - **Próximo paso:** CNT-013 las compara a d = 4 con 343 aperturas.
@@ -441,7 +443,7 @@ En la revisión del PR #20, Ignacio Vázquez detectó que la reutilización de l
   Las seis variantes de CNT-011 y CNT-013 pierden juntas 26 aperturas. Las derrotas causadas por captura son 28 de 29 en l3+cap y en l2+cap, y 29 de 32 en l2+l3+cap.
 - **Tiempo:** 758 s, unos 0,014 s por decisión.
 - **Análisis:**
-  - **l3+cap normalizada pierde exactamente las mismas 29 aperturas que W4.** Pasar de pesos 1:1 a 2:1 no cambia ninguna partida a d = 4.
-  - Agregar l2 no gana ninguna apertura nueva, y pierde aperturas donde no se detectó derrota forzada: una en l2+cap y cuatro en l2+l3+cap. Es decir, l2 introduce errores propios.
-  - Ninguna combinación supera a W4.
-- **Conclusión:** se confirma la elección de **W4 = 5·lineas_de_3 + 5·capturas**. El barrido completo de CNT-012 y esta confirmación llegan a los mismos dos términos que la iteración manual de CNT-008. Las tres derrotas evitables de W4 (`0 3 0`, `3 2 5`, `5 2 3`) no se resuelven cambiando la evaluación, y quedan como límite conocido de la profundidad 4.
+  - **l3+cap normalizada pierde exactamente las mismas 29 aperturas que W4.** Pasar de pesos 1:1 a 2:1 no cambia ningún desenlace a d = 4, pero sí el juego: 113 de las 343 secuencias de jugadas son distintas (por ejemplo, `0 0 5`) y el costo medio sube de 363 a 399 nodos por decisión.
+  - **Agregar l2 intercambia aperturas con W4.** l2+cap y l2+l3+cap ganan `0 3 0`, que W4 pierde: W4 pierde en 26 jugadas, l2+cap gana en 15 y l2+l3+cap en 23. A cambio, l2+cap pierde `5 0 5` y l2+l3+cap pierde `4 1 6`, `5 0 5`, `6 1 4` y `6 6 6`, que W4 gana, todas sin derrota forzada detectada.
+  - En la tasa total ninguna combinación supera a W4 (314, 314 y 311 frente a 314). Solo W4 y l3+cap no pierden ninguna apertura sin derrota forzada detectada.
+- **Conclusión:** se confirma la elección de **W4 = 5·lineas_de_3 + 5·capturas**, priorizando la tasa total y el resultado en las aperturas sin derrota forzada detectada. Las variantes con l2 no mejoran la tasa total: ganan `0 3 0` a costa de perder otras aperturas. El barrido completo de CNT-012 y esta confirmación llegan a los mismos dos términos que la iteración manual de CNT-008. Las tres derrotas evitables de W4 (`0 3 0`, `3 2 5`, `5 2 3`) no se resuelven cambiando la evaluación, y quedan como límite conocido de la profundidad 4.

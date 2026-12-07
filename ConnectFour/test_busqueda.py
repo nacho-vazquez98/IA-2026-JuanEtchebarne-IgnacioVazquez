@@ -372,8 +372,9 @@ class CombinacionesDeTerminos(unittest.TestCase):
                      for c in combinaciones_de_terminos()}
         efectos = efectos_de_terminos(variantes, (1,))["d1"]
         self.assertEqual(efectos["efecto_principal"]["capturas"]["diferencia"], 1.0)
-        # Sin el conjunto vacío el diseño no está balanceado: un término sin efecto
-        # queda con 8/16 - 8/15 = -0.0333, no con 0.
+        # Sin el conjunto vacío el diseño no está balanceado: en este ejemplo centro
+        # no cambia ninguna tasa y aun así queda con 8/16 - 8/15 = -0.0333, no con 0.
+        # El desplazamiento depende de las tasas; no es un margen fijo.
         self.assertEqual(efectos["efecto_principal"]["centro"]["diferencia"], round(8 / 16 - 8 / 15, 4))
         self.assertEqual(efectos["ranking"][0]["combinacion"], "cap")
 
