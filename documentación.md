@@ -35,6 +35,13 @@ Modelo sugerido para futuras entradas:
 - **Motivo** — La consigna pide dos entornos separados. Compartir un entorno o un archivo de bloqueo acoplaría las dependencias. Por ejemplo, Acrobot declara `pygame` para el modo gráfico y Connect Four renderiza el tablero en la terminal.
 - **Verificación** — Los dos archivos de bloqueo coinciden con las declaraciones de sus manifiestos, y ambas configuraciones habilitan `.venv` dentro del proyecto. La instalación y la ejecución de los simuladores corresponden a P04.
 
+### 2026-12-07 — Informe integrado y anexo experimental
+
+- **Tareas** — I02, I03 e I04.
+- **Decisión** — Mantener un cuerpo editable en Markdown para la síntesis y un anexo separado con los registros de ambos proyectos, incluidas las variantes descartadas. Los enlaces de evidencia apuntan a los commits que se cotejaron.
+- **Verificación** — Las 30 pruebas de Acrobot pasaron. ACR-004 reprodujo los 1.000 episodios de validación en Linux con Python 3.12.14 y los resúmenes de A12 coincidieron con los archivos versionados. El capítulo de COUNTER usa los resultados de CNT-012 y CNT-013 de la revisión aprobada del PR #25.
+- **Pendientes de entrega** — Revisión del texto y de la declaración de IA por el equipo, integración, maquetación y verificación del PDF y del paquete de entrega.
+
 ## ACROBAT — Acrobot (Q-Learning y Dyna-Q)
 
 ### 2026-11-17 — ACROBAT — Contrato de Acrobot y discretizaciones iniciales
