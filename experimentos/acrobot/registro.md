@@ -319,7 +319,7 @@ uniforme de la no uniforme con la misma semilla.
 | [ACR-070](ACR-070/) | 5.529.291 | 5.529.291 | 450,44 s | 34,28 s | −454,901 | 95,8 % |
 
 - **Verificación** — El comando que esperó los procesos devolvió código 1.
-  Cada proceso informó cierre y entregó sus 10.000 episodios, 1.000
+No se identificó la causa de ese código. Cada proceso informó cierre y entregó sus 10.000 episodios, 1.000
   validaciones y el commit previsto. Se volvieron a leer los registros,
   se recalcularon las métricas de validación y se verificaron las huellas.
 - **Evaluación final** — Se fijaron los seis NPZ en `6d9b880` y se
