@@ -58,7 +58,23 @@ en el mismo entorno. [Procedimiento de A08](../../experimentos/acrobot/A08/acept
   medio de −286,222, con 100 % de éxito y 35 episodios distintos. Cumplió
   las tolerancias. [Evidencia de la revisión en Windows](https://github.com/nacho-vazquez98/IA-2026-JuanEtchebarne-IgnacioVazquez/pull/19#pullrequestreview-6204242368)
 
-Para cerrar I06, repetir la instalación y los comandos de evaluación
-sobre la revisión final de la entrega, después de I05. Comprobar el
-contenido del ZIP extraído, los modelos seleccionados y los agentes
-definitivos de COUNTER.
+## Verificación del código integrado
+
+Se repitió la instalación desde los dos lockfiles sobre una extracción
+limpia de `8df42dc`, que ya incluye el agente final de COUNTER. Se
+usaron Linux, Python 3.12.14 y Poetry 2.1.1. Pasaron las 30 pruebas de
+Acrobot y las 63 de Connect Four. La aceptación exacta de ACR-004
+reprodujo los 1.000 episodios de validación con retorno medio −286,194
+y 100 % de éxito.
+[Evidencia de ACR-004](aceptacion-acrobot-integrado.json)
+
+Desde `ConnectFour/`, el agente final con Alpha-Beta a profundidad 4
+y W4 completó una partida contra Stratego. Ganó el jugador 1 con las
+jugadas `3 0 2 4 5`.
+
+```sh
+poetry run python -B agente_final.py --sin-tablero
+```
+
+Para cerrar I06, queda repetir la verificación con el código y los
+modelos del ZIP definitivo una vez armado, tras la revisión cruzada.
