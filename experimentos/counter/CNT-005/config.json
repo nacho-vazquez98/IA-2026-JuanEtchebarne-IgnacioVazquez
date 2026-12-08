@@ -1,0 +1,21 @@
+{
+  "id": "CNT-005",
+  "fecha": "2026-12-02T00:19:14",
+  "commit": "70311b0",
+  "python": "3.11.8",
+  "plataforma": "Windows-10-10.0.26300-SP0",
+  "configuracion": {
+    "pregunta": "Con Alpha-Beta a la misma profundidad que Stratego (4), ¿qué términos de evaluación, solos o combinados, ganan más partidas contra el Stratego oficial?",
+    "agente": "AgenteBusqueda(alfabeta, profundidad 4, orden centro) como jugador 1",
+    "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+    "aperturas": "arena.aperturas(2): 49 partidas por variante",
+    "variantes": [
+      "H0_lineas_posibles",
+      "H1_lineas_de_3",
+      "H2_centro",
+      "H3_capturas",
+      "H4_lp1_l3_5_c2",
+      "H5_lp1_l3_5_c2_cap2"
+    ]
+  }
+}

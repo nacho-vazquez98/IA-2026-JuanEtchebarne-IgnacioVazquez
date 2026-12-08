@@ -294,3 +294,43 @@ Para reproducir ACR-012 y ACR-013, usar las respectivas parejas de semillas
 mediciones por réplica. Para los intervalos de dispersión, se trata cada
 entrenamiento como una réplica. En las diferencias, se resta la medición
 uniforme de la no uniforme con la misma semilla.
+
+## ACR-068 a ACR-070 — Comparación formal de Dyna-Q y Q-Learning
+
+- **Fecha y autor** — 2026-12-05, Codex en Codex Cloud. Linux,
+  Python 3.12.14, Gymnasium 1.1.1 y NumPy 1.26.4.
+- **Hipótesis** — Un paso de planificación con la grilla angular puede
+  adelantar el aprendizaje por interacción real y mejorar el rendimiento
+  final frente a Q-Learning.
+- **Diseño** — Réplicas emparejadas con ACR-002, ACR-004 y ACR-005, con
+  grilla angular, α = 0,5, γ = 0,99, ε lineal de 1 a 0,05, 10.000
+  episodios de entrenamiento y 1.000 de validación greedy. Semillas de
+  entorno 10.000, 20.000 y 30.000, y del agente 310.001, 310.002 y
+  310.003. El entrenamiento Dyna-Q usó `333777d`, con tres procesos
+  concurrentes y un hilo numérico por proceso. La prueba previa de
+  desarrollo usó cuatro episodios de entrenamiento y tres de validación,
+  comprobó la huella al recargar y rechazó una validación vacía.
+  [Configuraciones y presupuesto](A12/plan_formal.json)
+
+| Réplica | Pasos reales | Actualizaciones simuladas | Entrenamiento | Validación | Retorno greedy de validación | Éxito |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [ACR-068](ACR-068/) | 5.575.738 | 5.575.738 | 445,08 s | 22,26 s | −298,243 | 99,3 % |
+| [ACR-069](ACR-069/) | 5.532.818 | 5.532.818 | 449,08 s | 27,18 s | −361,969 | 95,7 % |
+| [ACR-070](ACR-070/) | 5.529.291 | 5.529.291 | 450,44 s | 34,28 s | −454,901 | 95,8 % |
+
+- **Verificación** — El comando que esperó los procesos devolvió código 1.
+No se identificó la causa de ese código. Cada proceso informó cierre y entregó sus 10.000 episodios, 1.000
+  validaciones y el commit previsto. Se volvieron a leer los registros,
+  se recalcularon las métricas de validación y se verificaron las huellas.
+- **Evaluación final** — Se fijaron los seis NPZ en `6d9b880` y se
+  evaluaron en procesos nuevos. Cada política recorrió las semillas
+  200.000–200.999 con semilla de política 300.000. El promedio de las
+  réplicas fue −329,802 para Q-Learning y −369,326 para Dyna-Q. La brecha
+  Dyna-Q menos Q-Learning fue +143,040, −78,373 y −183,238 por par.
+  La política aleatoria obtuvo −691,145. Se verificaron las semillas,
+  la huella de cada modelo y las métricas de los 7.000 episodios.
+  [Selección previa](A12/modelos_finales.json) · [Resultados finales](A12/resultados.md)
+- **Decisión** — Conservar ACR-004 como agente de entrega y ACR-069
+  como representante de Dyna-Q según la mediana de validación. Se
+  mantienen las seis réplicas para reproducir la comparación.
+  [Comandos](A12/protocolo_comparacion.md) · [Curvas](A12/aprendizaje.png) · [Costos](A12/costos.csv)
