@@ -1,0 +1,59 @@
+{
+  "id": "CNT-012",
+  "fecha": "2026-12-05T19:18:06",
+  "commit": "4dce4ac",
+  "python": "3.11.8",
+  "plataforma": "Windows-10-10.0.26300-SP0",
+  "configuracion": {
+    "pregunta": "Las iteraciones CNT-005 a CNT-008 probaron combinaciones elegidas a mano. Probando cada término solo y todas sus combinaciones con pesos normalizados, ¿qué términos aportan victorias contra Stratego, solos y combinados?",
+    "agente": "AgenteBusqueda(alfabeta, profundidad 1, 2 o 3, orden centro, preferir_rapidez=True) como jugador 1",
+    "rival": "load_enemy_agent() = Stratego(2, 4) como jugador 2",
+    "aperturas": "arena.aperturas(2): 49 partidas por variante",
+    "pesos": "w_i = 1000 / cota(f_i), con cotas {'lineas_posibles': 69, 'lineas_de_2': 69, 'lineas_de_3': 69, 'centro': 6, 'capturas': 140}",
+    "abreviaturas": {
+      "lineas_posibles": "lp",
+      "lineas_de_2": "l2",
+      "lineas_de_3": "l3",
+      "centro": "c",
+      "capturas": "cap"
+    },
+    "combinaciones": [
+      "lp",
+      "l2",
+      "l3",
+      "c",
+      "cap",
+      "lp+l2",
+      "lp+l3",
+      "lp+c",
+      "lp+cap",
+      "l2+l3",
+      "l2+c",
+      "l2+cap",
+      "l3+c",
+      "l3+cap",
+      "c+cap",
+      "lp+l2+l3",
+      "lp+l2+c",
+      "lp+l2+cap",
+      "lp+l3+c",
+      "lp+l3+cap",
+      "lp+c+cap",
+      "l2+l3+c",
+      "l2+l3+cap",
+      "l2+c+cap",
+      "l3+c+cap",
+      "lp+l2+l3+c",
+      "lp+l2+l3+cap",
+      "lp+l2+c+cap",
+      "lp+l3+c+cap",
+      "l2+l3+c+cap",
+      "lp+l2+l3+c+cap"
+    ],
+    "profundidades": [
+      1,
+      2,
+      3
+    ]
+  }
+}
