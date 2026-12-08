@@ -344,3 +344,58 @@ class ClasificacionDeAperturas(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CombinacionesDeTerminos(unittest.TestCase):
+    """Diseño factorial de CNT-012."""
+
+    def test_son_los_31_subconjuntos_no_vacios_sin_repetir(self):
+        from experimentos_busqueda import combinaciones_de_terminos
+        from heuristicas import TERMINOS
+        combinaciones = combinaciones_de_terminos()
+        self.assertEqual(len(combinaciones), 31)
+        self.assertEqual(len({frozenset(c) for c in combinaciones}), 31)
+        self.assertTrue(all(set(c) <= set(TERMINOS) for c in combinaciones))
+
+    def test_pesos_normalizados_igualan_el_alcance_y_respetan_la_utilidad(self):
+        from experimentos_busqueda import ESCALA_CNT_012, pesos_normalizados
+        from heuristicas import COTAS, TERMINOS
+        pesos = pesos_normalizados(tuple(TERMINOS))
+        for t, w in pesos.items():
+            self.assertAlmostEqual(w * COTAS[t], ESCALA_CNT_012)
+        FuncionEvaluacion(pesos)  # no lanza: la cota total queda bajo la utilidad
+
+    def test_efectos_comparan_con_y_sin_cada_termino(self):
+        from experimentos_busqueda import combinaciones_de_terminos, efectos_de_terminos, nombre_combinacion
+        # Tasa 1 si la combinación incluye capturas y 0 si no: solo capturas tiene efecto.
+        variantes = {f"d1_{nombre_combinacion(c)}": {"tasa_victoria": float("capturas" in c)}
+                     for c in combinaciones_de_terminos()}
+        efectos = efectos_de_terminos(variantes, (1,))["d1"]
+        self.assertEqual(efectos["efecto_principal"]["capturas"]["diferencia"], 1.0)
+        # Sin el conjunto vacío el diseño no está balanceado: en este ejemplo centro
+        # no cambia ninguna tasa y aun así queda con 8/16 - 8/15 = -0.0333, no con 0.
+        # El desplazamiento depende de las tasas; no es un margen fijo.
+        self.assertEqual(efectos["efecto_principal"]["centro"]["diferencia"], round(8 / 16 - 8 / 15, 4))
+        self.assertEqual(efectos["ranking"][0]["combinacion"], "cap")
+
+
+class AgenteFinal(unittest.TestCase):
+    """La configuración final elegida en C12."""
+
+    def test_configuracion(self):
+        from agente_final import crear_agente_final
+        agente = crear_agente_final()
+        self.assertEqual(agente.algoritmo, "alfabeta")
+        self.assertEqual(agente.profundidad, 4)
+        self.assertEqual(dict(agente.evaluacion.pesos), {"lineas_de_3": 5, "capturas": 5})
+        self.assertTrue(agente.preferir_rapidez)
+
+    def test_gana_a_stratego_sin_apertura(self):
+        from agente_final import crear_agente_final
+        resultado = jugar_contra_stratego(crear_agente_final())
+        self.assertEqual(resultado.ganador, 1)
+
+    def test_juega_legal_como_segundo_jugador(self):
+        from agente_final import crear_agente_final
+        resultado = jugar_partida(AgenteAleatorio(0), crear_agente_final())
+        self.assertIn(resultado.ganador, (0, 1, 2))
